@@ -1,4 +1,73 @@
+# robots.txt for Anyana Tanza (https://anyana-tanza.vercel.app)
+# Optimized for Traditional SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO)
+
 User-agent: *
 Allow: /
+Disallow: /dashboard.html
 
+# OpenAI (ChatGPT Search & Answer Citations)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard.html
+
+# Google (Search, AI Overviews & Gemini Grounding)
+User-agent: Googlebot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard.html
+
+# Perplexity AI (Answer Engine & Citations)
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /dashboard.html
+
+# Anthropic (Claude Search & Citations)
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /dashboard.html
+
+# Microsoft Bing & Copilot
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard.html
+
+# Apple Intelligence & Siri Suggestions
+User-agent: Applebot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /dashboard.html
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+Disallow: /dashboard.html
+
+# Sitemap & AI Context Files
 Sitemap: https://anyana-tanza.vercel.app/sitemap.xml
+# AI Discovery Reference: https://anyana-tanza.vercel.app/ai.txt
