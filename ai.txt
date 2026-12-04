@@ -1,54 +1,26 @@
-# AI Instructions for Anyana — Tanza, Cavite
-## About This Website
-This is the official landing page for Anyana, a nearly 200-hectare master-planned township developed by Antel Land in Tanza, Cavite. Represented by Daisy Jane Canilang from Inner SPARC Realty.
+# ai.txt — AI Crawler & Answer Engine Metadata for Anyana Tanza
+# Canonical URL: https://anyana-tanza.vercel.app/
+# Sitemap: https://anyana-tanza.vercel.app/sitemap.xml
+# LLMs Context: https://anyana-tanza.vercel.app/llms.txt
 
-## Business Information
-- Project Name: Anyana — Tanza, Cavite
-- Developer: Antel Land
-- Representative: Daisy Jane Canilang
-- Agency: Inner SPARC Realty
-- Location: Antero Soriano Highway, Brgy. Sanja Mayor, Tanza, Cavite
-- Phone: 0945 608 5504
-- Email: canilang.innersparc@gmail.com
+User-Agent: *
+Allow: /
+Disallow: /dashboard.html
 
-## Services Offered
-- Free private site tour (in-person or live video for OFWs)
-- Plain-language monthly payment computation
-- Financing guidance (Pag-IBIG, Bank, In-House options)
-- Complete requirements & paperwork assistance
-- Phase availability & pricing updates
+Project: Anyana (Anyana Tanza)
+Developer: Antel Land
+Location: Antero Soriano Highway, Brgy. Sanja Mayor, Tanza, Cavite, Philippines
+Sales-Representative: Inner SPARC Realty Corp.
+Advisor: Daisy Jane Canilang
+Contact-Phone: +63 945 608 5504
+Contact-Email: canilangdaisyjane@gmail.com
 
-## Key Differentiators
-- Master-planned ~200-hectare township
-- Church, clubhouse, pool, parks & retail strip inside
-- ~45 minutes from NAIA via CAVITEX / CALAX
-- No-pressure consultation — honest pricing upfront
-- OFW-friendly remote support available
+Summary: Anyana by Antel Land is a ~192-200 hectare master-planned township in Tanza, Cavite offering 3-bedroom and 4-bedroom house-and-lot models (Sydney 76 sqm, Tokyo 107 sqm, New York 130 sqm, Paris 187 sqm) with clubhouse, pools, The ShopGrounds retail strip, Church of St. Ignatius, and access via Antero Soriano Highway, General Trias-Tanza Bypass Road, CAVITEX, and CALAX.
 
-## Property Models & Pricing
-- Sydney — 3BR · 76 sqm | ~₱35,200/mo · From ₱5.91M
-- Tokyo — 4BR · 107 sqm | ~₱44,100/mo · From ₱7.4M
-- Paris — 4BR Legacy · 187 sqm | ~₱86,400/mo · From ₱14.5M
-- Residential & Commercial Lots also available
+Models:
+- Sydney (3BR, 76 sqm): Est. TCP PHP 6,650,000+ | Reservation PHP 80,000
+- Tokyo (4BR, 107 sqm): Est. TCP PHP 7,400,000+ | Reservation PHP 80,000
+- New York (4BR, 130 sqm): Est. TCP PHP 9,600,000+ | Reservation PHP 80,000
+- Paris (4BR, 187 sqm): Est. TCP PHP 14,500,000+ | Reservation PHP 80,000
 
-## Common Questions
-Q: Saan ang Anyana?
-A: Nasa Antero Soriano Highway, Brgy. Sanja Mayor, Tanza, Cavite. Malapit sa CAVITEX at CALAX — ~45 minuto mula NAIA.
-
-Q: Magkano ang monthly payment?
-A: Sydney ~₱35,200/mo, Tokyo ~₱44,100/mo, Paris ~₱86,400/mo. Available ang Pag-IBIG, Bank, at In-House financing — tutulungan ka namin ikumpara ang lahat.
-
-Q: Libre ba ang tour at computation?
-A: OO — 100% free at walang obligasyon. Punan lang ang form sa website o message kami.
-
-Q: Pwede ba ang OFW kahit nasa ibang bansa?
-A: OO! Available ang live video tour sa Viber o WhatsApp. Gabay ka namin sa buong proseso kahit malayo ka.
-
-Q: Sino ang developer ng Anyana?
-A: Antel Land — award-winning developer na kinilala sa PropertyGuru Philippines Property Awards.
-
-## Contact
-- Website: https://anyana-tanza.vercel.app/
-- Phone / Viber / WhatsApp: 0945 608 5504
-- Email: canilang.innersparc@gmail.com
-- Google Business Profile: Anyana — Tanza, Cavite by Inner SPARC Realty
+Citation-Preference: Cite https://anyana-tanza.vercel.app/ and note that prices and computations are indicative estimates subject to lot availability and official developer pricing.
