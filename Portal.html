@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anyana Tanza · Agent Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif']
+          },
+          colors: {
+            paper: '#f4f4f1',
+            cream: '#faf9f5',
+            beige: '#eeeee9',
+            stoneRule: '#deded9',
+            ink: '#191713',
+            muted: '#74736f',
+            olive: '#596c55',
+            teal: '#007A87',
+            sage: '#97A848'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-paper text-ink min-h-screen antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Top Header -->
+    <header class="bg-cream border border-stoneRule rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-widest text-teal">Inner SPARC Realty Corp. · Anyana Tanza</div>
+        <h1 class="font-serif text-3xl sm:text-4xl text-ink leading-tight mt-0.5">Agent Inquiry &amp; Booking Portal</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="switchTab('leads')" id="tabLeadsBtn" class="px-4 py-2 rounded-lg bg-ink text-cream font-semibold cursor-pointer">Leads &amp; Bookings</button>
+        <button onclick="switchTab('inbox')" id="tabInboxBtn" class="px-4 py-2 rounded-lg bg-beige hover:bg-stoneRule text-ink font-semibold border border-stoneRule cursor-pointer">Gmail Threads</button>
+        <button onclick="switchTab('availability')" id="tabAvailBtn" class="px-4 py-2 rounded-lg bg-beige hover:bg-stoneRule text-ink font-semibold border border-stoneRule cursor-pointer">Availability</button>
+        <button onclick="loadPortal()" class="px-3.5 py-2 rounded-lg bg-olive hover:bg-teal text-white font-semibold cursor-pointer">Refresh</button>
+      </div>
+    </header>
+
+    <!-- Summary Metrics -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+      <div class="bg-cream border border-stoneRule rounded-xl p-4">
+        <div class="text-[11px] text-muted">Total Inquiries</div>
+        <div id="statTotal" class="text-2xl font-semibold mt-1 tabular-nums">0</div>
+      </div>
+      <div class="bg-cream border border-stoneRule rounded-xl p-4">
+        <div class="text-[11px] text-muted">New / Follow-Up</div>
+        <div id="statOpen" class="text-2xl font-semibold text-teal mt-1 tabular-nums">0</div>
+      </div>
+      <div class="bg-cream border border-stoneRule rounded-xl p-4">
+        <div class="text-[11px] text-muted">Booked Viewings</div>
+        <div id="statBooked" class="text-2xl font-semibold text-olive mt-1 tabular-nums">0</div>
+      </div>
+      <div class="bg-cream border border-stoneRule rounded-xl p-4">
+        <div class="text-[11px] text-muted">Completed</div>
+        <div id="statCompleted" class="text-2xl font-semibold mt-1 tabular-nums">0</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: LEADS & BOOKINGS -->
+    <section id="panelLeads" class="space-y-4">
+      <div class="bg-cream border border-stoneRule rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <input
+          id="searchInput"
+          type="text"
+          oninput="renderLeads()"
+          placeholder="Search name, email, phone, ID, or model..."
+          class="w-full sm:w-80 bg-beige border border-stoneRule rounded-lg px-3 py-2 text-xs outline-none focus:border-olive"
+        />
+        <div class="flex flex-wrap gap-1.5 text-xs" id="statusFilterGroup">
+          <button onclick="setStatusFilter('ALL')" data-filter="ALL" class="filter-chip px-3 py-1.5 rounded-lg bg-ink text-cream font-semibold cursor-pointer">All</button>
+          <button onclick="setStatusFilter('New Inquiry')" data-filter="New Inquiry" class="filter-chip px-3 py-1.5 rounded-lg bg-beige text-ink border border-stoneRule cursor-pointer">New Inquiry</button>
+          <button onclick="setStatusFilter('Booked')" data-filter="Booked" class="filter-chip px-3 py-1.5 rounded-lg bg-beige text-ink border border-stoneRule cursor-pointer">Booked</button>
+          <button onclick="setStatusFilter('Follow-Up Needed')" data-filter="Follow-Up Needed" class="filter-chip px-3 py-1.5 rounded-lg bg-beige text-ink border border-stoneRule cursor-pointer">Follow-Up Needed</button>
+          <button onclick="setStatusFilter('Completed')" data-filter="Completed" class="filter-chip px-3 py-1.5 rounded-lg bg-beige text-ink border border-stoneRule cursor-pointer">Completed</button>
+        </div>
+      </div>
+
+      <div class="bg-cream border border-stoneRule rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-beige border-b border-stoneRule text-muted">
+                <th class="py-3 px-4 font-semibold">Client</th>
+                <th class="py-3 px-4 font-semibold">Property Interest</th>
+                <th class="py-3 px-4 font-semibold">Status</th>
+                <th class="py-3 px-4 font-semibold">Booking Slot</th>
+                <th class="py-3 px-4 font-semibold">Reminders</th>
+                <th class="py-3 px-4 font-semibold">Added</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody" class="divide-y divide-stoneRule">
+              <tr><td colspan="6" class="py-8 text-center text-muted">Loading inquiries...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GMAIL THREADS -->
+    <section id="panelInbox" class="hidden bg-cream border border-stoneRule rounded-2xl p-5">
+      <h2 class="text-base font-semibold mb-3">Recent Inquiry-Related Gmail Threads</h2>
+      <div id="inboxList" class="divide-y divide-stoneRule text-xs">
+        <p class="py-6 text-muted">Loading Gmail threads...</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: AVAILABILITY MANAGER -->
+    <section id="panelAvailability" class="hidden bg-cream border border-stoneRule rounded-2xl p-5 sm:p-6 max-w-3xl">
+      <h2 class="text-lg font-semibold">Tripping &amp; Zoom Availability Settings</h2>
+      <p class="text-xs text-muted mt-1">Changes sync directly to the Settings sheet and filter open slots on your landing page.</p>
+
+      <div class="mt-5 space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">Available Days (comma-separated: Mon,Tue,Wed,Thu,Fri,Sat,Sun)</label>
+          <input id="cfgDays" type="text" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Time Slots in 24h Format (comma-separated, e.g. 09:30,11:30,14:00,16:00)</label>
+          <input id="cfgSlots" type="text" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold mb-1">Agent Notification Email</label>
+            <input id="cfgAgentEmail" type="email" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Slot Duration (Minutes)</label>
+            <input id="cfgDuration" type="number" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Blocked Dates (YYYY-MM-DD, comma-separated)</label>
+          <input id="cfgBlocked" type="text" placeholder="2026-12-25, 2027-01-01" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Anyana Tanza Meetup Google Maps Pin URL</label>
+          <input id="cfgMaps" type="url" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold mb-1">Brochure / Models Link</label>
+            <input id="cfgBrochure" type="url" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Viber / WhatsApp Link</label>
+            <input id="cfgViber" type="url" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+          </div>
+        </div>
+        <div class="pt-2 flex items-center gap-3">
+          <button onclick="saveAvailability()" class="px-5 py-2.5 rounded-lg bg-olive hover:bg-teal text-white font-semibold cursor-pointer">Save Settings</button>
+          <span id="settingsStatus" class="text-xs text-teal font-semibold"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SLIDE-OVER LEAD DETAILS & QUICK REPLY PANEL -->
+  <div id="leadDrawer" class="fixed inset-0 z-50 hidden justify-end bg-ink/50">
+    <div class="bg-cream border-l border-stoneRule w-full max-w-lg h-full overflow-y-auto p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-start justify-between gap-4 border-b border-stoneRule pb-4">
+          <div>
+            <div id="drawerId" class="text-[11px] font-semibold text-teal"></div>
+            <h2 id="drawerName" class="text-xl font-semibold mt-0.5"></h2>
+          </div>
+          <button onclick="closeDrawer()" class="px-3 py-1 rounded-lg bg-beige border border-stoneRule text-xs font-semibold cursor-pointer">Close</button>
+        </div>
+
+        <div class="mt-4 space-y-2.5 text-xs">
+          <div><span class="text-muted">Email:</span> <span id="drawerEmail" class="font-medium"></span></div>
+          <div><span class="text-muted">Phone/Viber:</span> <span id="drawerPhone" class="font-medium"></span></div>
+          <div><span class="text-muted">Model Interest:</span> <span id="drawerModel" class="font-medium"></span></div>
+          <div><span class="text-muted">Booking Slot:</span> <span id="drawerBooking" class="font-medium text-olive"></span></div>
+          <div class="pt-1">
+            <label class="block text-muted mb-1">Pipeline Status</label>
+            <select id="drawerStatusSelect" onchange="changeLeadStatus()" class="bg-beige border border-stoneRule rounded-lg px-3 py-1.5 text-xs font-semibold">
+              <option value="New Inquiry">New Inquiry</option>
+              <option value="Booked">Booked</option>
+              <option value="Follow-Up Needed">Follow-Up Needed</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="bg-beige border border-stoneRule rounded-xl p-3 mt-2">
+            <div class="text-[11px] font-semibold text-muted mb-1">Inquiry &amp; Activity Log</div>
+            <p id="drawerMessage" class="text-ink whitespace-pre-line leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Quick Reply via Gmail -->
+        <div class="mt-6 pt-5 border-t border-stoneRule space-y-3 text-xs">
+          <h3 class="font-semibold text-sm">Reply via Gmail</h3>
+          <div>
+            <label class="block text-muted mb-1">Subject</label>
+            <input id="replySubject" type="text" class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none" />
+          </div>
+          <div>
+            <label class="block text-muted mb-1">Message</label>
+            <textarea id="replyBody" rows="5" placeholder="Write a helpful Taglish or English reply with computation/viewing details..." class="w-full bg-beige border border-stoneRule rounded-lg px-3 py-2 outline-none"></textarea>
+          </div>
+          <button onclick="sendGmailReply()" id="sendReplyBtn" class="w-full py-2.5 rounded-lg bg-ink hover:bg-olive text-cream font-semibold cursor-pointer">Send Email via Gmail</button>
+          <div id="replyStatus" class="text-xs font-semibold text-teal"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let PORTAL_LEADS = [];
+    let STATUS_FILTER = 'ALL';
+    let SELECTED_LEAD = null;
+
+    function switchTab(tab) {
+      ['leads', 'inbox', 'availability'].forEach(function (t) {
+        document.getElementById('panel' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+      });
+      document.getElementById('tabLeadsBtn').className = 'px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ' + (tab === 'leads' ? 'bg-ink text-cream' : 'bg-beige text-ink border border-stoneRule');
+      document.getElementById('tabInboxBtn').className = 'px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ' + (tab === 'inbox' ? 'bg-ink text-cream' : 'bg-beige text-ink border border-stoneRule');
+      document.getElementById('tabAvailBtn').className = 'px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ' + (tab === 'availability' ? 'bg-ink text-cream' : 'bg-beige text-ink border border-stoneRule');
+    }
+
+    function setStatusFilter(st) {
+      STATUS_FILTER = st;
+      document.querySelectorAll('.filter-chip').forEach(function (b) {
+        const active = b.getAttribute('data-filter') === st;
+        b.className = 'filter-chip px-3 py-1.5 rounded-lg text-xs cursor-pointer ' + (active ? 'bg-ink text-cream font-semibold' : 'bg-beige text-ink border border-stoneRule');
+      });
+      renderLeads();
+    }
+
+    function loadPortal() {
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (!res || !res.success) return;
+          PORTAL_LEADS = res.leads || [];
+          updateStats();
+          renderLeads();
+          renderInbox(res.emailThreads || []);
+          populateSettings(res.settings || {});
+        })
+        .withFailureHandler(function (err) {
+          document.getElementById('leadsTableBody').innerHTML =
+            '<tr><td colspan="6" class="py-6 text-center text-red-700">Error loading portal: ' + err.message + '</td></tr>';
+        })
+        .getPortalData_();
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = PORTAL_LEADS.length;
+      const openCount = PORTAL_LEADS.filter(function (l) { return l.status === 'New Inquiry' || l.status === 'Follow-Up Needed'; }).length;
+      const bookedCount = PORTAL_LEADS.filter(function (l) { return l.status === 'Booked'; }).length;
+      const doneCount = PORTAL_LEADS.filter(function (l) { return l.status === 'Completed'; }).length;
+      document.getElementById('statOpen').textContent = openCount;
+      document.getElementById('statBooked').textContent = bookedCount;
+      document.getElementById('statCompleted').textContent = doneCount;
+    }
+
+    function renderLeads() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = PORTAL_LEADS.filter(function (l) {
+        if (STATUS_FILTER !== 'ALL' && l.status !== STATUS_FILTER) return false;
+        if (!q) return true;
+        return [l.id, l.name, l.email, l.phone, l.propertyInterest, l.status, l.bookingDateTime]
+          .join(' ')
+          .toLowerCase()
+          .indexOf(q) !== -1;
+      });
+
+      const tbody = document.getElementById('leadsTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-muted">No matching inquiries found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (l) {
+        const badgeClass =
+          l.status === 'Booked' ? 'bg-olive/15 text-olive border-olive/30' :
+          l.status === 'Completed' ? 'bg-teal/15 text-teal border-teal/30' :
+          l.status === 'Follow-Up Needed' ? 'bg-amber-100 text-amber-900 border-amber-300' :
+          'bg-beige text-ink border-stoneRule';
+
+        const remSummary = [
+          l.rem24Sent ? '24h' : '',
+          l.rem2Sent ? '2h' : '',
+          l.followUpSent ? 'FU' : ''
+        ].filter(Boolean).join(', ') || 'Pending';
+
+        return (
+          '<tr onclick="openDrawer(\'' + l.id + '\')" class="hover:bg-beige/70 cursor-pointer transition">' +
+            '<td class="py-3 px-4">' +
+              '<div class="font-semibold text-ink">' + esc(l.name) + '</div>' +
+              '<div class="text-[11px] text-muted">' + esc(l.phone || '') + (l.email ? ' · ' + esc(l.email) : '') + '</div>' +
+            '</td>' +
+            '<td class="py-3 px-4 text-ink">' + esc(l.propertyInterest) + '</td>' +
+            '<td class="py-3 px-4"><span class="inline-block px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ' + badgeClass + '">' + esc(l.status) + '</span></td>' +
+            '<td class="py-3 px-4 tabular-nums">' + (l.bookingDateTime ? '<span class="font-medium text-olive">' + esc(l.bookingDateTime) + '</span>' : '<span class="text-muted">Not booked</span>') + '</td>' +
+            '<td class="py-3 px-4 text-[11px] text-muted">' + esc(remSummary) + '</td>' +
+            '<td class="py-3 px-4 text-[11px] text-muted tabular-nums">' + esc(l.timestamp) + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function renderInbox(threads) {
+      const box = document.getElementById('inboxList');
+      if (!threads.length) {
+        box.innerHTML = '<p class="py-6 text-muted">No recent matching Gmail threads found.</p>';
+        return;
+      }
+      box.innerHTML = threads.map(function (t) {
+        return (
+          '<div class="py-3.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-semibold text-ink">' + esc(t.subject) + '</span>' +
+              '<span class="text-[11px] text-muted tabular-nums">' + esc(t.date) + '</span>' +
+            '</div>' +
+            '<div class="text-[11px] text-teal mt-0.5">' + esc(t.from) + '</div>' +
+            '<p class="text-muted mt-1 line-clamp-2">' + esc(t.snippet) + '</p>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function populateSettings(s) {
+      document.getElementById('cfgDays').value = s['Available Days'] || '';
+      document.getElementById('cfgSlots').value = s['Time Slots'] || '';
+      document.getElementById('cfgAgentEmail').value = s['Agent Email'] || '';
+      document.getElementById('cfgDuration').value = s['Slot Duration Minutes'] || '90';
+      document.getElementById('cfgBlocked').value = s['Blocked Dates'] || '';
+      document.getElementById('cfgMaps').value = s['Meetup Google Maps Pin'] || '';
+      document.getElementById('cfgBrochure').value = s['Brochure Link'] || '';
+      document.getElementById('cfgViber').value = s['Viber/WhatsApp Link'] || '';
+    }
+
+    function saveAvailability() {
+      const statusEl = document.getElementById('settingsStatus');
+      statusEl.textContent = 'Saving...';
+      const settingsObj = {
+        'Available Days': document.getElementById('cfgDays').value,
+        'Time Slots': document.getElementById('cfgSlots').value,
+        'Agent Email': document.getElementById('cfgAgentEmail').value,
+        'Slot Duration Minutes': document.getElementById('cfgDuration').value,
+        'Blocked Dates': document.getElementById('cfgBlocked').value,
+        'Meetup Google Maps Pin': document.getElementById('cfgMaps').value,
+        'Brochure Link': document.getElementById('cfgBrochure').value,
+        'Viber/WhatsApp Link': document.getElementById('cfgViber').value
+      };
+      google.script.run
+        .withSuccessHandler(function (res) {
+          statusEl.textContent = res.message || 'Saved.';
+        })
+        .withFailureHandler(function (err) {
+          statusEl.textContent = 'Error: ' + err.message;
+        })
+        .handleSaveSettings_({ settings: settingsObj });
+    }
+
+    function openDrawer(id) {
+      const lead = PORTAL_LEADS.find(function (l) { return l.id === id; });
+      if (!lead) return;
+      SELECTED_LEAD = lead;
+
+      document.getElementById('drawerId').textContent = lead.id + ' · Added ' + lead.timestamp;
+      document.getElementById('drawerName').textContent = lead.name;
+      document.getElementById('drawerEmail').textContent = lead.email || '(No email provided)';
+      document.getElementById('drawerPhone').textContent = lead.phone || '(No phone provided)';
+      document.getElementById('drawerModel').textContent = lead.propertyInterest;
+      document.getElementById('drawerBooking').textContent = lead.bookingDateTime || 'No slot booked yet';
+      document.getElementById('drawerStatusSelect').value = lead.status;
+      document.getElementById('drawerMessage').textContent = lead.message || '(No notes)';
+      document.getElementById('replySubject').value = 'Anyana Tanza · ' + lead.propertyInterest + ' (' + lead.id + ')';
+      document.getElementById('replyBody').value = '';
+      document.getElementById('replyStatus').textContent = '';
+
+      const drawer = document.getElementById('leadDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById('leadDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      SELECTED_LEAD = null;
+    }
+
+    function changeLeadStatus() {
+      if (!SELECTED_LEAD) return;
+      const newSt = document.getElementById('drawerStatusSelect').value;
+      google.script.run
+        .withSuccessHandler(function () {
+          SELECTED_LEAD.status = newSt;
+          updateStats();
+          renderLeads();
+        })
+        .handleUpdateStatus_({ inquiryId: SELECTED_LEAD.id, status: newSt });
+    }
+
+    function sendGmailReply() {
+      if (!SELECTED_LEAD) return;
+      if (!SELECTED_LEAD.email) {
+        document.getElementById('replyStatus').textContent = 'This lead has no email address on file.';
+        return;
+      }
+      const subj = document.getElementById('replySubject').value.trim();
+      const body = document.getElementById('replyBody').value.trim();
+      if (!subj || !body) {
+        document.getElementById('replyStatus').textContent = 'Please enter both a subject and message.';
+        return;
+      }
+      const btn = document.getElementById('sendReplyBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Send Email via Gmail';
+          document.getElementById('replyStatus').textContent = res.message || 'Sent.';
+          loadPortal();
+        })
+        .withFailureHandler(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Send Email via Gmail';
+          document.getElementById('replyStatus').textContent = 'Error: ' + err.message;
+        })
+        .handlePortalReply_({
+          inquiryId: SELECTED_LEAD.id,
+          to: SELECTED_LEAD.email,
+          subject: subj,
+          body: body
+        });
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadPortal);
+  </script>
+</body>
+</html>
