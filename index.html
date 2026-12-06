@@ -106,7 +106,18 @@
       backdrop-filter: blur(8px) !important;
       box-shadow: 0 24px 70px rgba(25,23,19,.12) !important;
     }
-    main > section:first-child .hero-card > div:first-child { margin-bottom: clamp(1.25rem, 3vh, 2rem); }
+    main > section:first-child .hero-card > div:first-child {
+      margin-bottom: clamp(1.25rem, 3vh, 2rem);
+      align-items: center;
+    }
+    main > section:first-child .hero-card > div:first-child > div:first-child {
+      gap: 0.65rem;
+    }
+    main > section:first-child .hero-card > div:first-child > div:first-child svg {
+      height: 2.35rem;
+      width: auto;
+      flex-shrink: 0;
+    }
     main > section:first-child .hero-card > div:nth-child(2) { margin-bottom: clamp(.85rem, 2vh, 1.25rem); }
     main > section:first-child .hero-card h1 {
       font-family: 'Instrument Serif', Georgia, serif !important;
@@ -132,8 +143,9 @@
       color: var(--ferro-ink) !important;
       font-family: 'Instrument Serif', Georgia, serif !important;
       font-weight: 400;
-      font-size: 2.35rem;
-      letter-spacing: -.04em;
+      font-size: 2.15rem;
+      line-height: 1;
+      letter-spacing: -.03em;
     }
     main > section:first-child .hero-card > div:first-child > div:first-child span:last-child { color: var(--ferro-muted) !important; font-size: .85rem; }
     main > section:first-child .hero-card > div:first-child > button,
@@ -198,8 +210,8 @@
       }
       main > section:first-child .hero-card > div:first-child { margin-bottom: 2rem; }
       main > section:first-child .hero-card h1 { font-size: clamp(2.85rem, 11.5vw, 4rem) !important; }
-      main > section:first-child .hero-card > div:first-child > div:first-child svg { height: 2.25rem; }
-      main > section:first-child .hero-card > div:first-child > div:first-child span:first-of-type { font-size: 2.1rem; }
+      main > section:first-child .hero-card > div:first-child > div:first-child svg { height: 2.05rem; }
+      main > section:first-child .hero-card > div:first-child > div:first-child span:first-of-type { font-size: 1.85rem; }
       main > section:first-child .hero-card > div:first-child > div:first-child span:last-child { font-size: .72rem; }
       main > section:first-child .hero-card > div:first-child > button { padding-inline: .9rem; }
       main > section:first-child .hero-card > div:last-child > div { gap: .6rem; }
@@ -302,17 +314,6 @@
         });
       }, { passive: true });
 
-      var started = false;
-      var form = document.getElementById('popupLeadForm');
-      if (form) {
-        form.addEventListener('focusin', function () {
-          if (!started) {
-            started = true;
-            track('form_start');
-          }
-        });
-      }
-
       document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
         a.addEventListener('click', function () {
           track('email_click');
@@ -386,37 +387,31 @@
         fetchpriority="high"
         decoding="async"
       />
-      <!-- Soft tonal gradient so the aerial village stays open on the right while left text stays crisp -->
       <div class="absolute inset-0 bg-gradient-to-r from-inkDark/25 via-transparent to-transparent"></div>
 
-      <!-- Left-aligned editorial hero card -->
       <div class="relative z-10 max-w-6xl mx-auto w-full flex-1 flex items-center justify-start">
         <div class="hero-card mr-auto bg-softCream/92 backdrop-blur-md border border-warmStone/90 rounded-2xl p-6 sm:p-8 shadow-sm">
           <div class="flex items-center justify-between gap-4 mb-8">
-            <div class="inline-flex items-center gap-2 px-0 py-1">
-              <svg class="h-5 w-auto" viewBox="0 0 42 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <div class="inline-flex items-center gap-2.5 px-0 py-1">
+              <svg class="h-8 w-auto" viewBox="0 0 42 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M21 15V55" stroke="#9EB038" stroke-width="2.6" stroke-linecap="round" />
                 <path d="M21 3C16.8 9.2 16.8 16.5 21 21.5C25.2 16.5 25.2 9.2 21 3Z" fill="#A5B83B" />
                 <path d="M4.5 18C5.5 25 11.2 29.8 18.8 30.2C18 23.2 12.2 18.4 4.5 18Z" fill="#8C9E32" />
                 <path d="M37.5 18C36.5 25 30.8 29.8 23.2 30.2C24 23.2 29.8 18.4 37.5 18Z" fill="#8C9E32" />
               </svg>
-              <span class="font-serif text-lg text-anyanaTeal leading-none">Anyana</span>
-              <span class="text-[11px] text-warmTaupe hidden sm:inline"></span>
+              <span class="font-serif text-3xl text-anyanaTeal leading-none">Anyana</span>
             </div>
 
             <button
               type="button"
-              onclick="openRequestModal({ tourType: 'In-Person Site Tour', financing: 'Pag-IBIG, Bank & In-House' })"
-              class="bg-inkDark hover:bg-deepOlive text-white text-xs font-semibold px-5 py-2 rounded-full shadow-sm transition cursor-pointer"
+              onclick="openRequestModal({ tourType: 'In-Person Site Tour' })"
+              class="bg-inkDark hover:bg-deepOlive text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm transition cursor-pointer"
             >
               Book a visit
             </button>
           </div>
 
           <div class="mb-4">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-anyanaTeal mb-2">
-              Anyana by Antel Land · Tanza, Cavite
-            </p>
             <h1 class="font-sans font-semibold text-2xl sm:text-4xl lg:text-[48px] text-inkDark leading-[1.08] tracking-tight max-w-2xl">
               A little more room to live. A<br class="hidden sm:block" /> lot more life to enjoy.
             </h1>
@@ -429,24 +424,6 @@
             <p class="mt-2 text-[11px] font-medium text-warmTaupe tabular-nums">
               Four model series · Indicative TCP from ₱6.65M · Antero Soriano Hwy
             </p>
-
-            <!-- Quick intent shortcuts -->
-            <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-              <button
-                type="button"
-                onclick="openRequestModal({ tourType: 'Sample Computation Only', financing: 'Pag-IBIG, Bank & In-House' })"
-                class="px-3 py-1 rounded-full bg-warmBeige hover:bg-warmStone text-charcoal border border-warmStone transition cursor-pointer"
-              >
-                Sample computation
-              </button>
-              <button
-                type="button"
-                onclick="openRequestModal({ tourType: 'Virtual Video Tour (OFW / Remote)' })"
-                class="px-3 py-1 rounded-full bg-warmBeige hover:bg-warmStone text-charcoal border border-warmStone transition cursor-pointer"
-              >
-                Live video tour (OFW)
-              </button>
-            </div>
 
             <div class="mt-4 flex flex-wrap items-center gap-2.5">
               <a
@@ -469,7 +446,6 @@
         </div>
       </div>
 
-      <!-- Bottom Caption Bar over Aerial Ground -->
       <div class="relative z-10 max-w-6xl mx-auto w-full pt-12 flex flex-wrap items-center justify-between gap-2 text-xs text-softCream">
         <span class="font-medium drop-shadow-sm">Anyana Township · Brgy. Sanja Mayor, Tanza, Cavite</span>
         <span class="hidden sm:inline text-softCream/90 drop-shadow-sm">Scroll to explore spaces, architectural sketches &amp; home models</span>
@@ -651,7 +627,7 @@
               <div class="flex items-center gap-4 text-xs tabular-nums">
                 <span class="text-warmTaupe">From <strong class="text-inkDark font-semibold">₱6.65M+</strong></span>
                 <button type="button" onclick="openVirtualTour('Sydney')" class="underline text-anyanaTeal hover:text-deepOlive cursor-pointer">Tour</button>
-                <button type="button" onclick="inquireModel('Sydney - 3 Bedroom · 76 sqm', 6650000)" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
+                <button type="button" onclick="inquireModel('Sydney - 3 Bedroom · 76 sqm')" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
               </div>
             </div>
           </article>
@@ -680,7 +656,7 @@
                 <div class="text-warmTaupe">From <strong class="text-inkDark font-semibold">₱7.40M+</strong></div>
                 <div class="mt-0.5 flex items-center justify-end gap-2.5">
                   <button type="button" onclick="openVirtualTour('Tokyo')" class="underline text-anyanaTeal hover:text-deepOlive cursor-pointer">Tour</button>
-                  <button type="button" onclick="inquireModel('Tokyo - 4 Bedroom · 107 sqm', 7400000)" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
+                  <button type="button" onclick="inquireModel('Tokyo - 4 Bedroom · 107 sqm')" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
                 </div>
               </div>
             </div>
@@ -710,7 +686,7 @@
                 <div class="text-warmTaupe">From <strong class="text-inkDark font-semibold">₱9.60M+</strong></div>
                 <div class="mt-0.5 flex items-center justify-end gap-2.5">
                   <button type="button" onclick="openVirtualTour('New York')" class="underline text-anyanaTeal hover:text-deepOlive cursor-pointer">Tour</button>
-                  <button type="button" onclick="inquireModel('New York - 4 Bedroom · 130 sqm', 9600000)" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
+                  <button type="button" onclick="inquireModel('New York - 4 Bedroom · 130 sqm')" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
                 </div>
               </div>
             </div>
@@ -739,7 +715,7 @@
               <div class="flex items-center gap-4 text-xs tabular-nums">
                 <span class="text-warmTaupe">From <strong class="text-inkDark font-semibold">₱14.50M+</strong></span>
                 <button type="button" onclick="openVirtualTour('Paris')" class="underline text-anyanaTeal hover:text-deepOlive cursor-pointer">Tour</button>
-                <button type="button" onclick="inquireModel('Paris - 4 Bedroom · 187 sqm', 14500000)" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
+                <button type="button" onclick="inquireModel('Paris - 4 Bedroom · 187 sqm')" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
               </div>
             </div>
           </article>
@@ -751,7 +727,7 @@
       </div>
     </section>
 
-    <!-- 4. ARCHITECTURAL SKETCH & TYPOLOGY SHEET (REAL DRIVE SKETCH IMAGES) -->
+    <!-- 4. ARCHITECTURAL SKETCH & TYPOLOGY SHEET -->
     <section id="sketches" class="py-16 sm:py-24 px-4 sm:px-8 bg-softCream paper-texture border-t border-warmStone">
       <div class="max-w-6xl mx-auto">
         <div class="flex items-center justify-between pb-4 border-b border-warmStone text-xs">
@@ -788,7 +764,6 @@
         </div>
 
         <div class="mt-3 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          <!-- Left numbered typology selector -->
           <div class="lg:col-span-3 divide-y divide-warmStone border-t border-b border-warmStone text-xs">
             <button type="button" data-sketch-idx="0" onclick="selectSketch(0)" class="sketch-row w-full py-3.5 text-left flex items-baseline gap-2.5 cursor-pointer font-semibold text-deepOlive">
               <span class="text-[10px] text-warmTaupe tabular-nums">01</span>
@@ -808,7 +783,6 @@
             </button>
           </div>
 
-          <!-- Center Architectural Sketch Image from Drive Folder -->
           <div class="lg:col-span-6 bg-warmBeige border border-warmStone rounded-2xl p-3 sm:p-4">
             <div
               class="relative aspect-[4/3] w-full bg-softCream rounded-xl overflow-hidden flex items-center justify-center cursor-pointer group"
@@ -828,7 +802,6 @@
             </div>
           </div>
 
-          <!-- Right sheet spec table & prev/next controls -->
           <div class="lg:col-span-3 flex flex-col justify-between">
             <div class="border border-warmStone rounded-xl overflow-hidden bg-warmBeige text-[11px] divide-y divide-warmStone">
               <div class="px-3.5 py-2.5 font-semibold text-inkDark">Anyana Tanza · Antel Land</div>
@@ -887,17 +860,16 @@
           </div>
         </div>
 
-<div class="mt-8 bg-warmBeige border border-warmStone rounded-2xl overflow-hidden">
-  <img
-    src="https://drive.google.com/thumbnail?id=1HY-kdGHM-mZrnJvS595LJ7jApMY9qe27&sz=w1600"
-    onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1HY-kdGHM-mZrnJvS595LJ7jApMY9qe27&sz=w1600';"
-    alt="Anyana township road and greenery in Tanza, Cavite"
-    class="w-full h-auto block warm-photo"
-    loading="lazy"
-    decoding="async"
-  />
-</div>
-
+        <div class="mt-8 bg-warmBeige border border-warmStone rounded-2xl overflow-hidden">
+          <img
+            src="https://drive.google.com/thumbnail?id=1HY-kdGHM-mZrnJvS595LJ7jApMY9qe27&sz=w1600"
+            onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1bhRmJi2ZWFq_X217Bnx_Ovk8-8_GFy05&sz=w1600';"
+            alt="Anyana township road and greenery in Tanza, Cavite"
+            class="w-full h-auto block warm-photo"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
 
         <div class="mt-8 grid lg:grid-cols-12 gap-8 items-start text-xs">
           <div class="lg:col-span-5 grid grid-cols-3 gap-4 tabular-nums bg-softCream border border-warmStone rounded-2xl p-4">
@@ -958,7 +930,7 @@
               ></iframe>
             </div>
             <div class="flex items-center justify-between text-xs px-1">
-              <span class="font-semibold text-inkDark">A haven within reach, Antel Grand Village Island Community is strategically located between the towns of Kawit and General Trias Cavite</span>
+              <span class="font-semibold text-inkDark">A haven within reach, Antel Grand Village Island Community</span>
               <a href="https://www.youtube.com/@Antel_LandPH" target="_blank" rel="noopener noreferrer" class="text-anyanaTeal hover:text-deepOlive underline">@Antel_LandPH</a>
             </div>
           </div>
@@ -966,7 +938,7 @@
       </div>
     </section>
 
-    <!-- 6. TRUST, DISCOVERY OFFER & CLEAN ALIGNED "PLAN YOUR VISIT" SECTION -->
+    <!-- 6. TRUST & 2-STEP INQUIRY + INSTANT VIEWING SCHEDULER -->
     <section id="promise" class="py-16 sm:py-24 px-4 sm:px-8 bg-softCream paper-texture border-t border-warmStone">
       <div class="max-w-6xl mx-auto">
         <div class="grid lg:grid-cols-12 gap-8 items-start">
@@ -977,7 +949,7 @@
           </div>
           <div class="lg:col-span-6 lg:pt-1">
             <p class="text-xs sm:text-sm text-warmTaupe leading-relaxed max-w-md">
-              Anyana is an Antel Land township in Tanza, Cavite, represented here by Inner SPARC Realty Corp. Every request includes clear sample computations, financing guidance, and zero-pressure walkthrough options.
+              Anyana is an Antel Land township in Tanza, Cavite, represented here by Inner SPARC Realty Corp. Submit your inquiry first, then pick an open Site Tripping or Zoom slot right away.
             </p>
           </div>
         </div>
@@ -992,18 +964,18 @@
             <div class="text-warmTaupe mt-1">Written assumptions explained</div>
           </div>
           <div class="bg-warmBeige border border-warmStone rounded-xl p-4">
-            <div class="font-semibold text-inkDark">Site or Live Video Tour</div>
+            <div class="font-semibold text-inkDark">Site or Live Zoom Tour</div>
             <div class="text-warmTaupe mt-1">For Cavite &amp; OFW buyers</div>
           </div>
           <div class="bg-warmBeige border border-warmStone rounded-xl p-4">
-            <div class="font-semibold text-inkDark">No-Pressure Review</div>
-            <div class="text-warmTaupe mt-1">Confirm lot &amp; terms first</div>
+            <div class="font-semibold text-inkDark">Calendar + Reminders</div>
+            <div class="text-warmTaupe mt-1">24h &amp; 2h email reminders</div>
           </div>
         </div>
 
-        <!-- Contained & Proportionate Split Card for "Plan your visit" -->
+        <!-- Split Card: Left Photo + Right 2-Step Inquiry & Instant Booking Widget -->
         <div id="get-started" class="mt-14 bg-warmBeige border border-warmStone rounded-3xl overflow-hidden shadow-sm grid lg:grid-cols-12">
-          <div class="lg:col-span-6 relative h-72 sm:h-96 lg:h-auto lg:min-h-[480px] overflow-hidden bg-warmStone">
+          <div class="lg:col-span-6 relative h-72 sm:h-96 lg:h-auto lg:min-h-[520px] overflow-hidden bg-warmStone">
             <img
               src="https://drive.google.com/thumbnail?id=1uEFrKAENE3C0BQWkVFI6j70HIPkYeg7G&sz=w1600"
               onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=13RKecEvKZWK10R2WudJJi3b9X3YdLZMT&sz=w1600';"
@@ -1013,82 +985,145 @@
               decoding="async"
             />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-inkDark/80 via-inkDark/35 to-transparent p-5 sm:p-6 text-softCream">
-              <p class="text-[11px] uppercase tracking-widest text-brandGreen font-semibold">Anyana Tanza · Cavite</p>
+              <p class="text-[11px] uppercase tracking-widest text-brandGreen font-semibold">Anyana Tanza - Antel Land Township</p>
               <p class="text-xs sm:text-sm text-softCream/95 mt-0.5">
-                Walk through the community in person or schedule a guided live video call.
+                Walk through Anyana in Tanza, Cavite or book a live Zoom presentation.
               </p>
             </div>
           </div>
 
           <div class="lg:col-span-6 bg-inkDark text-softCream p-7 sm:p-10 flex flex-col justify-center">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-brandGreen">Inner SPARC Realty Corp.</span>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mt-1">Plan your visit</h2>
-            <p class="mt-1.5 text-xs text-softCream/70">We reply with sample computation details and walkthrough options.</p>
+            <!-- STEP 1: INQUIRY FORM -->
+            <div id="step1InquiryBox">
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-brandGreen">Step 1 of 2 · Sample Computation &amp; Inquiry</span>
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mt-1">Request details &amp; viewing</h2>
+              <p class="mt-1 text-xs text-softCream/70">Save your inquiry first, then choose an open viewing time in Step 2.</p>
 
-            <form id="inlineVisitForm" class="mt-6 space-y-4 text-xs">
-              <div>
-                <label for="inlineFullName" class="block text-softCream/75 mb-1">Full name *</label>
-                <input
-                  id="inlineFullName"
-                  name="fullName"
-                  type="text"
-                  required
-                  placeholder="Your name"
-                  class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2 py-2 text-softCream placeholder:text-softCream/40 outline-none"
-                />
-              </div>
+              <form id="instantInquiryForm" class="mt-5 space-y-3.5 text-xs">
+                <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
-              <div>
-                <label for="inlinePhone" class="block text-softCream/75 mb-1">Mobile / Viber / WhatsApp *</label>
-                <input
-                  id="inlinePhone"
-                  name="phone"
-                  type="tel"
-                  required
-                  placeholder="0917 123 4567"
-                  class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2 py-2 text-softCream placeholder:text-softCream/40 outline-none"
-                />
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="inlineModel" class="block text-softCream/75 mb-1">Model</label>
-                  <select
-                    id="inlineModel"
-                    class="w-full bg-inkDark border-b border-warmStone/30 focus:border-brandGreen py-2 text-softCream outline-none"
-                  >
-                    <option value="Sydney - 3 Bedroom · 76 sqm">Sydney · 76 sqm (₱6.65M+)</option>
-                    <option value="Tokyo - 4 Bedroom · 107 sqm" selected>Tokyo · 107 sqm (₱7.40M+)</option>
-                    <option value="New York - 4 Bedroom · 130 sqm">New York · 130 sqm (₱9.60M+)</option>
-                    <option value="Paris - 4 Bedroom · 187 sqm">Paris · 187 sqm (₱14.50M+)</option>
-                  </select>
+                  <label for="ibFullName" class="block text-softCream/75 mb-1">Full Name *</label>
+                  <input
+                    id="ibFullName"
+                    name="fullName"
+                    type="text"
+                    required
+                    placeholder="Full name"
+                    class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2.5 py-2 text-softCream placeholder:text-softCream/40 outline-none"
+                  />
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="ibEmail" class="block text-softCream/75 mb-1">Email Address *</label>
+                    <input
+                      id="ibEmail"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="you@email.com"
+                      class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2.5 py-2 text-softCream placeholder:text-softCream/40 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="ibPhone" class="block text-softCream/75 mb-1">Phone / Viber / WhatsApp *</label>
+                    <input
+                      id="ibPhone"
+                      name="phone"
+                      type="tel"
+                      required
+                      placeholder="0945 608 5504"
+                      class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2.5 py-2 text-softCream placeholder:text-softCream/40 outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="ibModel" class="block text-softCream/75 mb-1">Home Model</label>
+                    <select
+                      id="ibModel"
+                      name="model"
+                      class="w-full bg-inkDark border-b border-warmStone/30 focus:border-brandGreen py-2 text-softCream outline-none"
+                    >
+                      <option value="Sydney - 3 Bedroom · 76 sqm">Sydney · 76 sqm (From ₱6.65M+)</option>
+                      <option value="Tokyo - 4 Bedroom · 107 sqm" selected>Tokyo · 107 sqm (From ₱7.40M+)</option>
+                      <option value="New York - 4 Bedroom · 130 sqm">New York · 130 sqm (From ₱9.60M+)</option>
+                      <option value="Paris - 4 Bedroom · 187 sqm">Paris · 187 sqm (From ₱14.50M+)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="ibTourType" class="block text-softCream/75 mb-1">Preferred Viewing</label>
+                    <select
+                      id="ibTourType"
+                      name="tourType"
+                      class="w-full bg-inkDark border-b border-warmStone/30 focus:border-brandGreen py-2 text-softCream outline-none"
+                    >
+                      <option value="In-Person Site Tour">In-Person Site Tour (Tanza, Cavite)</option>
+                      <option value="Online Zoom Presentation">Online Zoom Presentation (OFW / Remote)</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div>
-                  <label for="inlineTourType" class="block text-softCream/75 mb-1">Preferred option</label>
-                  <select
-                    id="inlineTourType"
-                    class="w-full bg-inkDark border-b border-warmStone/30 focus:border-brandGreen py-2 text-softCream outline-none"
-                  >
-                    <option value="In-Person Site Tour">Private tour - in person</option>
-                    <option value="Virtual Video Tour (OFW / Remote)">Private tour - live video</option>
-                    <option value="Sample Computation Only">Sample computation only</option>
-                  </select>
+                  <label for="ibMessage" class="block text-softCream/75 mb-1">Financing &amp; Notes</label>
+                  <input
+                    id="ibMessage"
+                    name="message"
+                    type="text"
+                    placeholder="Pag-IBIG, Bank, or In-House financing · Preferred tripping day..."
+                    class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2.5 py-2 text-softCream placeholder:text-softCream/40 outline-none"
+                  />
                 </div>
+
+                <button
+                  id="ibSubmitInquiryBtn"
+                  type="submit"
+                  class="mt-2 w-full bg-brandGreen hover:bg-deepOlive text-inkDark hover:text-white font-semibold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  <span>Save Inquiry &amp; View Slots</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <div id="ibInquiryError" class="hidden text-amber-300 text-xs font-medium"></div>
+              </form>
+            </div>
+
+            <!-- STEP 2: INSTANT BOOKING SCHEDULER -->
+            <div id="step2BookingBox" class="hidden space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-widest text-brandGreen">Step 2 of 2 · Viewing Schedule</span>
+                  <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mt-0.5">Select a viewing time</h2>
+                  <p id="ibRefBanner" class="text-xs text-softCream/70 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="resetInstantBooking()" class="text-xs underline text-softCream/70 hover:text-white cursor-pointer">New inquiry</button>
               </div>
 
-              <button
-                type="submit"
-                class="mt-2 w-full bg-brandGreen hover:bg-deepOlive text-inkWhite hover:text-white font-semibold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer"
-              >
-                <span>Book a private visit</span>
-                <span aria-hidden="true">→</span>
-              </button>
+              <div id="ibSlotsLoading" class="text-xs text-softCream/75 py-4">Checking available viewing slots...</div>
+              <div id="ibSlotsContainer" class="space-y-3 max-h-60 overflow-y-auto pr-1 text-xs"></div>
 
-              <p class="text-[11px] text-softCream/55 leading-relaxed">
-                Confirm latest price list, lot availability, and official project terms directly before reserving.
-              </p>
-            </form>
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  id="ibConfirmSlotBtn"
+                  type="button"
+                  onclick="confirmSelectedSlot()"
+                  disabled
+                  class="px-5 py-2.5 rounded-xl bg-brandGreen disabled:opacity-40 hover:bg-deepOlive text-inkDark hover:text-white font-semibold text-xs transition cursor-pointer"
+                >
+                  Lock In Viewing
+                </button>
+                <button type="button" onclick="skipBookingForNow()" class="text-xs text-softCream/65 hover:text-softCream underline cursor-pointer">
+                  Send computation only
+                </button>
+              </div>
+              <div id="ibBookingFeedback" class="hidden rounded-xl p-3 text-xs font-semibold bg-deepOlive/40 border border-brandGreen text-softCream"></div>
+            </div>
+
+            <p class="mt-4 text-[11px] text-softCream/55 leading-relaxed">
+              Indicative figures only. Confirm official availability and terms with Inner SPARC Realty Corp. before reserving.
+            </p>
           </div>
         </div>
       </div>
@@ -1118,7 +1153,7 @@
           <div class="text-softCream/45 mb-2">Contact</div>
           <div class="text-softCream/80">Antero Soriano Hwy, Tanza, Cavite</div>
           <div><a href="mailto:canilangdaisyjane@gmail.com" class="text-softCream/80 hover:text-brandGreen transition">canilangdaisyjane@gmail.com</a></div>
-          <div><button type="button" onclick="openRequestModal({ tourType: 'Sample Computation Only' })" class="text-brandGreen hover:underline cursor-pointer">Request Free Computation</button></div>
+          <div><a href="#get-started" class="text-brandGreen hover:underline">Book Viewing or Computation</a></div>
         </div>
 
         <div class="lg:col-span-2 space-y-1.5">
@@ -1141,396 +1176,159 @@
     </div>
   </footer>
 
-  <!-- POPUP MODAL: REQUEST FREE COMPUTATION & TOUR -->
+  <!-- POPUP MODAL: 2-STEP INQUIRY & INSTANT VIEWING SCHEDULER -->
   <div id="requestComputationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-inkDark/70 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
-    <div class="bg-softCream border border-warmStone rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-6 sm:p-8">
-      <div class="flex items-start justify-between gap-4 border-b border-warmStone pb-4">
+    <div class="bg-inkDark text-softCream border border-warmStone/25 rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-warmStone/15 pb-4">
         <div>
-          <span class="text-xs font-bold text-anyanaTeal">Inner SPARC Realty Corp. · Anyana Tanza</span>
-          <h2 id="requestModalTitle" class="font-serif text-2xl sm:text-4xl text-deepOlive mt-0.5">
-            Request Free Computation &amp; Tour
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-brandGreen">Anyana Tanza - Antel Land Township</span>
+          <h2 id="requestModalTitle" class="text-2xl sm:text-3xl font-semibold tracking-tight mt-1">
+            Book a Visit &amp; Computation
           </h2>
-          <p class="text-xs sm:text-sm text-warmTaupe mt-1">
-            100% free · No obligation · Receive sample figures and schedule your site or video walkthrough.
+          <p class="text-xs text-softCream/70 mt-1">
+            Step 1 saves your inquiry; Step 2 lets you pick an open viewing slot right inside this popup.
           </p>
         </div>
         <button
           type="button"
           onclick="closeRequestModal()"
-          class="w-9 h-9 rounded-full bg-warmBeige hover:bg-warmStone border border-warmStone flex items-center justify-center text-charcoal font-bold shrink-0 cursor-pointer"
-          aria-label="Close request modal"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-warmStone/20 flex items-center justify-center text-softCream font-bold shrink-0 cursor-pointer"
+          aria-label="Close booking popup"
         >
           &#10005;
         </button>
       </div>
 
-      <form id="popupLeadForm" class="mt-5 space-y-4">
-        <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-        <input type="hidden" id="popupTcpInput" name="tcp" value="" />
+      <!-- POPUP STEP 1 -->
+      <div id="modalStep1Box" class="mt-5">
+        <div class="text-[11px] font-semibold uppercase tracking-widest text-brandGreen mb-2">Step 1 of 2 · Visitor Details</div>
+        <form id="modalBookingForm" class="space-y-3.5 text-xs">
+          <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
-        <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label for="popupFullName" class="block text-xs font-semibold text-charcoal mb-1">Full Name *</label>
+            <label for="mbFullName" class="block text-softCream/75 mb-1">Full Name *</label>
             <input
-              id="popupFullName"
-              type="text"
+              id="mbFullName"
               name="fullName"
+              type="text"
               required
-              placeholder="Juan Dela Cruz"
-              autocomplete="name"
-              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+              placeholder="Full name"
+              class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2.5 py-2 text-softCream placeholder:text-softCream/40 outline-none"
             />
           </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="mbEmail" class="block text-softCream/75 mb-1">Email Address *</label>
+              <input
+                id="mbEmail"
+                name="email"
+                type="email"
+                required
+                placeholder="you@email.com"
+                class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2.5 py-2 text-softCream placeholder:text-softCream/40 outline-none"
+              />
+            </div>
+            <div>
+              <label for="mbPhone" class="block text-softCream/75 mb-1">Phone / Viber / WhatsApp *</label>
+              <input
+                id="mbPhone"
+                name="phone"
+                type="tel"
+                required
+                placeholder="0945 608 5504"
+                class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2.5 py-2 text-softCream placeholder:text-softCream/40 outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="mbModel" class="block text-softCream/75 mb-1">Home Model</label>
+              <select
+                id="mbModel"
+                name="model"
+                class="w-full bg-inkDark border-b border-warmStone/30 focus:border-brandGreen py-2 text-softCream outline-none"
+              >
+                <option value="Sydney - 3 Bedroom · 76 sqm">Sydney · 76 sqm (From ₱6.65M+)</option>
+                <option value="Tokyo - 4 Bedroom · 107 sqm" selected>Tokyo · 107 sqm (From ₱7.40M+)</option>
+                <option value="New York - 4 Bedroom · 130 sqm">New York · 130 sqm (From ₱9.60M+)</option>
+                <option value="Paris - 4 Bedroom · 187 sqm">Paris · 187 sqm (From ₱14.50M+)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="mbTourType" class="block text-softCream/75 mb-1">Viewing Format</label>
+              <select
+                id="mbTourType"
+                name="tourType"
+                class="w-full bg-inkDark border-b border-warmStone/30 focus:border-brandGreen py-2 text-softCream outline-none"
+              >
+                <option value="In-Person Site Tour">In-Person Site Tour (Tanza, Cavite)</option>
+                <option value="Online Zoom Presentation">Online Zoom Presentation (OFW / Remote)</option>
+              </select>
+            </div>
+          </div>
+
           <div>
-            <label for="popupPhone" class="block text-xs font-semibold text-charcoal mb-1">Mobile / Viber / WhatsApp *</label>
+            <label for="mbMessage" class="block text-softCream/75 mb-1">Financing &amp; Notes</label>
             <input
-              id="popupPhone"
-              type="tel"
-              name="phone"
-              required
-              placeholder="0917 123 4567"
-              autocomplete="tel"
-              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+              id="mbMessage"
+              name="message"
+              type="text"
+              placeholder="Pag-IBIG, Bank, or In-House financing · Preferred visit day..."
+              class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2.5 py-2 text-softCream placeholder:text-softCream/40 outline-none"
             />
           </div>
+
+          <button
+            id="mbSubmitInquiryBtn"
+            type="submit"
+            class="mt-2 w-full bg-brandGreen hover:bg-deepOlive text-inkDark hover:text-white font-semibold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span>Save Inquiry &amp; View Slots</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <div id="mbInquiryError" class="hidden text-amber-300 text-xs font-medium"></div>
+        </form>
+      </div>
+
+      <!-- POPUP STEP 2 -->
+      <div id="modalStep2Box" class="hidden mt-5 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brandGreen">Step 2 of 2 · Viewing Schedule</span>
+            <h3 class="text-xl sm:text-2xl font-semibold tracking-tight mt-0.5">Select a viewing time</h3>
+            <p id="mbRefBanner" class="text-xs text-softCream/70 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="resetModalBooking()" class="text-xs underline text-softCream/70 hover:text-white cursor-pointer">New inquiry</button>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label for="popupEmail" class="block text-xs font-semibold text-charcoal mb-1">Email Address</label>
-            <input
-              id="popupEmail"
-              type="email"
-              name="email"
-              placeholder="juan@email.com"
-              autocomplete="email"
-              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
-            />
-          </div>
-          <div>
-            <label for="popupModelSelect" class="block text-xs font-semibold text-charcoal mb-1">Home Model</label>
-            <select
-              id="popupModelSelect"
-              name="model"
-              onchange="syncModalTcpFromModel()"
-              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
-            >
-              <option value="Sydney - 3 Bedroom · 76 sqm">Sydney - 3 Bedroom · 76 sqm (Est. ₱6.65M+)</option>
-              <option value="Tokyo - 4 Bedroom · 107 sqm" selected>Tokyo - 4 Bedroom · 107 sqm (Est. ₱7.40M+)</option>
-              <option value="New York - 4 Bedroom · 130 sqm">New York - 4 Bedroom · 130 sqm (Est. ₱9.60M+)</option>
-              <option value="Paris - 4 Bedroom · 187 sqm">Paris - 4 Bedroom · 187 sqm (Est. ₱14.50M+)</option>
-            </select>
-          </div>
+        <div id="mbSlotsLoading" class="text-xs text-softCream/75 py-4">Checking available viewing slots...</div>
+        <div id="mbSlotsContainer" class="space-y-3 max-h-60 overflow-y-auto pr-1 text-xs"></div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="mbConfirmSlotBtn"
+            type="button"
+            onclick="confirmModalSelectedSlot()"
+            disabled
+            class="px-5 py-2.5 rounded-xl bg-brandGreen disabled:opacity-40 hover:bg-deepOlive text-inkDark hover:text-white font-semibold text-xs transition cursor-pointer"
+          >
+            Lock In Viewing
+          </button>
+          <button type="button" onclick="skipModalBookingForNow()" class="text-xs text-softCream/65 hover:text-softCream underline cursor-pointer">
+            Send computation only
+          </button>
         </div>
+        <div id="mbBookingFeedback" class="hidden rounded-xl p-3 text-xs font-semibold bg-deepOlive/40 border border-brandGreen text-softCream"></div>
+      </div>
 
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label for="popupTourType" class="block text-xs font-semibold text-charcoal mb-1">Preferred Option</label>
-            <select
-              id="popupTourType"
-              name="tourType"
-              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
-            >
-              <option value="In-Person Site Tour">Private tour - in person</option>
-              <option value="Virtual Video Tour (OFW / Remote)">Private tour - live video</option>
-              <option value="Sample Computation Only">Computation first only</option>
-            </select>
-          </div>
-          <div>
-            <label for="popupFinancing" class="block text-xs font-semibold text-charcoal mb-1">Financing Path</label>
-            <select
-              id="popupFinancing"
-              name="financing"
-              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
-            >
-              <option value="Pag-IBIG, Bank & In-House">Pag-IBIG, Bank and In-House</option>
-              <option value="Pag-IBIG Financing">Pag-IBIG Financing</option>
-              <option value="Bank Financing">Bank Financing</option>
-              <option value="In-House Financing">In-House Financing</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label for="popupNotes" class="block text-xs font-semibold text-charcoal mb-1">Notes / Preferred Date</label>
-          <input
-            id="popupNotes"
-            type="text"
-            name="notes"
-            placeholder="Preferred tripping date, target monthly budget, or questions..."
-            class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
-          />
-        </div>
-
-        <p class="text-[11px] leading-relaxed text-warmTaupe">
-          By submitting, you allow Inner SPARC Realty Corp. to use the contact details you provide to respond to this inquiry and coordinate the requested computation or walkthrough. Please avoid entering sensitive personal information in the notes field.
-        </p>
-
-        <button
-          type="submit"
-          id="popupSubmitBtn"
-          class="w-full bg-brandGreen hover:bg-deepOlive text-white font-semibold py-3 px-6 rounded-full transition text-sm cursor-pointer"
-        >
-          Request Free Computation &amp; Tour
-        </button>
-
-        <div id="popupFormStatus" class="hidden rounded-xl p-3.5 text-xs font-semibold" role="status" aria-live="polite"></div>
-      </form>
+      <p class="mt-4 text-[11px] text-softCream/55 leading-relaxed">
+        Indicative figures only. Confirm official availability and terms with Inner SPARC Realty Corp. before reserving.
+      </p>
     </div>
   </div>
-
-  <div id="anyanaInstantBookingWidget" class="bg-[#191713] text-[#faf9f5] p-6 sm:p-8 rounded-2xl border border-[#deded9]/20">
-  <!-- STEP 1: INQUIRY FORM -->
-  <div id="step1InquiryBox">
-    <span class="text-[11px] font-semibold uppercase tracking-widest text-[#97A848]">Step 1 of 2 · Free Inquiry</span>
-    <h3 class="text-2xl font-semibold mt-1">Request Info &amp; Pick a Viewing Slot</h3>
-    <p class="text-xs text-[#faf9f5]/70 mt-1">Fill out your details first, then choose an open Site Tripping or Zoom slot.</p>
-
-    <form id="instantInquiryForm" class="mt-5 space-y-3.5 text-xs">
-      <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-
-      <div>
-        <label for="ibFullName" class="block text-[#faf9f5]/80 mb-1">Full Name *</label>
-        <input id="ibFullName" name="fullName" type="text" required placeholder="Juan Dela Cruz"
-          class="w-full bg-white/5 border-b border-[#deded9]/30 focus:border-[#97A848] px-2.5 py-2 text-[#faf9f5] placeholder:text-[#faf9f5]/40 outline-none" />
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-3.5">
-        <div>
-          <label for="ibEmail" class="block text-[#faf9f5]/80 mb-1">Email Address *</label>
-          <input id="ibEmail" name="email" type="email" required placeholder="juan@email.com"
-            class="w-full bg-white/5 border-b border-[#deded9]/30 focus:border-[#97A848] px-2.5 py-2 text-[#faf9f5] placeholder:text-[#faf9f5]/40 outline-none" />
-        </div>
-        <div>
-          <label for="ibPhone" class="block text-[#faf9f5]/80 mb-1">Mobile / Viber / WhatsApp *</label>
-          <input id="ibPhone" name="phone" type="tel" required placeholder="0917 123 4567"
-            class="w-full bg-white/5 border-b border-[#deded9]/30 focus:border-[#97A848] px-2.5 py-2 text-[#faf9f5] placeholder:text-[#faf9f5]/40 outline-none" />
-        </div>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-3.5">
-        <div>
-          <label for="ibModel" class="block text-[#faf9f5]/80 mb-1">Preferred Model / Lot</label>
-          <select id="ibModel" name="model" class="w-full bg-[#191713] border-b border-[#deded9]/30 focus:border-[#97A848] py-2 text-[#faf9f5] outline-none">
-            <option value="Sydney - 3 Bedroom · 76 sqm">Sydney · 76 sqm (Est. ₱6.65M+)</option>
-            <option value="Tokyo - 4 Bedroom · 107 sqm" selected>Tokyo · 107 sqm (Est. ₱7.40M+)</option>
-            <option value="New York - 4 Bedroom · 130 sqm">New York · 130 sqm (Est. ₱9.60M+)</option>
-            <option value="Paris - 4 Bedroom · 187 sqm">Paris · 187 sqm (Est. ₱14.50M+)</option>
-          </select>
-        </div>
-        <div>
-          <label for="ibTourType" class="block text-[#faf9f5]/80 mb-1">Viewing Format</label>
-          <select id="ibTourType" name="tourType" class="w-full bg-[#191713] border-b border-[#deded9]/30 focus:border-[#97A848] py-2 text-[#faf9f5] outline-none">
-            <option value="In-Person Site Tour">Site Tripping (Tanza, Cavite)</option>
-            <option value="Online Zoom Presentation">Online Zoom Presentation</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label for="ibMessage" class="block text-[#faf9f5]/80 mb-1">Message / Budget Notes</label>
-        <input id="ibMessage" name="message" type="text" placeholder="Target move-in timeline, financing preference, or questions..."
-          class="w-full bg-white/5 border-b border-[#deded9]/30 focus:border-[#97A848] px-2.5 py-2 text-[#faf9f5] placeholder:text-[#faf9f5]/40 outline-none" />
-      </div>
-
-      <button id="ibSubmitInquiryBtn" type="submit"
-        class="mt-2 w-full bg-[#97A848] hover:bg-[#596c55] text-[#191713] hover:text-white font-semibold py-3 px-5 rounded-xl transition cursor-pointer">
-        Continue to Instant Viewing Slots →
-      </button>
-      <div id="ibInquiryError" class="hidden text-amber-300 text-xs font-medium"></div>
-    </form>
-  </div>
-
-  <!-- STEP 2: INSTANT BOOKING SCHEDULER -->
-  <div id="step2BookingBox" class="hidden space-y-4">
-    <div class="flex items-start justify-between gap-2">
-      <div>
-        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#97A848]">Step 2 of 2 · Instant Booking</span>
-        <h3 class="text-2xl font-semibold mt-0.5">Select Date &amp; Time</h3>
-        <p id="ibRefBanner" class="text-xs text-[#faf9f5]/70 mt-0.5"></p>
-      </div>
-      <button type="button" onclick="resetInstantBooking()" class="text-xs underline text-[#faf9f5]/70 hover:text-white cursor-pointer">Start over</button>
-    </div>
-
-    <div id="ibSlotsLoading" class="text-xs text-[#faf9f5]/75 py-4">Loading real-time available slots...</div>
-    <div id="ibSlotsContainer" class="space-y-3 max-h-64 overflow-y-auto pr-1 text-xs"></div>
-
-    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
-      <button id="ibConfirmSlotBtn" type="button" onclick="confirmSelectedSlot()" disabled
-        class="px-5 py-2.5 rounded-xl bg-[#97A848] disabled:opacity-40 hover:bg-[#596c55] text-[#191713] hover:text-white font-semibold text-xs transition cursor-pointer">
-        Lock In Viewing &amp; Send Calendar Invite
-      </button>
-      <button type="button" onclick="skipBookingForNow()" class="text-xs text-[#faf9f5]/65 hover:text-[#faf9f5] underline cursor-pointer">
-        Skip for now (send info only)
-      </button>
-    </div>
-    <div id="ibBookingFeedback" class="hidden rounded-xl p-3 text-xs font-semibold bg-[#596c55]/30 border border-[#97A848] text-[#faf9f5]"></div>
-  </div>
-</div>
-
-<script>
-  (function () {
-    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbxT5nr_DrYjRh6nBq4smR8R_ZuUTLjSGSecPmKdHNutf5Ia4gLDvuETznEMaRw4t7zTSg/exec';
-    let currentLead = { inquiryId: '', fullName: '', email: '', phone: '', model: '', tourType: '' };
-    let selectedSlotValue = '';
-
-    async function postToBookingApi(payload) {
-      const resp = await fetch(BOOKING_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-        redirect: 'follow'
-      });
-      const txt = await resp.text();
-      return JSON.parse(txt);
-    }
-
-    async function fetchAvailableSlots(tourType) {
-      const loadingEl = document.getElementById('ibSlotsLoading');
-      const container = document.getElementById('ibSlotsContainer');
-      loadingEl.classList.remove('hidden');
-      container.innerHTML = '';
-      selectedSlotValue = '';
-      document.getElementById('ibConfirmSlotBtn').disabled = true;
-
-      try {
-        const url = BOOKING_API_URL + '?mode=slots&tourType=' + encodeURIComponent(tourType || 'In-Person Site Tour');
-        const resp = await fetch(url, { redirect: 'follow' });
-        const data = await resp.json();
-        loadingEl.classList.add('hidden');
-
-        if (!data.success || !data.days || !data.days.length) {
-          container.innerHTML = '<p class="text-[#faf9f5]/70">No open slots in the next 14 days. We will reach out via Viber/email to coordinate.</p>';
-          return;
-        }
-
-        container.innerHTML = data.days.map(function (day) {
-          const btns = day.slots.map(function (sl) {
-            return (
-              '<button type="button" data-slot="' + sl.value + '" onclick="window.__pickAnyanaSlot(this)" ' +
-              'class="ib-slot-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-[#deded9]/25 text-[#faf9f5] font-medium transition cursor-pointer">' +
-              sl.displayTime + '</button>'
-            );
-          }).join('');
-          return (
-            '<div class="border-b border-[#deded9]/15 pb-2.5">' +
-              '<div class="font-semibold text-[#97A848] mb-1.5">' + day.label + ' (' + day.date + ')</div>' +
-              '<div class="flex flex-wrap gap-2">' + btns + '</div>' +
-            '</div>'
-          );
-        }).join('');
-      } catch (err) {
-        loadingEl.classList.add('hidden');
-        container.innerHTML = '<p class="text-amber-300">Unable to load slots right now. Your inquiry is already saved.</p>';
-      }
-    }
-
-    window.__pickAnyanaSlot = function (btn) {
-      selectedSlotValue = btn.getAttribute('data-slot') || '';
-      document.querySelectorAll('.ib-slot-btn').forEach(function (b) {
-        const active = b === btn;
-        b.className = 'ib-slot-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer ' +
-          (active ? 'bg-[#97A848] text-[#191713] font-semibold border border-[#97A848]' : 'bg-white/10 hover:bg-white/20 border border-[#deded9]/25 text-[#faf9f5]');
-      });
-      document.getElementById('ibConfirmSlotBtn').disabled = !selectedSlotValue;
-    };
-
-    document.getElementById('instantInquiryForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const f = e.target;
-      if (f.website_url && f.website_url.value.trim() !== '') return;
-
-      const btn = document.getElementById('ibSubmitInquiryBtn');
-      const errEl = document.getElementById('ibInquiryError');
-      errEl.classList.add('hidden');
-      btn.disabled = true;
-      btn.textContent = 'Saving inquiry...';
-
-      const payload = {
-        action: 'new_inquiry',
-        website_url: '',
-        fullName: f.fullName.value.trim(),
-        email: f.email.value.trim(),
-        phone: f.phone.value.trim(),
-        model: f.model.value,
-        tourType: f.tourType.value,
-        message: f.message.value.trim()
-      };
-
-      try {
-        const res = await postToBookingApi(payload);
-        if (!res.success) throw new Error(res.message || 'Could not save inquiry.');
-
-        currentLead = {
-          inquiryId: res.inquiryId || '',
-          fullName: payload.fullName,
-          email: payload.email,
-          phone: payload.phone,
-          model: payload.model,
-          tourType: payload.tourType
-        };
-
-        document.getElementById('step1InquiryBox').classList.add('hidden');
-        document.getElementById('step2BookingBox').classList.remove('hidden');
-        document.getElementById('ibRefBanner').textContent =
-          'Ref ' + currentLead.inquiryId + ' · ' + currentLead.model + ' (' + currentLead.tourType + ')';
-
-        await fetchAvailableSlots(currentLead.tourType);
-      } catch (err) {
-        errEl.textContent = err.message;
-        errEl.classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Continue to Instant Viewing Slots →';
-      }
-    });
-
-    window.confirmSelectedSlot = async function () {
-      if (!selectedSlotValue) return;
-      const btn = document.getElementById('ibConfirmSlotBtn');
-      const fb = document.getElementById('ibBookingFeedback');
-      btn.disabled = true;
-      btn.textContent = 'Booking slot...';
-
-      try {
-        const res = await postToBookingApi({
-          action: 'book_slot',
-          inquiryId: currentLead.inquiryId,
-          fullName: currentLead.fullName,
-          email: currentLead.email,
-          phone: currentLead.phone,
-          model: currentLead.model,
-          tourType: currentLead.tourType,
-          bookingDateTime: selectedSlotValue
-        });
-        if (!res.success) throw new Error(res.message || 'Booking failed.');
-
-        fb.textContent = 'Booked for ' + selectedSlotValue + ' PHT! Check your email for the confirmation & Google Calendar invite.';
-        fb.classList.remove('hidden');
-        btn.textContent = 'Viewing Locked In';
-      } catch (err) {
-        fb.textContent = 'Could not complete booking: ' + err.message;
-        fb.classList.remove('hidden');
-        btn.disabled = false;
-        btn.textContent = 'Lock In Viewing & Send Calendar Invite';
-      }
-    };
-
-    window.skipBookingForNow = function () {
-      const fb = document.getElementById('ibBookingFeedback');
-      fb.textContent = 'No problem! Your inquiry (' + currentLead.inquiryId + ') is saved and we have sent details to your email.';
-      fb.classList.remove('hidden');
-    };
-
-    window.resetInstantBooking = function () {
-      selectedSlotValue = '';
-      document.getElementById('instantInquiryForm').reset();
-      document.getElementById('ibBookingFeedback').classList.add('hidden');
-      document.getElementById('step2BookingBox').classList.add('hidden');
-      document.getElementById('step1InquiryBox').classList.remove('hidden');
-    };
-  })();
-</script>
 
   <!-- ONLINE VIRTUAL TOUR & FLOOR PLAN VIEWER MODAL -->
   <div id="virtualTourModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-inkDark/70 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
@@ -1626,21 +1424,21 @@
       <div id="tourThumbs" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5 mt-3"></div>
 
       <div class="mt-6 pt-4 border-t border-warmStone flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p class="text-xs text-warmTaupe">Want a live guided video call inside this model? Book below.</p>
+        <p class="text-xs text-warmTaupe">Want a live guided Zoom call or site tripping for this model?</p>
         <div class="flex flex-wrap gap-2.5">
           <button
             type="button"
-            onclick="bookFromTour('Virtual Video Tour (OFW / Remote)')"
+            onclick="bookFromTour('Online Zoom Presentation')"
             class="bg-warmBeige hover:bg-warmStone text-deepOlive border border-warmStone text-xs font-semibold px-4 py-2.5 rounded-full transition cursor-pointer"
           >
-            Book live video walkthrough
+            Book live Zoom tour
           </button>
           <button
             type="button"
             onclick="bookFromTour('In-Person Site Tour')"
             class="bg-brandGreen hover:bg-deepOlive text-white text-xs font-semibold px-5 py-2.5 rounded-full transition cursor-pointer"
           >
-            Request Free Computation &amp; Tour
+            Book Site Tripping
           </button>
         </div>
       </div>
@@ -1674,15 +1472,8 @@
       }
     })();
 
-    var BTN_TEXT = 'Request Free Computation & Tour';
-    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9eJumo9JfK_SYlf6r4ykGr3DyT_gg862L8zDZChctmQ83igZH0Ew7SGQ1ZoMAblk2/exec';
-
-    var MODEL_TCP_ESTIMATES = {
-      'Sydney - 3 Bedroom · 76 sqm': 6650000,
-      'Tokyo - 4 Bedroom · 107 sqm': 7400000,
-      'New York - 4 Bedroom · 130 sqm': 9600000,
-      'Paris - 4 Bedroom · 187 sqm': 14500000
-    };
+    // Replace with your deployed Google Apps Script Web App (/exec) URL
+    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbxW8VE7adu1b1TxfosXY1mSYiP7urg2rKUoK1Ai8uV1huGZ9EoxIdarmZXW0HyY9mBUfg/exec';
 
     function driveThumb(id, size) {
       return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + (size || 1400);
@@ -1706,7 +1497,7 @@
       {
         title: 'Connected to Tanza & Cavite',
         desc1: 'Enjoy a calmer residential pace in Tanza while staying connected to daily shopping, bypass roads, and expressway routes.',
-        desc2: 'Schedule an in-person visit or live video walkthrough to see the surroundings firsthand.',
+        desc2: 'Schedule an in-person visit or live Zoom walkthrough to see the surroundings firsthand.',
         primaryId: '1V9yyLaRf0nVkFyoA-GUPc6HWyUf2dj0V',
         secondaryId: '1a7w7jYviJQscpQrEFWxf8TUkecIozpPH'
       }
@@ -1740,34 +1531,10 @@
     }
 
     var SKETCH_ITEMS = [
-      {
-        key: 'Sydney',
-        sheet: 'Sheet A-01',
-        title: 'Sydney - 3 Bedroom · 76 sqm',
-        type: 'Architectural sketch',
-        imageId: '19D-8i68qcnb2UH2O39goN0gpgq2YvsdF'
-      },
-      {
-        key: 'Tokyo',
-        sheet: 'Sheet A-02',
-        title: 'Tokyo - 4 Bedroom · 107 sqm',
-        type: 'Architectural sketch',
-        imageId: '17UmPvApXzXCVfLZCXifuyH2c2UimcaBr'
-      },
-      {
-        key: 'New York',
-        sheet: 'Sheet A-03',
-        title: 'New York - 4 Bedroom · 130 sqm',
-        type: 'Architectural sketch',
-        imageId: '17zgqCvtE823uG_4ju0LHhv3c2dVptXex'
-      },
-      {
-        key: 'Paris',
-        sheet: 'Sheet A-04',
-        title: 'Paris - 4 Bedroom · 187 sqm',
-        type: 'Architectural sketch',
-        imageId: '19yZpcpmwduNpAvpnLVNC5ckg6GN2YsMW'
-      }
+      { key: 'Sydney', sheet: 'Sheet A-01', title: 'Sydney - 3 Bedroom · 76 sqm', type: 'Architectural sketch', imageId: '19D-8i68qcnb2UH2O39goN0gpgq2YvsdF' },
+      { key: 'Tokyo', sheet: 'Sheet A-02', title: 'Tokyo - 4 Bedroom · 107 sqm', type: 'Architectural sketch', imageId: '17UmPvApXzXCVfLZCXifuyH2c2UimcaBr' },
+      { key: 'New York', sheet: 'Sheet A-03', title: 'New York - 4 Bedroom · 130 sqm', type: 'Architectural sketch', imageId: '17zgqCvtE823uG_4ju0LHhv3c2dVptXex' },
+      { key: 'Paris', sheet: 'Sheet A-04', title: 'Paris - 4 Bedroom · 187 sqm', type: 'Architectural sketch', imageId: '19yZpcpmwduNpAvpnLVNC5ckg6GN2YsMW' }
     ];
     var currentSketchIdx = 0;
 
@@ -1859,64 +1626,20 @@
       }
     };
 
-    function syncModalTcpFromModel() {
-      var modelSel = document.getElementById('popupModelSelect');
-      var tcpInput = document.getElementById('popupTcpInput');
-      if (modelSel && tcpInput) {
-        tcpInput.value = MODEL_TCP_ESTIMATES[modelSel.value] || '';
-      }
-    }
-
-    var lastFocusBeforeModal = null;
-    function rememberFocus() {
-      var el = document.activeElement;
-      if (el && el !== document.body && !el.closest('[role="dialog"]')) lastFocusBeforeModal = el;
-    }
-    function restoreFocus() {
-      if (lastFocusBeforeModal && document.contains(lastFocusBeforeModal)) {
-        try { lastFocusBeforeModal.focus(); } catch (e) {}
-      }
-    }
-
     function openRequestModal(opts) {
-      rememberFocus();
       var cfg = opts || {};
       var modal = document.getElementById('requestComputationModal');
-      var modelSel = document.getElementById('popupModelSelect');
-      var tourSel = document.getElementById('popupTourType');
-      var finSel = document.getElementById('popupFinancing');
-      var notesInp = document.getElementById('popupNotes');
-      var statusEl = document.getElementById('popupFormStatus');
-
-      if (statusEl) {
-        statusEl.className = 'hidden rounded-xl p-3.5 text-xs font-semibold';
-        statusEl.textContent = '';
-      }
-
-      if (cfg.model && modelSel) modelSel.value = cfg.model;
-      if (cfg.tourType && tourSel) tourSel.value = cfg.tourType;
-      if (cfg.financing && finSel) finSel.value = cfg.financing;
-      if (cfg.notes && notesInp) notesInp.value = cfg.notes;
-
-      if (cfg.tcp) {
-        document.getElementById('popupTcpInput').value = cfg.tcp;
-      } else {
-        syncModalTcpFromModel();
-      }
-
+      if (cfg.model) document.getElementById('mbModel').value = cfg.model;
+      if (cfg.tourType) document.getElementById('mbTourType').value = cfg.tourType;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
-
-      track('open_computation_tour_modal', {
-        model: modelSel ? modelSel.value : '',
-        tour_type: tourSel ? tourSel.value : ''
-      });
-
       setTimeout(function () {
-        var nameInput = document.getElementById('popupFullName');
-        if (nameInput) nameInput.focus();
-      }, 60);
+        var nameInput = document.getElementById('mbFullName');
+        if (nameInput && !document.getElementById('modalStep1Box').classList.contains('hidden')) {
+          nameInput.focus();
+        }
+      }, 150);
     }
 
     function closeRequestModal() {
@@ -1926,31 +1649,21 @@
       var tourModal = document.getElementById('virtualTourModal');
       if (!tourModal || tourModal.classList.contains('hidden')) {
         document.body.style.overflow = '';
-        restoreFocus();
       }
     }
 
-    function inquireModel(modelLabel, tcpValue) {
+    function inquireModel(modelLabel) {
       track('model_select', { model: modelLabel });
-      openRequestModal({
-        model: modelLabel,
-        tcp: tcpValue || MODEL_TCP_ESTIMATES[modelLabel] || '',
-        tourType: 'In-Person Site Tour'
-      });
+      document.getElementById('ibModel').value = modelLabel;
+      document.getElementById('get-started').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function () {
+        document.getElementById('ibFullName').focus();
+      }, 300);
     }
 
     var currentTourKey = 'Sydney';
     var currentSlideIdx = 0;
-
-    var zoomScale = 1;
-    var panX = 0;
-    var panY = 0;
-    var isDraggingExplorer = false;
-    var activePointerId = null;
-    var dragStartX = 0;
-    var dragStartY = 0;
-    var dragOriginX = 0;
-    var dragOriginY = 0;
+    var zoomScale = 1, panX = 0, panY = 0, isDraggingExplorer = false, activePointerId = null, dragStartX = 0, dragStartY = 0, dragOriginX = 0, dragOriginY = 0;
 
     function clamp(val, min, max) {
       return Math.max(min, Math.min(max, val));
@@ -1960,13 +1673,8 @@
       var canvas = document.getElementById('explorerCanvas');
       var zoomLabel = document.getElementById('zoomLevelLabel');
       if (!canvas) return;
-
-      if (zoomLabel) {
-        zoomLabel.textContent = Math.round(zoomScale * 100) + '%';
-      }
-
-      canvas.style.transform =
-        'translate3d(' + panX.toFixed(1) + 'px, ' + panY.toFixed(1) + 'px, 0) scale(' + zoomScale.toFixed(2) + ')';
+      if (zoomLabel) zoomLabel.textContent = Math.round(zoomScale * 100) + '%';
+      canvas.style.transform = 'translate3d(' + panX.toFixed(1) + 'px, ' + panY.toFixed(1) + 'px, 0) scale(' + zoomScale.toFixed(2) + ')';
     }
 
     function resetExplorerView() {
@@ -1978,10 +1686,7 @@
 
     function adjustZoom(delta) {
       zoomScale = clamp(Number((zoomScale + delta).toFixed(2)), 1, 4);
-      if (zoomScale === 1) {
-        panX = 0;
-        panY = 0;
-      }
+      if (zoomScale === 1) { panX = 0; panY = 0; }
       applyExplorerTransform();
     }
 
@@ -1997,7 +1702,6 @@
     }
 
     function openVirtualTour(modelKey) {
-      rememberFocus();
       var modal = document.getElementById('virtualTourModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -2013,7 +1717,6 @@
       var reqModal = document.getElementById('requestComputationModal');
       if (!reqModal || reqModal.classList.contains('hidden')) {
         document.body.style.overflow = '';
-        restoreFocus();
       }
     }
 
@@ -2025,10 +1728,7 @@
       document.getElementById('tourModalSpecs').textContent = data.specs;
 
       var fpBtn = document.getElementById('floorPlanJumpBtn');
-      if (fpBtn) {
-        var hasFloorPlan = data.slides.some(function (s) { return s.isFloorPlan; });
-        fpBtn.classList.toggle('hidden', !hasFloorPlan);
-      }
+      if (fpBtn) fpBtn.classList.toggle('hidden', !data.slides.some(function (s) { return s.isFloorPlan; }));
 
       document.querySelectorAll('.tour-tab').forEach(function (btn) {
         var active = btn.getAttribute('data-tour-tab') === currentTourKey;
@@ -2118,30 +1818,21 @@
 
       stage.addEventListener('pointerup', endDrag);
       stage.addEventListener('pointercancel', endDrag);
-
       stage.addEventListener('wheel', function (e) {
         e.preventDefault();
         adjustZoom(e.deltaY < 0 ? 0.25 : -0.25);
       }, { passive: false });
-
       stage.addEventListener('dblclick', function (e) {
         if (e.target.closest('button')) return;
-        if (zoomScale > 1.05) {
-          resetExplorerView();
-        } else {
-          adjustZoom(1);
-        }
+        if (zoomScale > 1.05) resetExplorerView();
+        else adjustZoom(1);
       });
     })();
 
     function bookFromTour(tourMode) {
       var label = TOUR_MODELS[currentTourKey].label;
       closeVirtualTour();
-      openRequestModal({
-        model: label,
-        tcp: MODEL_TCP_ESTIMATES[label] || '',
-        tourType: tourMode
-      });
+      openRequestModal({ model: label, tourType: tourMode });
     }
 
     document.addEventListener('keydown', function (e) {
@@ -2157,146 +1848,329 @@
       }
     });
 
-    async function sendLead(payload) {
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('/exec') === -1) {
-        console.warn('[Anyana Lead Debug] Invalid or missing APPS_SCRIPT_URL:', APPS_SCRIPT_URL);
-        throw new Error('Backend endpoint URL is not configured.');
-      }
+    // --- 2-STEP INQUIRY & INSTANT VIEWING SCHEDULER LOGIC (PAGE + POPUP) ---
+    (function () {
+      let currentLead = { inquiryId: '', fullName: '', email: '', phone: '', model: '', tourType: '' };
+      let selectedSlotValue = '';
 
-      let response;
-      try {
-        response = await fetch(APPS_SCRIPT_URL, {
+      let modalLead = { inquiryId: '', fullName: '', email: '', phone: '', model: '', tourType: '' };
+      let modalSelectedSlotValue = '';
+
+      async function postToBookingApi(payload) {
+        if (!BOOKING_API_URL || BOOKING_API_URL.indexOf('YOUR_DEPLOYED_WEB_APP_EXEC_URL') !== -1) {
+          throw new Error('Booking endpoint is not configured yet.');
+        }
+        const resp = await fetch(BOOKING_API_URL, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8'
-          },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload),
           redirect: 'follow'
         });
-      } catch (networkErr) {
-        console.warn('[Anyana Lead Debug] Network/fetch failure:', networkErr);
-        throw new Error('Network error while connecting to the inquiry service.');
+        const txt = await resp.text();
+        return JSON.parse(txt);
       }
 
-      const text = await response.text();
-      let result;
-      try {
-        result = JSON.parse(text);
-      } catch (parseErr) {
-        console.warn('[Anyana Lead Debug] Non-JSON response received:', {
-          status: response.status,
-          finalUrl: response.url,
-          preview: text.slice(0, 400)
+      async function fetchAvailableSlots(tourType, opts) {
+        var cfg = opts || {};
+        const loadingEl = document.getElementById(cfg.loadingId || 'ibSlotsLoading');
+        const container = document.getElementById(cfg.containerId || 'ibSlotsContainer');
+        const confirmBtn = document.getElementById(cfg.confirmBtnId || 'ibConfirmSlotBtn');
+        const pickHandler = cfg.pickHandler || 'window.__pickAnyanaSlot(this)';
+
+        loadingEl.classList.remove('hidden');
+        container.innerHTML = '';
+        if (cfg.isModal) modalSelectedSlotValue = '';
+        else selectedSlotValue = '';
+        confirmBtn.disabled = true;
+
+        try {
+          const url = BOOKING_API_URL + '?mode=slots&tourType=' + encodeURIComponent(tourType || 'In-Person Site Tour');
+          const resp = await fetch(url, { redirect: 'follow' });
+          const data = await resp.json();
+          loadingEl.classList.add('hidden');
+
+          if (!data.success || !data.days || !data.days.length) {
+            container.innerHTML = '<p class="text-softCream/70">No open slots shown right now. Your inquiry is saved and we will coordinate via email or Phone/Viber/WhatsApp.</p>';
+            return;
+          }
+
+          container.innerHTML = data.days.map(function (day) {
+            const btns = day.slots.map(function (sl) {
+              return (
+                '<button type="button" data-slot="' + sl.value + '" onclick="' + pickHandler + '" ' +
+                'class="ib-slot-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-warmStone/25 text-softCream font-medium transition cursor-pointer">' +
+                sl.displayTime + '</button>'
+              );
+            }).join('');
+            return (
+              '<div class="border-b border-warmStone/15 pb-2.5">' +
+                '<div class="font-semibold text-brandGreen mb-1.5">' + day.label + ' (' + day.date + ')</div>' +
+                '<div class="flex flex-wrap gap-2">' + btns + '</div>' +
+              '</div>'
+            );
+          }).join('');
+        } catch (err) {
+          loadingEl.classList.add('hidden');
+          container.innerHTML = '<p class="text-amber-300">Unable to load slots right now. Your inquiry is already saved.</p>';
+        }
+      }
+
+      window.__pickAnyanaSlot = function (btn) {
+        selectedSlotValue = btn.getAttribute('data-slot') || '';
+        document.querySelectorAll('#ibSlotsContainer .ib-slot-btn').forEach(function (b) {
+          const active = b === btn;
+          b.className = 'ib-slot-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer ' +
+            (active ? 'bg-brandGreen text-inkDark font-semibold border border-brandGreen' : 'bg-white/10 hover:bg-white/20 border border-warmStone/25 text-softCream');
         });
-        throw new Error('Invalid server response (HTTP ' + response.status + '). Check Web App deployment permissions.');
-      }
-
-      if (!response.ok || !result || result.success !== true) {
-        console.warn('[Anyana Lead Debug] Backend rejected request:', {
-          httpStatus: response.status,
-          result: result
-        });
-        throw new Error((result && result.message) || 'Unable to submit your inquiry.');
-      }
-
-      return result;
-    }
-
-    document.getElementById('popupLeadForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      var btn = document.getElementById('popupSubmitBtn');
-      var status = document.getElementById('popupFormStatus');
-      var f = e.target;
-
-      if (f.website_url && f.website_url.value.trim() !== '') return;
-
-      var selectedModel = f.model.value;
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      status.className = 'hidden';
-
-      var payload = {
-        website_url: f.website_url ? f.website_url.value.trim() : '',
-        fullName: f.fullName.value.trim(),
-        phone: f.phone.value.trim(),
-        email: f.email.value.trim(),
-        model: selectedModel,
-        tcp: f.tcp.value,
-        tourType: f.tourType.value,
-        financing: f.financing.value,
-        notes: [f.notes.value.trim(), srcString()].filter(Boolean).join(' | ')
+        document.getElementById('ibConfirmSlotBtn').disabled = !selectedSlotValue;
       };
 
-      function done(cls, msg) {
-        btn.disabled = false;
-        btn.textContent = BTN_TEXT;
-        status.className = 'rounded-xl p-3.5 text-xs font-semibold ' + cls;
-        status.textContent = msg;
-      }
-
-      try {
-        var res = await sendLead(payload);
-        track('generate_lead', {
-          model: payload.model,
-          tour_type: payload.tourType,
-          financing: payload.financing,
-          lead_id: res.leadId || ''
+      window.__pickAnyanaModalSlot = function (btn) {
+        modalSelectedSlotValue = btn.getAttribute('data-slot') || '';
+        document.querySelectorAll('#mbSlotsContainer .ib-slot-btn').forEach(function (b) {
+          const active = b === btn;
+          b.className = 'ib-slot-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer ' +
+            (active ? 'bg-brandGreen text-inkDark font-semibold border border-brandGreen' : 'bg-white/10 hover:bg-white/20 border border-warmStone/25 text-softCream');
         });
-        done(
-          'bg-warmBeige text-deepOlive border border-brandGreen',
-          'Confirmed: ' + res.message + (res.leadId ? ' (Ref: ' + res.leadId + ')' : '')
-        );
-        f.reset();
-        f.model.value = selectedModel;
-        syncModalTcpFromModel();
-      } catch (err) {
-        var msg = (err && err.message) ? err.message : 'Please try again.';
-        done('bg-warmBeige text-charcoal border border-warmStone', 'We could not confirm your inquiry: ' + msg);
-        track('lead_submission_error', { message: msg });
-      }
-    });
+        document.getElementById('mbConfirmSlotBtn').disabled = !modalSelectedSlotValue;
+      };
 
-    document.getElementById('inlineVisitForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      var form = e.currentTarget;
-      var button = form.querySelector('button[type="submit"]');
-      var nameVal = document.getElementById('inlineFullName').value.trim();
-      var phoneVal = document.getElementById('inlinePhone').value.trim();
-      var modelVal = document.getElementById('inlineModel').value;
-      var tourVal = document.getElementById('inlineTourType').value;
-      var originalText = button.innerText;
+      // Page #get-started Step 1
+      document.getElementById('instantInquiryForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const f = e.target;
+        if (f.website_url && f.website_url.value.trim() !== '') return;
 
-      button.disabled = true;
-      button.innerText = 'Sending request...';
-      try {
-        var result = await sendLead({
-          fullName: nameVal,
-          phone: phoneVal,
-          email: '',
-          model: modelVal,
-          tcp: MODEL_TCP_ESTIMATES[modelVal] || '',
-          tourType: tourVal,
-          financing: 'Pag-IBIG, Bank & In-House',
-          notes: ['Submitted from inline visit card', srcString()].filter(Boolean).join(' | ')
-        });
-        track('generate_lead', {
-          model: modelVal,
-          tour_type: tourVal,
-          lead_id: result.leadId || '',
-          form_location: 'inline_visit'
-        });
-        button.innerText = 'Request received';
-        form.reset();
-        window.setTimeout(function () { button.innerText = originalText; }, 5000);
-      } catch (err) {
-        var message = (err && err.message) ? err.message : 'Please try again.';
-        button.innerText = 'Could not send — try again';
-        track('lead_submission_error', { message: message, form_location: 'inline_visit' });
-        window.setTimeout(function () { button.innerText = originalText; }, 5000);
-      } finally {
-        button.disabled = false;
-      }
-    });
+        const btn = document.getElementById('ibSubmitInquiryBtn');
+        const errEl = document.getElementById('ibInquiryError');
+        errEl.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = 'Saving inquiry...';
+
+        const payload = {
+          action: 'new_inquiry',
+          website_url: '',
+          fullName: f.fullName.value.trim(),
+          email: f.email.value.trim(),
+          phone: f.phone.value.trim(),
+          model: f.model.value,
+          tourType: f.tourType.value,
+          message: [
+            'Source: Landing Page',
+            'Property: Anyana Tanza - Antel Land Township',
+            f.message.value.trim(),
+            srcString()
+          ].filter(Boolean).join(' | ')
+        };
+
+        try {
+          const res = await postToBookingApi(payload);
+          if (!res.success) throw new Error(res.message || 'Could not save inquiry.');
+
+          currentLead = {
+            inquiryId: res.inquiryId || '',
+            fullName: payload.fullName,
+            email: payload.email,
+            phone: payload.phone,
+            model: payload.model,
+            tourType: payload.tourType
+          };
+
+          track('generate_lead', {
+            model: payload.model,
+            tour_type: payload.tourType,
+            lead_id: currentLead.inquiryId
+          });
+
+          document.getElementById('step1InquiryBox').classList.add('hidden');
+          document.getElementById('step2BookingBox').classList.remove('hidden');
+          document.getElementById('ibRefBanner').textContent =
+            'Ref ' + currentLead.inquiryId + ' · ' + currentLead.model + ' · ' + currentLead.tourType;
+
+          await fetchAvailableSlots(currentLead.tourType);
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+          track('lead_submission_error', { message: err.message });
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<span>Save Inquiry &amp; View Slots</span><span aria-hidden="true">→</span>';
+        }
+      });
+
+      window.confirmSelectedSlot = async function () {
+        if (!selectedSlotValue) return;
+        const btn = document.getElementById('ibConfirmSlotBtn');
+        const fb = document.getElementById('ibBookingFeedback');
+        btn.disabled = true;
+        btn.textContent = 'Locking in viewing...';
+
+        try {
+          const res = await postToBookingApi({
+            action: 'book_slot',
+            inquiryId: currentLead.inquiryId,
+            fullName: currentLead.fullName,
+            email: currentLead.email,
+            phone: currentLead.phone,
+            model: currentLead.model,
+            tourType: currentLead.tourType,
+            bookingDateTime: selectedSlotValue
+          });
+          if (!res.success) throw new Error(res.message || 'Booking failed.');
+
+          track('viewing_booked', {
+            model: currentLead.model,
+            tour_type: currentLead.tourType,
+            slot: selectedSlotValue,
+            lead_id: currentLead.inquiryId
+          });
+
+          fb.textContent = 'Confirmed for ' + selectedSlotValue + ' PHT. Check your email for your viewing confirmation and calendar invite.';
+          fb.classList.remove('hidden');
+          btn.textContent = 'Viewing Locked In';
+        } catch (err) {
+          fb.textContent = 'Could not complete booking: ' + err.message;
+          fb.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Lock In Viewing';
+        }
+      };
+
+      window.skipBookingForNow = function () {
+        const fb = document.getElementById('ibBookingFeedback');
+        fb.textContent = 'Inquiry saved (' + currentLead.inquiryId + '). We will send your sample computation and details to your email.';
+        fb.classList.remove('hidden');
+      };
+
+      window.resetInstantBooking = function () {
+        selectedSlotValue = '';
+        document.getElementById('instantInquiryForm').reset();
+        document.getElementById('ibBookingFeedback').classList.add('hidden');
+        document.getElementById('step2BookingBox').classList.add('hidden');
+        document.getElementById('step1InquiryBox').classList.remove('hidden');
+      };
+
+      // Popup "Book a visit" Step 1
+      document.getElementById('modalBookingForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const f = e.target;
+        if (f.website_url && f.website_url.value.trim() !== '') return;
+
+        const btn = document.getElementById('mbSubmitInquiryBtn');
+        const errEl = document.getElementById('mbInquiryError');
+        errEl.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = 'Saving inquiry...';
+
+        const payload = {
+          action: 'new_inquiry',
+          website_url: '',
+          fullName: f.fullName.value.trim(),
+          email: f.email.value.trim(),
+          phone: f.phone.value.trim(),
+          model: f.model.value,
+          tourType: f.tourType.value,
+          message: [
+            'Source: Book a Visit Popup',
+            'Property: Anyana Tanza - Antel Land Township',
+            f.message.value.trim(),
+            srcString()
+          ].filter(Boolean).join(' | ')
+        };
+
+        try {
+          const res = await postToBookingApi(payload);
+          if (!res.success) throw new Error(res.message || 'Could not save inquiry.');
+
+          modalLead = {
+            inquiryId: res.inquiryId || '',
+            fullName: payload.fullName,
+            email: payload.email,
+            phone: payload.phone,
+            model: payload.model,
+            tourType: payload.tourType
+          };
+
+          track('generate_lead', {
+            model: payload.model,
+            tour_type: payload.tourType,
+            lead_id: modalLead.inquiryId
+          });
+
+          document.getElementById('modalStep1Box').classList.add('hidden');
+          document.getElementById('modalStep2Box').classList.remove('hidden');
+          document.getElementById('mbRefBanner').textContent =
+            'Ref ' + modalLead.inquiryId + ' · ' + modalLead.model + ' · ' + modalLead.tourType;
+
+          await fetchAvailableSlots(modalLead.tourType, {
+            loadingId: 'mbSlotsLoading',
+            containerId: 'mbSlotsContainer',
+            confirmBtnId: 'mbConfirmSlotBtn',
+            pickHandler: 'window.__pickAnyanaModalSlot(this)',
+            isModal: true
+          });
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+          track('lead_submission_error', { message: err.message });
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<span>Save Inquiry &amp; View Slots</span><span aria-hidden="true">→</span>';
+        }
+      });
+
+      window.confirmModalSelectedSlot = async function () {
+        if (!modalSelectedSlotValue) return;
+        const btn = document.getElementById('mbConfirmSlotBtn');
+        const fb = document.getElementById('mbBookingFeedback');
+        btn.disabled = true;
+        btn.textContent = 'Locking in viewing...';
+
+        try {
+          const res = await postToBookingApi({
+            action: 'book_slot',
+            inquiryId: modalLead.inquiryId,
+            fullName: modalLead.fullName,
+            email: modalLead.email,
+            phone: modalLead.phone,
+            model: modalLead.model,
+            tourType: modalLead.tourType,
+            bookingDateTime: modalSelectedSlotValue
+          });
+          if (!res.success) throw new Error(res.message || 'Booking failed.');
+
+          track('viewing_booked', {
+            model: modalLead.model,
+            tour_type: modalLead.tourType,
+            slot: modalSelectedSlotValue,
+            lead_id: modalLead.inquiryId
+          });
+
+          fb.textContent = 'Confirmed for ' + modalSelectedSlotValue + ' PHT. Check your email for your viewing confirmation and calendar invite.';
+          fb.classList.remove('hidden');
+          btn.textContent = 'Viewing Locked In';
+        } catch (err) {
+          fb.textContent = 'Could not complete booking: ' + err.message;
+          fb.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Lock In Viewing';
+        }
+      };
+
+      window.skipModalBookingForNow = function () {
+        const fb = document.getElementById('mbBookingFeedback');
+        fb.textContent = 'Inquiry saved (' + modalLead.inquiryId + '). We will send your sample computation and details to your email.';
+        fb.classList.remove('hidden');
+      };
+
+      window.resetModalBooking = function () {
+        modalSelectedSlotValue = '';
+        document.getElementById('modalBookingForm').reset();
+        document.getElementById('mbBookingFeedback').classList.add('hidden');
+        document.getElementById('modalStep2Box').classList.add('hidden');
+        document.getElementById('modalStep1Box').classList.remove('hidden');
+      };
+    })();
   </script>
 </body>
 </html>
