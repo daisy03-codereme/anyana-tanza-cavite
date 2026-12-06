@@ -6,7 +6,7 @@
   <title>Anyana Tanza House and Lot for Sale | Antel Land, Tanza, Cavite</title>
   <meta name="description" content="House and lot options at Anyana by Antel Land in Tanza, Cavite: Sydney, Tokyo, New York and Paris models, amenities, location and a free, no-pressure computation or private tour." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="theme-color" content="#F6F5F0" />
+  <meta name="theme-color" content="#f4f4f1" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 58'%3E%3Cpath d='M21 15V55' stroke='%239EB038' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M21 3C16.8 9.2 16.8 16.5 21 21.5C25.2 16.5 25.2 9.2 21 3Z' fill='%23A5B83B'/%3E%3Cpath d='M4.5 18C5.5 25 11.2 29.8 18.8 30.2C18 23.2 12.2 18.4 4.5 18Z' fill='%238C9E32'/%3E%3Cpath d='M37.5 18C36.5 25 30.8 29.8 23.2 30.2C24 23.2 29.8 18.4 37.5 18Z' fill='%238C9E32'/%3E%3Cpath d='M3 33.5C4.2 40.5 10.2 45 18.2 45.2C17 38.2 11 33.8 3 33.5Z' fill='%23466837'/%3E%3Cpath d='M39 33.5C37.8 40.5 31.8 45 23.8 45.2C25 38.2 31 33.8 39 33.5Z' fill='%23466837'/%3E%3C/svg%3E" />
   <link rel="canonical" href="https://anyana-tanza.vercel.app/" />
 
@@ -41,7 +41,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -59,7 +59,8 @@
             softCream: '#FAF9F5',
             warmStone: '#E8E6DD',
             charcoal: '#3A3A38',
-            warmTaupe: '#706F6A'
+            warmTaupe: '#63625D',
+            inkDark: '#141513'
           }
         }
       }
@@ -67,13 +68,107 @@
   </script>
 
   <style>
+    :root {
+      --ferro-paper: #f4f4f1;
+      --ferro-ink: #191713;
+      --ferro-muted: #74736f;
+      --ferro-rule: #deded9;
+      --ferro-accent: #596c55;
+    }
+
     body {
-      background-color: #F6F5F0;
-      color: #3A3A38;
+      background-color: var(--ferro-paper);
+      color: var(--ferro-ink);
+      font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.012em;
+    }
+
+    main > section:not(:first-child) { background-color: var(--ferro-paper) !important; }
+    main > section:first-child { background: var(--ferro-paper); min-height: clamp(760px, 90vh, 940px) !important; }
+    main > section:first-child > img { filter: none !important; }
+    main > section:first-child > div:nth-child(2) {
+      background: linear-gradient(90deg, rgba(25,23,19,.24) 0%, rgba(25,23,19,.06) 52%, transparent 100%),
+        linear-gradient(0deg, rgba(25,23,19,.52), transparent 32%) !important;
+    }
+    main > section:first-child > div:nth-child(3) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    main > section:first-child .hero-card {
+      width: min(44rem, 100%);
+      margin-block: auto;
+      margin-right: auto;
+      padding: clamp(1.5rem, 3.2vw, 3.25rem) !important;
+      background: rgba(255,255,255,.95) !important;
+      border: 1px solid rgba(25,23,19,.08) !important;
+      border-radius: 2rem !important;
+      backdrop-filter: blur(8px) !important;
+      box-shadow: 0 24px 70px rgba(25,23,19,.12) !important;
+    }
+    main > section:first-child .hero-card > div:first-child { margin-bottom: clamp(1.25rem, 3vh, 2rem); }
+    main > section:first-child .hero-card > div:nth-child(2) { margin-bottom: clamp(.85rem, 2vh, 1.25rem); }
+    main > section:first-child .hero-card h1 {
+      font-family: 'Instrument Serif', Georgia, serif !important;
+      font-size: clamp(2.8rem, 4.8vw, 4.6rem) !important;
+      line-height: .98 !important;
+      font-weight: 400 !important;
+      max-width: 15ch;
+      color: var(--ferro-accent) !important;
+    }
+    main > section:first-child .hero-card h1 span { color: inherit !important; }
+    main > section:first-child .hero-card > div:last-child p:first-child {
+      max-width: 40rem;
+      color: #41413d !important;
+      font-size: clamp(.98rem, 1.35vw, 1.18rem);
+      line-height: 1.55;
+    }
+    main > section:first-child .hero-card > div:last-child p:nth-of-type(2) {
+      color: #686861 !important;
+      font-size: .82rem;
+      letter-spacing: .015em;
+    }
+    main > section:first-child .hero-card > div:first-child > div:first-child span:first-of-type {
+      color: var(--ferro-ink) !important;
+      font-family: 'Instrument Serif', Georgia, serif !important;
+      font-weight: 400;
+      font-size: 2.35rem;
+      letter-spacing: -.04em;
+    }
+    main > section:first-child .hero-card > div:first-child > div:first-child span:last-child { color: var(--ferro-muted) !important; font-size: .85rem; }
+    main > section:first-child .hero-card > div:first-child > button,
+    main > section:first-child .hero-card a,
+    main > section:first-child .hero-card button { border-radius: 999px !important; }
+    main > section:first-child h1,
+    main h2, main h3 { letter-spacing: -0.045em; }
+    main > section:first-child h1 { font-weight: 400 !important; }
+    main a, main button { transition-duration: 180ms; }
+    main a[class*="rounded-lg"], main button[class*="rounded-lg"] { border-radius: 2px !important; }
+    main > section:not(:first-child) .rounded-2xl { border-radius: 2px !important; }
+    #living-spaces .rounded-2xl { border-radius: 2px !important; }
+    main > section:not(:first-child) img { filter: saturate(.78); }
+    main > section:not(:first-child) [class*="border-warmStone"] { border-color: var(--ferro-rule) !important; }
+    main > section:not(:first-child) [class*="text-deepOlive"],
+    main > section:not(:first-child) [class*="text-anyanaTeal"] { color: var(--ferro-accent) !important; }
+    main > section:not(:first-child) [class*="bg-deepOlive"],
+    main > section:not(:first-child) [class*="bg-brandGreen"] { background-color: var(--ferro-ink) !important; }
+    main > section:not(:first-child) [class*="bg-warmBeige"] { background-color: #eeeee9 !important; }
+    main > section:not(:first-child) .paper-texture { background-image: none !important; }
+    #living-spaces, #home-collection, #sketches, #location, #promise { border-top: 1px solid var(--ferro-rule); }
+    footer { background-color: var(--ferro-ink) !important; }
+    footer > div > div:nth-child(2) { display: none !important; }
+    footer { padding-top: 2.5rem !important; padding-bottom: 1.5rem !important; }
+    footer > div > div:first-child { padding-bottom: 2rem !important; }
+
+    .paper-texture {
+      background-image:
+        radial-gradient(rgba(107, 122, 52, 0.045) 0.75px, transparent 0.75px),
+        linear-gradient(to bottom, rgba(250, 249, 245, 0.55), rgba(246, 245, 240, 0.55));
+      background-size: 18px 18px, 100% 100%;
     }
 
     .warm-photo {
-      filter: brightness(1.02) contrast(0.99) saturate(0.97) sepia(0.04);
+      filter: brightness(1.01) contrast(0.99) saturate(0.82);
     }
 
     .tabular-nums {
@@ -92,6 +187,23 @@
       html.scroll-smooth {
         scroll-behavior: auto;
       }
+    }
+
+    @media (max-width: 640px) {
+      main > section:first-child { min-height: 760px !important; }
+      main > section:first-child .hero-card {
+        width: 100%;
+        padding: 1.5rem !important;
+        border-radius: 1.5rem !important;
+      }
+      main > section:first-child .hero-card > div:first-child { margin-bottom: 2rem; }
+      main > section:first-child .hero-card h1 { font-size: clamp(2.85rem, 11.5vw, 4rem) !important; }
+      main > section:first-child .hero-card > div:first-child > div:first-child svg { height: 2.25rem; }
+      main > section:first-child .hero-card > div:first-child > div:first-child span:first-of-type { font-size: 2.1rem; }
+      main > section:first-child .hero-card > div:first-child > div:first-child span:last-child { font-size: .72rem; }
+      main > section:first-child .hero-card > div:first-child > button { padding-inline: .9rem; }
+      main > section:first-child .hero-card > div:last-child > div { gap: .6rem; }
+      main > section:first-child .hero-card > div:last-child > div > * { flex: 1 1 auto; justify-content: center; }
     }
   </style>
 
@@ -137,8 +249,9 @@
   }
   </script>
 
+  <!-- Analytics -->
   <script>
-    window.GA_ID = 'G-XXXXXXXXXX';
+    window.GA_ID = 'G-YPSS601Z65';
     window.dataLayer = window.dataLayer || [];
     function gtag() {
       window.dataLayer.push(arguments);
@@ -221,7 +334,7 @@
   </script>
 </head>
 
-<body class="bg-warmBeige text-charcoal font-sans antialiased">
+<body class="bg-softCream text-inkDark font-sans antialiased selection:bg-brandGreen/20">
   <!-- Google Tag Manager (noscript) -->
   <noscript>
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPBF3PWJ" height="0" width="0" style="display:none;visibility:hidden"></iframe>
@@ -234,7 +347,7 @@
     role="status"
     aria-live="polite"
     aria-label="Loading Anyana Tanza, Cavite"
-    class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-warmBeige px-6 text-center transition-opacity duration-300 ease-out opacity-100"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-warmBeige paper-texture px-6 text-center transition-opacity duration-300 ease-out opacity-100"
   >
     <div class="bg-softCream/95 border border-warmStone rounded-3xl px-8 py-9 sm:px-11 sm:py-10 shadow-sm max-w-sm w-full flex flex-col items-center">
       <svg class="h-9 sm:h-10 w-auto mb-5" viewBox="0 0 218 68" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anyana Logo">
@@ -263,769 +376,774 @@
   </div>
 
   <main>
-    <!-- 1. HERO SECTION -->
-    <section class="relative min-h-[580px] sm:min-h-[650px] flex items-center py-14 sm:py-24 px-4 sm:px-6 overflow-hidden">
+    <!-- 1. FULL-BLEED ARCHITECTURAL HERO (LEFT-ALIGNED EDITORIAL CARD) -->
+    <section class="relative min-h-[640px] sm:min-h-[720px] flex flex-col justify-between pt-10 sm:pt-14 pb-10 sm:pb-12 px-4 sm:px-8 overflow-hidden bg-warmBeige">
       <img
         src="https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w2000"
         onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1dpQY3AhS4wNvDjH4he5z5Lg1tSeQavtX&sz=w2000';"
-        alt="Anyana township in Tanza, Cavite background"
+        alt="Anyana township in Tanza, Cavite by Antel Land"
         class="absolute inset-0 w-full h-full object-cover object-center warm-photo"
         fetchpriority="high"
         decoding="async"
       />
-      <div class="absolute inset-0 bg-gradient-to-r from-softCream/85 via-softCream/45 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-warmBeige/95 to-transparent"></div>
+      <!-- Soft tonal gradient so the aerial village stays open on the right while left text stays crisp -->
+      <div class="absolute inset-0 bg-gradient-to-r from-inkDark/25 via-transparent to-transparent"></div>
 
-      <div class="relative z-10 max-w-6xl mx-auto w-full">
-        <div class="relative overflow-hidden bg-white/[0.91] backdrop-blur-[2px] border border-warmStone rounded-3xl p-7 sm:p-12 shadow-sm max-w-3xl">
-          <div class="mb-5">
-            <svg class="h-10 sm:h-12 w-auto" viewBox="0 0 218 68" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anyana Logo">
-              <path d="M21 15V55" stroke="#9EB038" stroke-width="2.6" stroke-linecap="round" />
-              <path d="M21 43L10 38" stroke="#4D6F39" stroke-width="2.3" stroke-linecap="round" />
-              <path d="M21 43L32 38" stroke="#4D6F39" stroke-width="2.3" stroke-linecap="round" />
-              <path d="M21 3C16.8 9.2 16.8 16.5 21 21.5C25.2 16.5 25.2 9.2 21 3Z" fill="#A5B83B" />
-              <path d="M4.5 18C5.5 25 11.2 29.8 18.8 30.2C18 23.2 12.2 18.4 4.5 18Z" fill="#8C9E32" />
-              <path d="M37.5 18C36.5 25 30.8 29.8 23.2 30.2C24 23.2 29.8 18.4 37.5 18Z" fill="#8C9E32" />
-              <path d="M3 33.5C4.2 40.5 10.2 45 18.2 45.2C17 38.2 11 33.8 3 33.5Z" fill="#466837" />
-              <path d="M39 33.5C37.8 40.5 31.8 45 23.8 45.2C25 38.2 31 33.8 39 33.5Z" fill="#466837" />
-              <text x="48" y="47" fill="#007A87" font-family="'Instrument Serif', 'Playfair Display', Georgia, serif" font-size="48" letter-spacing="-0.6">Anyana</text>
-            </svg>
-          </div>
-          <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl text-deepOlive leading-[1.04] tracking-tight">
-            A little more room to live. A lot more life to enjoy.
-          </h1>
-          <p class="mt-4 text-sm sm:text-lg text-charcoal max-w-2xl leading-[1.7] sm:leading-[1.75]">
-            Anyana - Antel Land's master-planned township in Tanza, Cavite. Where weekends feel like weekends, and home feels like home.
-          </p>
-          <div class="mt-7 flex flex-wrap items-center gap-3.5 sm:gap-4">
+      <!-- Left-aligned editorial hero card -->
+      <div class="relative z-10 max-w-6xl mx-auto w-full flex-1 flex items-center justify-start">
+        <div class="hero-card mr-auto bg-softCream/92 backdrop-blur-md border border-warmStone/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center justify-between gap-4 mb-8">
+            <div class="inline-flex items-center gap-2 px-0 py-1">
+              <svg class="h-5 w-auto" viewBox="0 0 42 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M21 15V55" stroke="#9EB038" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M21 3C16.8 9.2 16.8 16.5 21 21.5C25.2 16.5 25.2 9.2 21 3Z" fill="#A5B83B" />
+                <path d="M4.5 18C5.5 25 11.2 29.8 18.8 30.2C18 23.2 12.2 18.4 4.5 18Z" fill="#8C9E32" />
+                <path d="M37.5 18C36.5 25 30.8 29.8 23.2 30.2C24 23.2 29.8 18.4 37.5 18Z" fill="#8C9E32" />
+              </svg>
+              <span class="font-serif text-lg text-anyanaTeal leading-none">Anyana</span>
+              <span class="text-[11px] text-warmTaupe hidden sm:inline"></span>
+            </div>
+
             <button
               type="button"
               onclick="openRequestModal({ tourType: 'In-Person Site Tour', financing: 'Pag-IBIG, Bank & In-House' })"
-              class="inline-flex items-center justify-center bg-brandGreen hover:bg-deepOlive text-white text-sm font-semibold px-6 py-3.5 rounded-full transition shadow-sm cursor-pointer"
+              class="bg-inkDark hover:bg-deepOlive text-white text-xs font-semibold px-5 py-2 rounded-full shadow-sm transition cursor-pointer"
             >
-              Get your personal project walkthrough
-            </button>
-            <button
-              type="button"
-              onclick="openVirtualTour('Sydney')"
-              class="inline-flex items-center justify-center bg-white hover:bg-softCream text-deepOlive border border-warmStone text-sm font-semibold px-5 py-3.5 rounded-full transition cursor-pointer"
-            >
-              Explore the home tour
+              Book a visit
             </button>
           </div>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-softCream/45 to-transparent" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 2. HOOK + PAIN POINT SECTION -->
-    <section id="hook-pain" class="py-16 sm:py-24 px-4 sm:px-6 bg-softCream border-y border-warmStone">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-3xl mb-12">
-          <h2 class="font-serif text-3xl sm:text-5xl text-deepOlive leading-tight">
-            A home should make everyday life feel more considered.
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-warmTaupe leading-relaxed">
-            Pagod ka na bang ubusin ang weekend sa siksikan, mahabang biyahe, at magulong computation? Sa Anyana sa Tanza, Cavite, mas maluwag ang galaw at mas malinaw ang desisyon.
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          <article class="bg-white border border-warmStone rounded-2xl p-6 shadow-sm flex flex-col">
-            <h3 class="text-base font-semibold text-deepOlive">Your weekends stay yours</h3>
-            <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-              Make room for more unhurried time. Explore the clubhouse, pool, parks and open spaces featured in the Anyana community.
+          <div class="mb-4">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-anyanaTeal mb-2">
+              Anyana by Antel Land · Tanza, Cavite
             </p>
-          </article>
+            <h1 class="font-sans font-semibold text-2xl sm:text-4xl lg:text-[48px] text-inkDark leading-[1.08] tracking-tight max-w-2xl">
+              A little more room to live. A<br class="hidden sm:block" /> lot more life to enjoy.
+            </h1>
+          </div>
 
-          <article class="bg-white border border-warmStone rounded-2xl p-6 shadow-sm flex flex-col">
-            <h3 class="text-base font-semibold text-deepOlive">Everything you need within reach</h3>
-            <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-              Explore the community plan, including the Church of St. Ignatius, The ShopGrounds retail strip, avenues and open plazas. Confirm current access and operating status during your project walkthrough.
+          <div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
+              A township by Antel Land, shaped for the everyday: considered homes, open green space and room for family life in Tanza, Cavite.
             </p>
-          </article>
-
-          <article class="bg-white border border-warmStone rounded-2xl p-6 shadow-sm flex flex-col">
-            <h3 class="text-base font-semibold text-deepOlive">Open space. Quiet streets.</h3>
-            <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-              See the planned roads, landscaped areas and open spaces for yourself during a site visit. Ask the project representative about current site conditions and safety arrangements.
+            <p class="mt-2 text-[11px] font-medium text-warmTaupe tabular-nums">
+              Four model series · Indicative TCP from ₱6.65M · Antero Soriano Hwy
             </p>
-          </article>
 
-          <article class="bg-white border border-warmStone rounded-2xl p-6 shadow-sm flex flex-col">
-            <h3 class="text-base font-semibold text-deepOlive">Developed by Antel Land</h3>
-            <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-              Anyana is presented as an Antel Land township. Ask for the latest project documents, development updates, inclusions and turnover details before making a decision.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. AMENITIES SECTION -->
-    <section id="amenities" class="py-16 sm:py-24 px-4 sm:px-6 bg-warmBeige">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-2xl mb-10">
-          <h2 class="font-serif text-3xl sm:text-5xl text-deepOlive leading-tight">
-            Township &amp; Family Amenities
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10 tabular-nums">
-          <div class="bg-white border border-warmStone rounded-2xl p-5 shadow-sm">
-            <div class="text-2xl sm:text-3xl font-bold text-deepOlive">~192–200 ha</div>
-            <div class="mt-1 text-xs text-warmTaupe">Master-planned township in Tanza, Cavite</div>
-          </div>
-          <div class="bg-white border border-warmStone rounded-2xl p-5 shadow-sm">
-            <div class="text-2xl sm:text-3xl font-bold text-deepOlive">4 Models</div>
-            <div class="mt-1 text-xs text-warmTaupe">Sydney, Tokyo, New York, Paris</div>
-          </div>
-          <div class="bg-white border border-warmStone rounded-2xl p-5 shadow-sm">
-            <div class="text-2xl sm:text-3xl font-bold text-deepOlive">The ShopGrounds</div>
-            <div class="mt-1 text-xs text-warmTaupe">Retail strip, plaza &amp; church hub</div>
-          </div>
-          <div class="bg-white border border-warmStone rounded-2xl p-5 shadow-sm">
-            <div class="text-2xl sm:text-3xl font-bold text-deepOlive">Antel Land</div>
-            <div class="mt-1 text-xs text-warmTaupe">Established Cavite developer</div>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          <article class="bg-white border border-warmStone rounded-2xl overflow-hidden shadow-sm flex flex-col">
-            <img
-              src="https://drive.google.com/thumbnail?id=1SMLrRbm5KSUJJhp9Y0s_qtDFuTJqIig8&sz=w1200"
-              onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1200';"
-              alt="Clubhouse, swimming pool, and landscaped park at Anyana Tanza"
-              class="aspect-[16/10] object-cover w-full warm-photo"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="p-6">
-              <h3 class="text-base font-semibold text-deepOlive">Clubhouse, Pools &amp; Parks</h3>
-              <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-                Swimming pools, clubhouse, open parks, and landscaped green spaces for weekend relaxation.
-              </p>
+            <!-- Quick intent shortcuts -->
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+              <button
+                type="button"
+                onclick="openRequestModal({ tourType: 'Sample Computation Only', financing: 'Pag-IBIG, Bank & In-House' })"
+                class="px-3 py-1 rounded-full bg-warmBeige hover:bg-warmStone text-charcoal border border-warmStone transition cursor-pointer"
+              >
+                Sample computation
+              </button>
+              <button
+                type="button"
+                onclick="openRequestModal({ tourType: 'Virtual Video Tour (OFW / Remote)' })"
+                class="px-3 py-1 rounded-full bg-warmBeige hover:bg-warmStone text-charcoal border border-warmStone transition cursor-pointer"
+              >
+                Live video tour (OFW)
+              </button>
             </div>
-          </article>
 
-          <article class="bg-white border border-warmStone rounded-2xl overflow-hidden shadow-sm flex flex-col">
-            <img
-              src="https://drive.google.com/thumbnail?id=1w2uxevdOW7sHUb4I2KmOKIqJqnDHNa-j&sz=w1200"
-              onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1200';"
-              alt="The ShopGrounds retail strip, open plaza, and Church of St. Ignatius at Anyana Tanza"
-              class="aspect-[16/10] object-cover w-full warm-photo"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="p-6">
-              <h3 class="text-base font-semibold text-deepOlive">The ShopGrounds &amp; Church</h3>
-              <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-                Everyday retail strip, open plaza, and Church of St. Ignatius within the township.
-              </p>
-            </div>
-          </article>
-
-          <article class="bg-white border border-warmStone rounded-2xl overflow-hidden shadow-sm flex flex-col">
-            <img
-              src="https://drive.google.com/thumbnail?id=1bhRmJi2ZWFq_X217Bnx_Ovk8-8_GFy05&sz=w1200"
-              onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1200';"
-              alt="Wide tree-lined avenues and quiet gated streets at Anyana Tanza"
-              class="aspect-[16/10] object-cover w-full warm-photo"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="p-6">
-              <h3 class="text-base font-semibold text-deepOlive">Wide Roads &amp; Gated Community</h3>
-              <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-                Quiet streets, open play areas, and master-planned access along Antero Soriano Highway.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. LOCATION -->
-    <section id="location" class="py-16 sm:py-24 px-4 sm:px-6 bg-warmBeige">
-      <div class="max-w-6xl mx-auto">
-        <div class="bg-white border border-warmStone rounded-3xl p-7 sm:p-11 shadow-sm">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-anyanaTeal">Strategic Tanza, Cavite Address</span>
-              <h2 class="font-serif text-3xl sm:text-5xl text-deepOlive leading-tight mt-1">
-                Close enough to go anywhere. Far enough to come home.
-              </h2>
-            </div>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Anyana+Tanza+Cavite"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="self-start md:self-auto inline-flex items-center gap-2 bg-softCream hover:bg-warmStone text-deepOlive border border-warmStone text-xs font-semibold px-4 py-2.5 rounded-full transition shrink-0"
-            >
-              <span>View on Google Maps</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </div>
-
-          <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
-            <div class="bg-softCream border border-warmStone rounded-2xl p-3.5">
-              <div class="text-lg sm:text-xl font-bold text-deepOlive">~5–8 mins</div>
-              <div class="text-[11px] text-warmTaupe mt-0.5">SM City Tanza &amp; Puregold</div>
-            </div>
-            <div class="bg-softCream border border-warmStone rounded-2xl p-3.5">
-              <div class="text-lg sm:text-xl font-bold text-deepOlive">~10 mins</div>
-              <div class="text-[11px] text-warmTaupe mt-0.5">Gen. Trias–Tanza Bypass Rd</div>
-            </div>
-            <div class="bg-softCream border border-warmStone rounded-2xl p-3.5">
-              <div class="text-lg sm:text-xl font-bold text-deepOlive">~25 mins</div>
-              <div class="text-[11px] text-warmTaupe mt-0.5">CAVITEX Kawit Exit &amp; CALAX</div>
-            </div>
-            <div class="bg-softCream border border-warmStone rounded-2xl p-3.5">
-              <div class="text-lg sm:text-xl font-bold text-deepOlive">~45 mins</div>
-              <div class="text-[11px] text-warmTaupe mt-0.5">NAIA / MOA via CAVITEX</div>
-            </div>
-          </div>
-
-          <div class="mt-7 grid sm:grid-cols-3 gap-5">
-            <figure class="rounded-2xl overflow-hidden border border-warmStone bg-softCream flex flex-col">
-              <div class="relative aspect-[4/3] md:aspect-[4/5] bg-warmBeige overflow-hidden">
-                <img
-                  src="https://www.cavitex.ph/wp-content/uploads/2021/07/cavitexc5.jpg"
-                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1200';"
-                  alt="CAVITEX expressway corridor toward Tanza, Cavite"
-                  class="w-full h-full object-cover warm-photo"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="absolute top-2.5 left-2.5 bg-white/95 text-deepOlive text-[11px] font-bold px-2.5 py-1 rounded-full border border-warmStone shadow-sm">
-                  Metro Manila Link
-                </span>
-              </div>
-              <figcaption class="p-4 flex-1 flex flex-col justify-between">
-                <div class="text-xs font-bold text-deepOlive">CAVITEX &amp; CALAX Corridor</div>
-                <p class="mt-1 text-xs text-warmTaupe leading-relaxed">
-                  ~45 minutes from NAIA and Mall of Asia via CAVITEX, with smooth access to CALAX toward Laguna and Tagaytay.
-                </p>
-              </figcaption>
-            </figure>
-
-            <figure class="rounded-2xl overflow-hidden border border-warmStone bg-softCream flex flex-col">
-              <div class="relative aspect-[4/3] md:aspect-[4/5] bg-warmBeige overflow-hidden">
-                <img
-                  id="smtanza"
-                  src="https://drive.google.com/thumbnail?id=1a7w7jYviJQscpQrEFWxf8TUkecIozpPH&sz=w1200"
-                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1200';"
-                  alt="Near SM City Tanza, schools, hospitals and daily conveniences"
-                  class="w-full h-full object-cover warm-photo"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="absolute top-2.5 left-2.5 bg-white/95 text-deepOlive text-[11px] font-bold px-2.5 py-1 rounded-full border border-warmStone shadow-sm">
-                  5–8 Mins Away
-                </span>
-              </div>
-              <figcaption class="p-4 flex-1 flex flex-col justify-between">
-                <div class="text-xs font-bold text-deepOlive">SM City Tanza &amp; Essentials</div>
-                <p class="mt-1 text-xs text-warmTaupe leading-relaxed">
-                  Groceries, dining, banks, schools, and Tanza hospitals are just minutes outside the township gates.
-                </p>
-              </figcaption>
-            </figure>
-
-            <figure class="rounded-2xl overflow-hidden border border-warmStone bg-softCream flex flex-col">
-              <div class="relative aspect-[4/3] md:aspect-[4/5] bg-warmBeige overflow-hidden">
-                <img
-                  id="bypassRoadImg"
-                  src="https://drive.google.com/thumbnail?id=1V9yyLaRf0nVkFyoA-GUPc6HWyUf2dj0V&sz=w1200"
-                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1200';"
-                  alt="General Trias-Tanza Bypass Road - less traffic, smoother commute"
-                  class="w-full h-full object-cover warm-photo"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="absolute top-2.5 left-2.5 bg-white/95 text-deepOlive text-[11px] font-bold px-2.5 py-1 rounded-full border border-warmStone shadow-sm">
-                  Faster Alternative Route
-                </span>
-              </div>
-              <figcaption class="p-4 flex-1 flex flex-col justify-between">
-                <div class="text-xs font-bold text-deepOlive">General Trias–Tanza Bypass Road</div>
-                <p class="mt-1 text-xs text-warmTaupe leading-relaxed">
-                  Bypasses busy town-proper chokepoints for less traffic and a noticeably smoother daily commute.
-                </p>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="mt-7 pt-6 border-t border-warmStone grid sm:grid-cols-3 gap-4 text-xs">
-            <div>
-              <div class="font-bold text-deepOlive mb-1.5">Shopping &amp; Dining</div>
-              <ul class="space-y-1 text-warmTaupe">
-                <li>• The ShopGrounds (inside Anyana)</li>
-                <li>• SM City Tanza &amp; Puregold Tanza</li>
-                <li>• Vista Mall Tanza &amp; Robinsons GenTri</li>
-              </ul>
-            </div>
-            <div>
-              <div class="font-bold text-deepOlive mb-1.5">Schools &amp; Universities</div>
-              <ul class="space-y-1 text-warmTaupe">
-                <li>• Lyceum of the Philippines Cavite</li>
-                <li>• Cavite State University (Tanza / Indang)</li>
-                <li>• Notre Dame of Trece Martires &amp; local academies</li>
-              </ul>
-            </div>
-            <div>
-              <div class="font-bold text-deepOlive mb-1.5">Hospitals &amp; Major Roads</div>
-              <ul class="space-y-1 text-warmTaupe">
-                <li>• Tanza Specialists Medical Center</li>
-                <li>• Divine Grace Medical Center</li>
-                <li>• Antero Soriano Hwy · CAVITEX · CALAX</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. TRUST & CHECKLIST -->
-    <section id="trust" class="py-16 sm:py-24 px-4 sm:px-6 bg-softCream border-y border-warmStone">
-      <div class="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-14 items-start">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-anyanaTeal">Before you decide</span>
-          <h2 class="font-serif text-3xl sm:text-5xl text-deepOlive leading-tight mt-2">
-            Clear information. A decision you can feel good about.
-          </h2>
-          <p class="mt-4 text-sm sm:text-base text-warmTaupe leading-relaxed">
-            Anyana is identified in the supplied project material as an Antel Land township in Tanza, Cavite. Inner SPARC Realty Corp. is the sales representative shown on this page. We encourage every buyer to review current documents and confirm details directly before reserving.
-          </p>
-        </div>
-        <div class="bg-white border border-warmStone rounded-3xl p-6 sm:p-8 shadow-sm">
-          <h3 class="text-lg font-semibold text-deepOlive">What to verify during your inquiry</h3>
-          <ul class="mt-5 space-y-3 text-sm text-charcoal">
-            <li class="flex gap-3"><span class="text-brandGreen font-bold">✓</span><span>Latest price list, lot availability and payment schedule</span></li>
-            <li class="flex gap-3"><span class="text-brandGreen font-bold">✓</span><span>Current construction status, turnover timeline and project inclusions</span></li>
-            <li class="flex gap-3"><span class="text-brandGreen font-bold">✓</span><span>Which amenities are operational, under construction or planned</span></li>
-            <li class="flex gap-3"><span class="text-brandGreen font-bold">✓</span><span>Actual route options and travel conditions for your usual destinations</span></li>
-            <li class="flex gap-3"><span class="text-brandGreen font-bold">✓</span><span>Written financing assumptions, fees and estimated monthly payments</span></li>
-          </ul>
-          <p class="mt-5 pt-4 border-t border-warmStone text-xs leading-relaxed text-warmTaupe">
-            Images, sample computations, model specifications and location references are for initial guidance. Confirm the latest official details with the authorized project representative.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. VIDEOS -->
-    <section id="videos" class="py-16 sm:py-24 px-4 sm:px-6 bg-warmBeige">
-      <div class="max-w-6xl mx-auto">
-        <div class="max-w-2xl mb-12">
-          <h2 class="font-serif text-3xl sm:text-5xl text-deepOlive leading-tight">
-            Discover what life at Anyana feels like
-          </h2>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8 items-stretch">
-          <article class="bg-white border border-warmStone rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="aspect-video rounded-xl overflow-hidden bg-softCream border border-warmStone mb-5">
-                <iframe
-                  src="https://www.youtube.com/embed/3GNqKAkpmDA"
-                  title="Anyana Tanza - What's it all about?"
-                  class="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                  loading="lazy"
-                ></iframe>
-              </div>
-              <h3 class="text-lg font-semibold text-deepOlive">Anyana Tanza - What's it all about?</h3>
-              <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-                Get to know the vision, community and lifestyle waiting for you at Antel Land's master-planned township in Tanza, Cavite.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-warmStone flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-charcoal">Play video - 2 min 43 sec</span>
-              <a href="https://www.youtube.com/watch?v=3GNqKAkpmDA" target="_blank" rel="noopener noreferrer" class="text-deepOlive font-semibold underline">
-                Watch on YouTube
+            <div class="mt-4 flex flex-wrap items-center gap-2.5">
+              <a
+                href="#home-collection"
+                class="inline-flex items-center gap-2 bg-deepOlive hover:bg-anyanaTeal text-white text-xs font-semibold px-5 py-3 rounded-lg shadow-sm transition"
+              >
+                <span>Explore residences</span>
+                <span aria-hidden="true">→</span>
               </a>
-            </div>
-          </article>
-
-          <article class="bg-white border border-warmStone rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="aspect-video rounded-xl overflow-hidden bg-softCream border border-warmStone mb-5">
-                <iframe
-                  src="https://www.youtube.com/embed/3ZCfeV0NpLs"
-                  title="Access & Commute - Bypass Road Update"
-                  class="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                  loading="lazy"
-                ></iframe>
-              </div>
-              <h3 class="text-lg font-semibold text-deepOlive">Access &amp; Commute - Bypass Road Update</h3>
-              <p class="mt-2 text-sm text-warmTaupe leading-relaxed">
-                See how the new General Trias-Tanza Bypass Road makes your daily journey smoother and your weekends longer.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-warmStone flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-charcoal">Play video - 3 min 12 sec</span>
-              <a href="https://www.youtube.com/watch?v=3ZCfeV0NpLs" target="_blank" rel="noopener noreferrer" class="text-deepOlive font-semibold underline">
-                Watch on YouTube
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. HOME MODELS & INDICATIVE PRICING -->
-    <section id="home-collection" class="py-16 sm:py-24 px-4 sm:px-6 bg-softCream border-y border-warmStone">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <h2 class="font-serif text-3xl sm:text-5xl text-deepOlive leading-tight">
-            Find the space that fits your family's next chapter.
-          </h2>
-          <button
-            type="button"
-            onclick="openVirtualTour('Sydney')"
-            class="self-start sm:self-auto inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-deepOlive hover:text-charcoal bg-white border border-warmStone px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer"
-          >
-            <span>Open Online Walkthrough &amp; Floor Plans</span>
-            <span aria-hidden="true">-&gt;</span>
-          </button>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          <!-- Sydney -->
-          <article class="bg-white border border-warmStone rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] md:aspect-[4/5] bg-softCream overflow-hidden group cursor-pointer" onclick="openVirtualTour('Sydney')">
-                <img
-                  src="https://drive.google.com/thumbnail?id=1Fi42ptgPOP2W5hZQn0pN1SkGwcT55pBX&sz=w1200"
-                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1dpQY3AhS4wNvDjH4he5z5Lg1tSeQavtX&sz=w1200';"
-                  alt="Sydney Model at Anyana Tanza - modern 3 bedroom home"
-                  class="w-full h-full object-cover warm-photo group-hover:scale-105 transition duration-300"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="absolute bottom-2.5 right-2.5 bg-white/95 text-deepOlive text-[11px] font-semibold px-2.5 py-1 rounded-full border border-warmStone shadow-sm">
-                  Tour + Floor Plans
-                </span>
-              </div>
-              <div class="p-5">
-                <h3 class="text-base font-semibold text-deepOlive min-h-[3rem] flex items-center">Sydney - 3 Bedroom · 76 sqm</h3>
-                <dl class="mt-2 space-y-2 text-xs border-t border-warmStone pt-3 tabular-nums">
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Total Contract Price</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱6,650,000+</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Monthly DP</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~44,300/mo · 22 mos</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Amortization</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~49,400/mo</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Required Income</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~165,000/mo</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Reservation Fee</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱80,000</dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-            <div class="px-5 pb-5 space-y-2">
               <button
                 type="button"
                 onclick="openVirtualTour('Sydney')"
-                class="w-full bg-softCream hover:bg-warmStone text-deepOlive border border-warmStone text-xs font-semibold py-2 px-4 rounded-xl transition cursor-pointer"
+                class="inline-flex items-center gap-2 bg-warmBeige hover:bg-warmStone text-inkDark text-xs font-semibold px-4 py-2.5 rounded-lg border border-warmStone transition cursor-pointer"
               >
-                Explore Online Tour
+                <span>View floor plans</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Caption Bar over Aerial Ground -->
+      <div class="relative z-10 max-w-6xl mx-auto w-full pt-12 flex flex-wrap items-center justify-between gap-2 text-xs text-softCream">
+        <span class="font-medium drop-shadow-sm">Anyana Township · Brgy. Sanja Mayor, Tanza, Cavite</span>
+        <span class="hidden sm:inline text-softCream/90 drop-shadow-sm">Scroll to explore spaces, architectural sketches &amp; home models</span>
+      </div>
+    </section>
+
+    <!-- 2. NUMBERED PHILOSOPHY STRIP + COURTYARD / LIFESTYLE CAROUSEL -->
+    <section id="living-spaces" class="py-16 sm:py-24 px-4 sm:px-8 bg-softCream paper-texture">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-6">
+            <h2 class="font-sans text-2xl sm:text-4xl font-semibold text-inkDark leading-[1.15] tracking-tight">
+              We believe a home should make everyday life feel calm. <span class="text-warmTaupe font-normal">Space left open, sunlight let in, proportions built for real family routines.</span>
+            </h2>
+
+            <div class="grid sm:grid-cols-3 gap-6 mt-10 pt-4">
+              <div class="border-t border-warmStone pt-3">
+                <div class="text-[11px] font-semibold text-deepOlive tabular-nums mb-1.5">01</div>
+                <h3 class="text-xs font-semibold text-inkDark">Room to breathe</h3>
+                <p class="mt-1 text-xs text-warmTaupe leading-relaxed">
+                  76 to 187 sqm floor areas with open living zones where everyone has space.
+                </p>
+              </div>
+              <div class="border-t border-warmStone pt-3">
+                <div class="text-[11px] font-semibold text-deepOlive tabular-nums mb-1.5">02</div>
+                <h3 class="text-xs font-semibold text-inkDark">Township ease</h3>
+                <p class="mt-1 text-xs text-warmTaupe leading-relaxed">
+                  Clubhouse, pools, parks, open plazas, and The ShopGrounds within the master plan.
+                </p>
+              </div>
+              <div class="border-t border-warmStone pt-3">
+                <div class="text-[11px] font-semibold text-deepOlive tabular-nums mb-1.5">03</div>
+                <h3 class="text-xs font-semibold text-inkDark">Clear planning</h3>
+                <p class="mt-1 text-xs text-warmTaupe leading-relaxed">
+                  Transparent sample computations across Pag-IBIG, Bank, and In-House options.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden bg-warmBeige border border-warmStone rounded-2xl aspect-[4/3]">
+              <img
+                src="https://drive.google.com/thumbnail?id=1SMLrRbm5KSUJJhp9Y0s_qtDFuTJqIig8&sz=w1400"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1400';"
+                alt="Anyana Tanza clubhouse, pool and landscaped open space"
+                class="w-full h-full object-cover warm-photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start mt-16 sm:mt-24 pt-6">
+          <div class="lg:col-span-4 flex flex-col justify-between">
+            <div>
+              <h3 id="spaceShowcaseTitle" class="text-lg sm:text-xl font-semibold text-inkDark">
+                Life around the open space
+              </h3>
+              <p id="spaceShowcaseDesc1" class="mt-3 text-xs sm:text-sm text-warmTaupe leading-relaxed">
+                Each model in Anyana is planned around natural light, airflow, and everyday connection. Living, dining, and bedrooms flow naturally so weekends feel unhurried.
+              </p>
+              <p id="spaceShowcaseDesc2" class="mt-3 text-xs sm:text-sm text-warmTaupe leading-relaxed">
+                Paired with wide township roads, green parks, and nearby Cavite essentials, home becomes a place to rest, host, and grow.
+              </p>
+            </div>
+
+            <div class="mt-7 flex items-center gap-2">
+              <button
+                type="button"
+                onclick="stepSpaceSlide(-1)"
+                class="w-9 h-9 rounded-lg bg-warmBeige hover:bg-warmStone text-inkDark border border-warmStone text-xs font-semibold flex items-center justify-center transition cursor-pointer"
+                aria-label="Previous lifestyle view"
+              >
+                ←
               </button>
               <button
                 type="button"
-                onclick="inquireModel('Sydney - 3 Bedroom · 76 sqm', 6650000)"
-                class="w-full bg-brandGreen hover:bg-deepOlive text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer"
+                onclick="stepSpaceSlide(1)"
+                class="w-9 h-9 rounded-lg bg-deepOlive hover:bg-anyanaTeal text-white text-xs font-semibold flex items-center justify-center transition cursor-pointer"
+                aria-label="Next lifestyle view"
               >
-                Inquire about this model
+                →
               </button>
+              <span id="spaceSlideCounter" class="ml-2 text-xs text-warmTaupe tabular-nums">01 / 03</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-8 aspect-[16/10] bg-warmBeige border border-warmStone rounded-2xl overflow-hidden">
+              <img
+                id="spacePrimaryImg"
+                src="https://drive.google.com/thumbnail?id=1w2uxevdOW7sHUb4I2KmOKIqJqnDHNa-j&sz=w1400"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1400';"
+                alt="Anyana township community spaces and open plaza"
+                class="w-full h-full object-cover warm-photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="sm:col-span-4 aspect-[4/5] sm:aspect-auto sm:h-full bg-warmBeige border border-warmStone rounded-2xl overflow-hidden">
+              <img
+                id="spaceSecondaryImg"
+                src="https://drive.google.com/thumbnail?id=13RKecEvKZWK10R2WudJJi3b9X3YdLZMT&sz=w1200"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1200';"
+                alt="Warm living interior at Anyana Tanza"
+                class="w-full h-full object-cover warm-photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOME MODELS CATALOG WITH FILTER TABS -->
+    <section id="home-collection" class="py-16 sm:py-24 px-4 sm:px-8 bg-warmBeige/65 paper-texture border-t border-warmStone">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-xl">
+          <h2 class="font-sans text-3xl sm:text-5xl font-semibold text-inkDark leading-[1.08] tracking-tight">
+            Homes designed for unhurried living
+          </h2>
+        </div>
+
+        <div class="mt-6 pb-3 border-b border-warmStone flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div id="modelFilterBar" class="flex flex-wrap items-center gap-4 sm:gap-6">
+            <button type="button" data-model-filter="ALL" onclick="setModelFilter('ALL')" class="model-filter-btn font-semibold text-deepOlive border-b-2 border-deepOlive pb-2 -mb-[14px] cursor-pointer">
+              All homes
+            </button>
+            <button type="button" data-model-filter="Sydney" onclick="setModelFilter('Sydney')" class="model-filter-btn text-warmTaupe hover:text-inkDark pb-2 -mb-[14px] transition cursor-pointer">
+              Sydney · 76 sqm
+            </button>
+            <button type="button" data-model-filter="Tokyo" onclick="setModelFilter('Tokyo')" class="model-filter-btn text-warmTaupe hover:text-inkDark pb-2 -mb-[14px] transition cursor-pointer">
+              Tokyo · 107 sqm
+            </button>
+            <button type="button" data-model-filter="New York" onclick="setModelFilter('New York')" class="model-filter-btn text-warmTaupe hover:text-inkDark pb-2 -mb-[14px] transition cursor-pointer">
+              New York · 130 sqm
+            </button>
+            <button type="button" data-model-filter="Paris" onclick="setModelFilter('Paris')" class="model-filter-btn text-warmTaupe hover:text-inkDark pb-2 -mb-[14px] transition cursor-pointer">
+              Paris · 187 sqm
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="openVirtualTour('Sydney')"
+            class="text-anyanaTeal hover:text-deepOlive font-semibold transition cursor-pointer"
+          >
+            Tour &amp; floor plans →
+          </button>
+        </div>
+
+        <div id="modelsGrid" class="mt-8 grid md:grid-cols-2 gap-x-6 gap-y-8">
+          <!-- Sydney -->
+          <article data-model-card="Sydney" class="md:col-span-2 group bg-softCream border border-warmStone rounded-2xl p-3 sm:p-4">
+            <div class="relative aspect-[16/9] sm:aspect-[21/10] bg-warmBeige rounded-xl overflow-hidden cursor-pointer" onclick="openVirtualTour('Sydney')">
+              <img
+                src="https://drive.google.com/thumbnail?id=1Fi42ptgPOP2W5hZQn0pN1SkGwcT55pBX&sz=w1600"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1dpQY3AhS4wNvDjH4he5z5Lg1tSeQavtX&sz=w1600';"
+                alt="Sydney Model at Anyana Tanza - 3 bedroom 76 sqm home"
+                class="w-full h-full object-cover warm-photo group-hover:scale-[1.02] transition duration-500"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="bg-softCream/95 text-inkDark border border-warmStone rounded-full text-[10px] font-semibold px-2.5 py-1">3 Bedroom</span>
+                <span class="bg-deepOlive text-white rounded-full text-[10px] font-semibold px-2.5 py-1">Starter Family</span>
+              </div>
+            </div>
+            <div class="mt-3.5 px-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold text-inkDark">Sydney Model</h3>
+                <p class="text-xs text-warmTaupe tabular-nums">
+                  3 bedrooms · 76 sqm · Est. DP ₱~44,300/mo (22 mos) · Est. Amort. ₱~49,400/mo · Res. ₱80,000
+                </p>
+              </div>
+              <div class="flex items-center gap-4 text-xs tabular-nums">
+                <span class="text-warmTaupe">From <strong class="text-inkDark font-semibold">₱6.65M+</strong></span>
+                <button type="button" onclick="openVirtualTour('Sydney')" class="underline text-anyanaTeal hover:text-deepOlive cursor-pointer">Tour</button>
+                <button type="button" onclick="inquireModel('Sydney - 3 Bedroom · 76 sqm', 6650000)" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
+              </div>
             </div>
           </article>
 
           <!-- Tokyo -->
-          <article class="bg-white border border-warmStone rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] md:aspect-[4/5] bg-softCream overflow-hidden group cursor-pointer" onclick="openVirtualTour('Tokyo')">
-                <img
-                  src="https://drive.google.com/thumbnail?id=1H0JU6rX8HVlALLE6S1aTglTCOP5Jfipv&sz=w1200"
-                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=13RKecEvKZWK10R2WudJJi3b9X3YdLZMT&sz=w1200';"
-                  alt="Tokyo Model at Anyana Tanza - spacious family home"
-                  class="w-full h-full object-cover warm-photo group-hover:scale-105 transition duration-300"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="absolute bottom-2.5 right-2.5 bg-white/95 text-deepOlive text-[11px] font-semibold px-2.5 py-1 rounded-full border border-warmStone shadow-sm">
-                  Tour + Floor Plans
-                </span>
-              </div>
-              <div class="p-5">
-                <h3 class="text-base font-semibold text-deepOlive min-h-[3rem] flex items-center">Tokyo - 4 Bedroom · 107 sqm</h3>
-                <dl class="mt-2 space-y-2 text-xs border-t border-warmStone pt-3 tabular-nums">
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Total Contract Price</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱7,400,000+</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Monthly DP</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱53,593/mo · 22 mos</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Amortization</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱59,677/mo · 20 yrs</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Required Income</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱198,924/mo</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Reservation Fee</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱80,000</dd>
-                  </div>
-                </dl>
-              </div>
+          <article data-model-card="Tokyo" class="group bg-softCream border border-warmStone rounded-2xl p-3 sm:p-4">
+            <div class="relative aspect-[16/10] bg-warmBeige rounded-xl overflow-hidden cursor-pointer" onclick="openVirtualTour('Tokyo')">
+              <img
+                src="https://drive.google.com/thumbnail?id=1H0JU6rX8HVlALLE6S1aTglTCOP5Jfipv&sz=w1400"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=13RKecEvKZWK10R2WudJJi3b9X3YdLZMT&sz=w1400';"
+                alt="Tokyo Model at Anyana Tanza - 4 bedroom 107 sqm home"
+                class="w-full h-full object-cover warm-photo group-hover:scale-[1.02] transition duration-500"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="absolute top-3 left-3 bg-softCream/95 text-inkDark border border-warmStone rounded-full text-[10px] font-semibold px-2.5 py-1">4 Bedroom</span>
             </div>
-            <div class="px-5 pb-5 space-y-2">
-              <button
-                type="button"
-                onclick="openVirtualTour('Tokyo')"
-                class="w-full bg-softCream hover:bg-warmStone text-deepOlive border border-warmStone text-xs font-semibold py-2 px-4 rounded-xl transition cursor-pointer"
-              >
-                Explore Online Tour
-              </button>
-              <button
-                type="button"
-                onclick="inquireModel('Tokyo - 4 Bedroom · 107 sqm', 7400000)"
-                class="w-full bg-brandGreen hover:bg-deepOlive text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer"
-              >
-                Inquire about this model
-              </button>
+            <div class="mt-3.5 px-1 flex items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold text-inkDark">Tokyo Model</h3>
+                <p class="text-xs text-warmTaupe tabular-nums">
+                  4 bedrooms · 107 sqm · Est. DP ₱53,593/mo (22 mos) · Est. Amort. ₱59,677/mo (20 yrs)
+                </p>
+              </div>
+              <div class="text-right text-xs tabular-nums shrink-0">
+                <div class="text-warmTaupe">From <strong class="text-inkDark font-semibold">₱7.40M+</strong></div>
+                <div class="mt-0.5 flex items-center justify-end gap-2.5">
+                  <button type="button" onclick="openVirtualTour('Tokyo')" class="underline text-anyanaTeal hover:text-deepOlive cursor-pointer">Tour</button>
+                  <button type="button" onclick="inquireModel('Tokyo - 4 Bedroom · 107 sqm', 7400000)" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- New York -->
-          <article class="bg-white border border-warmStone rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] md:aspect-[4/5] bg-softCream overflow-hidden group cursor-pointer" onclick="openVirtualTour('New York')">
-                <img
-                  src="https://drive.google.com/thumbnail?id=1L1XauS0TyOd5NKMdICeJT2_Rjo5F0J2p&sz=w1200"
-                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=16RihUXWjzmDuSAMiRTHuyXfnyjRF39QP&sz=w1200';"
-                  alt="New York Model at Anyana Tanza - generous layout"
-                  class="w-full h-full object-cover warm-photo group-hover:scale-105 transition duration-300"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="absolute bottom-2.5 right-2.5 bg-white/95 text-deepOlive text-[11px] font-semibold px-2.5 py-1 rounded-full border border-warmStone shadow-sm">
-                  Tour + Floor Plans
-                </span>
-              </div>
-              <div class="p-5">
-                <h3 class="text-base font-semibold text-deepOlive min-h-[3rem] flex items-center">New York - 4 Bedroom · 130 sqm</h3>
-                <dl class="mt-2 space-y-2 text-xs border-t border-warmStone pt-3 tabular-nums">
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Total Contract Price</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱9,600,000+</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Monthly DP</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~69,400/mo · 22 mos</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Amortization</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~77,300/mo</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Required Income</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~258,000/mo</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Reservation Fee</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱80,000</dd>
-                  </div>
-                </dl>
-              </div>
+          <article data-model-card="New York" class="group bg-softCream border border-warmStone rounded-2xl p-3 sm:p-4">
+            <div class="relative aspect-[16/10] bg-warmBeige rounded-xl overflow-hidden cursor-pointer" onclick="openVirtualTour('New York')">
+              <img
+                src="https://drive.google.com/thumbnail?id=1L1XauS0TyOd5NKMdICeJT2_Rjo5F0J2p&sz=w1400"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=16RihUXWjzmDuSAMiRTHuyXfnyjRF39QP&sz=w1400';"
+                alt="New York Model at Anyana Tanza - 4 bedroom 130 sqm home"
+                class="w-full h-full object-cover warm-photo group-hover:scale-[1.02] transition duration-500"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="absolute top-3 left-3 bg-softCream/95 text-inkDark border border-warmStone rounded-full text-[10px] font-semibold px-2.5 py-1">4 Bedroom</span>
             </div>
-            <div class="px-5 pb-5 space-y-2">
-              <button
-                type="button"
-                onclick="openVirtualTour('New York')"
-                class="w-full bg-softCream hover:bg-warmStone text-deepOlive border border-warmStone text-xs font-semibold py-2 px-4 rounded-xl transition cursor-pointer"
-              >
-                Explore Online Tour
-              </button>
-              <button
-                type="button"
-                onclick="inquireModel('New York - 4 Bedroom · 130 sqm', 9600000)"
-                class="w-full bg-brandGreen hover:bg-deepOlive text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer"
-              >
-                Inquire about this model
-              </button>
+            <div class="mt-3.5 px-1 flex items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold text-inkDark">New York Model</h3>
+                <p class="text-xs text-warmTaupe tabular-nums">
+                  4 bedrooms · 130 sqm · Est. DP ₱~69,400/mo (22 mos) · Est. Amort. ₱~77,300/mo
+                </p>
+              </div>
+              <div class="text-right text-xs tabular-nums shrink-0">
+                <div class="text-warmTaupe">From <strong class="text-inkDark font-semibold">₱9.60M+</strong></div>
+                <div class="mt-0.5 flex items-center justify-end gap-2.5">
+                  <button type="button" onclick="openVirtualTour('New York')" class="underline text-anyanaTeal hover:text-deepOlive cursor-pointer">Tour</button>
+                  <button type="button" onclick="inquireModel('New York - 4 Bedroom · 130 sqm', 9600000)" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- Paris -->
-          <article class="bg-white border border-warmStone rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] md:aspect-[4/5] bg-softCream overflow-hidden group cursor-pointer" onclick="openVirtualTour('Paris')">
-                <img
-                  src="https://drive.google.com/thumbnail?id=18EwmZUBM2H4cSJp8WxsBcK12GGQtRhbS&sz=w1200"
-                  onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=17k5qaUI4_78CL5eaH6B8fadsNqBljWeN&sz=w1200';"
-                  alt="Paris Model at Anyana Tanza - legacy home"
-                  class="w-full h-full object-cover warm-photo group-hover:scale-105 transition duration-300"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="absolute bottom-2.5 right-2.5 bg-white/95 text-deepOlive text-[11px] font-semibold px-2.5 py-1 rounded-full border border-warmStone shadow-sm">
-                  Tour + Floor Plans
-                </span>
-              </div>
-              <div class="p-5">
-                <h3 class="text-base font-semibold text-deepOlive min-h-[3rem] flex items-center">Paris - 4 Bedroom · 187 sqm</h3>
-                <dl class="mt-2 space-y-2 text-xs border-t border-warmStone pt-3 tabular-nums">
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Total Contract Price</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱14,500,000+</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Monthly DP</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~104,800/mo · 22 mos</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Amortization</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~116,800/mo</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Est. Required Income</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱~389,400/mo</dd>
-                  </div>
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="text-warmTaupe">Reservation Fee</dt>
-                    <dd class="font-semibold text-charcoal text-right">₱80,000</dd>
-                  </div>
-                </dl>
-              </div>
+          <article data-model-card="Paris" class="md:col-span-2 group bg-softCream border border-warmStone rounded-2xl p-3 sm:p-4">
+            <div class="relative aspect-[16/9] sm:aspect-[21/10] bg-warmBeige rounded-xl overflow-hidden cursor-pointer" onclick="openVirtualTour('Paris')">
+              <img
+                src="https://drive.google.com/thumbnail?id=18EwmZUBM2H4cSJp8WxsBcK12GGQtRhbS&sz=w1600"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=17k5qaUI4_78CL5eaH6B8fadsNqBljWeN&sz=w1600';"
+                alt="Paris Model at Anyana Tanza - 4 bedroom 187 sqm legacy home"
+                class="w-full h-full object-cover warm-photo group-hover:scale-[1.02] transition duration-500"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="absolute top-3 left-3 bg-softCream/95 text-inkDark border border-warmStone rounded-full text-[10px] font-semibold px-2.5 py-1">4 Bedroom · Legacy</span>
             </div>
-            <div class="px-5 pb-5 space-y-2">
-              <button
-                type="button"
-                onclick="openVirtualTour('Paris')"
-                class="w-full bg-softCream hover:bg-warmStone text-deepOlive border border-warmStone text-xs font-semibold py-2 px-4 rounded-xl transition cursor-pointer"
-              >
-                Explore Online Tour
-              </button>
-              <button
-                type="button"
-                onclick="inquireModel('Paris - 4 Bedroom · 187 sqm', 14500000)"
-                class="w-full bg-brandGreen hover:bg-deepOlive text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition cursor-pointer"
-              >
-                Inquire about this model
-              </button>
+            <div class="mt-3.5 px-1 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold text-inkDark">Paris Model</h3>
+                <p class="text-xs text-warmTaupe tabular-nums">
+                  4 bedrooms · 187 sqm · Est. DP ₱~104,800/mo (22 mos) · Est. Amort. ₱~116,800/mo · Res. ₱80,000
+                </p>
+              </div>
+              <div class="flex items-center gap-4 text-xs tabular-nums">
+                <span class="text-warmTaupe">From <strong class="text-inkDark font-semibold">₱14.50M+</strong></span>
+                <button type="button" onclick="openVirtualTour('Paris')" class="underline text-anyanaTeal hover:text-deepOlive cursor-pointer">Tour</button>
+                <button type="button" onclick="inquireModel('Paris - 4 Bedroom · 187 sqm', 14500000)" class="font-semibold text-deepOlive hover:underline cursor-pointer">Inquire</button>
+              </div>
             </div>
           </article>
         </div>
 
-        <p class="mt-6 text-xs sm:text-sm text-warmTaupe">
-          Note: All prices and monthly estimates are approximate and may vary depending on lot size, phase, and current financing rates. Request your free computation for today's exact figures.
+        <p class="mt-6 text-xs text-warmTaupe">
+          Note: Indicative pricing and monthly figures vary by lot size, phase, and financing terms. Request a free sample computation for updated details.
         </p>
       </div>
     </section>
 
-    <!-- 8. PERSONAL DISCOVERY OFFER -->
-    <section id="promise" class="py-16 sm:py-24 px-4 sm:px-6 bg-warmBeige">
-      <div class="max-w-5xl mx-auto bg-white border border-warmStone rounded-3xl p-7 sm:p-11 shadow-sm">
-        <h2 class="font-serif text-3xl sm:text-5xl text-deepOlive leading-tight">
-          A clearer way to explore Anyana.
-        </h2>
-        <p class="mt-4 text-sm sm:text-base font-semibold text-charcoal">
-          Request a personal discovery plan that can include:
-        </p>
-        <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-charcoal">
-          <li class="flex items-start gap-2.5"><span class="text-brandGreen font-bold">&#10003;</span><span>Plain-language computation across Pag-IBIG, Bank and In-House financing</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-brandGreen font-bold">&#10003;</span><span>A written sample computation with assumptions clearly explained</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-brandGreen font-bold">&#10003;</span><span>A check of current phase availability and published project updates</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-brandGreen font-bold">&#10003;</span><span>Private tour - in person at the site, or live video walkthrough if you're abroad</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-brandGreen font-bold">&#10003;</span><span>A no-pressure discussion of whether the available options fit your needs and budget</span></li>
-        </ul>
-        <p class="mt-6 pt-5 border-t border-warmStone text-sm sm:text-base font-semibold text-deepOlive">
-          Your decision deserves clarity, not urgency.
-        </p>
+    <!-- 4. ARCHITECTURAL SKETCH & TYPOLOGY SHEET (REAL DRIVE SKETCH IMAGES) -->
+    <section id="sketches" class="py-16 sm:py-24 px-4 sm:px-8 bg-softCream paper-texture border-t border-warmStone">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-center justify-between pb-4 border-b border-warmStone text-xs">
+          <div>
+            <span class="font-semibold text-inkDark">Explore all 4 models</span>
+            <span class="text-warmTaupe ml-2">Floor plans &amp; layout details in the walkthrough</span>
+          </div>
+          <button
+            type="button"
+            onclick="openVirtualTour(SKETCH_ITEMS[currentSketchIdx].key)"
+            class="w-8 h-8 rounded-full bg-deepOlive hover:bg-anyanaTeal text-white text-xs font-semibold flex items-center justify-center transition cursor-pointer"
+            aria-label="Open floor plan viewer"
+          >
+            →
+          </button>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4">
+            <h2 class="text-xl sm:text-2xl font-semibold text-inkDark leading-snug">
+              Every model, planned before it is built.
+            </h2>
+          </div>
+          <div class="lg:col-span-6 lg:col-start-7">
+            <p class="text-xs sm:text-sm text-warmTaupe leading-relaxed max-w-md">
+              Each typology starts with room proportions, natural ventilation, and family flow in mind before turning into a finished home in Tanza, Cavite.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex items-center justify-between text-[11px] text-warmTaupe tabular-nums">
+          <span id="sketchSheetLabel">Sheet A-01</span>
+          <span>Architectural sketch &amp; elevation study</span>
+        </div>
+
+        <div class="mt-3 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <!-- Left numbered typology selector -->
+          <div class="lg:col-span-3 divide-y divide-warmStone border-t border-b border-warmStone text-xs">
+            <button type="button" data-sketch-idx="0" onclick="selectSketch(0)" class="sketch-row w-full py-3.5 text-left flex items-baseline gap-2.5 cursor-pointer font-semibold text-deepOlive">
+              <span class="text-[10px] text-warmTaupe tabular-nums">01</span>
+              <span>Sydney - 76 sqm</span>
+            </button>
+            <button type="button" data-sketch-idx="1" onclick="selectSketch(1)" class="sketch-row w-full py-3.5 text-left flex items-baseline gap-2.5 text-warmTaupe hover:text-inkDark cursor-pointer">
+              <span class="text-[10px] tabular-nums">02</span>
+              <span>Tokyo - 107 sqm</span>
+            </button>
+            <button type="button" data-sketch-idx="2" onclick="selectSketch(2)" class="sketch-row w-full py-3.5 text-left flex items-baseline gap-2.5 text-warmTaupe hover:text-inkDark cursor-pointer">
+              <span class="text-[10px] tabular-nums">03</span>
+              <span>New York - 130 sqm</span>
+            </button>
+            <button type="button" data-sketch-idx="3" onclick="selectSketch(3)" class="sketch-row w-full py-3.5 text-left flex items-baseline gap-2.5 text-warmTaupe hover:text-inkDark cursor-pointer">
+              <span class="text-[10px] tabular-nums">04</span>
+              <span>Paris - 187 sqm</span>
+            </button>
+          </div>
+
+          <!-- Center Architectural Sketch Image from Drive Folder -->
+          <div class="lg:col-span-6 bg-warmBeige border border-warmStone rounded-2xl p-3 sm:p-4">
+            <div
+              class="relative aspect-[4/3] w-full bg-softCream rounded-xl overflow-hidden flex items-center justify-center cursor-pointer group"
+              onclick="openVirtualTour(SKETCH_ITEMS[currentSketchIdx].key)"
+            >
+              <img
+                id="sketchPreviewImg"
+                src="https://drive.google.com/thumbnail?id=19D-8i68qcnb2UH2O39goN0gpgq2YvsdF&sz=w1400"
+                alt="Sydney architectural sketch"
+                class="w-full h-full object-contain warm-photo group-hover:scale-[1.02] transition duration-300"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="absolute bottom-2.5 right-2.5 bg-softCream/95 border border-warmStone rounded-full px-3 py-1 text-[10px] font-semibold text-deepOlive shadow-sm">
+                Click for floor plan &amp; tour
+              </span>
+            </div>
+          </div>
+
+          <!-- Right sheet spec table & prev/next controls -->
+          <div class="lg:col-span-3 flex flex-col justify-between">
+            <div class="border border-warmStone rounded-xl overflow-hidden bg-warmBeige text-[11px] divide-y divide-warmStone">
+              <div class="px-3.5 py-2.5 font-semibold text-inkDark">Anyana Tanza · Antel Land</div>
+              <div id="sketchSpecTitle" class="px-3.5 py-2.5 text-charcoal">Sydney - 3 Bedroom · 76 sqm</div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between text-warmTaupe">
+                <span id="sketchSpecType">Floor plan &amp; tour</span>
+                <span id="sketchCounter" class="tabular-nums">01 of 04</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="openVirtualTour(SKETCH_ITEMS[currentSketchIdx].key)"
+                class="text-xs font-semibold text-anyanaTeal hover:text-deepOlive underline cursor-pointer"
+              >
+                Open floor plan →
+              </button>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="stepSketch(-1)"
+                  class="w-8 h-8 rounded-lg border border-warmStone bg-warmBeige hover:border-deepOlive text-inkDark text-xs flex items-center justify-center transition cursor-pointer"
+                  aria-label="Previous model sketch"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onclick="stepSketch(1)"
+                  class="w-8 h-8 rounded-lg bg-deepOlive hover:bg-anyanaTeal text-white text-xs flex items-center justify-center transition cursor-pointer"
+                  aria-label="Next model sketch"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 9. FINAL CONVERSION CTA -->
-    <section id="get-started" class="py-16 sm:py-24 px-4 sm:px-6 bg-deepOlive text-white">
-      <div class="max-w-5xl mx-auto text-center">
-        <span class="text-xs font-bold uppercase tracking-[0.18em] text-white/75">Your next step</span>
-        <h2 class="font-serif text-3xl sm:text-5xl leading-tight mt-3">
-          Explore the possibilities. Get the details that matter to you.
-        </h2>
-        <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-white/80 leading-relaxed">
-          Tell us what you are looking for. We can help you compare home options, understand the indicative numbers and arrange an in-person or video walkthrough.
-        </p>
-        <div class="mt-7 flex flex-col sm:flex-row justify-center gap-3">
-          <button
-            type="button"
-            onclick="openRequestModal({ tourType: 'In-Person Site Tour', financing: 'Pag-IBIG, Bank & In-House' })"
-            class="inline-flex justify-center items-center rounded-full bg-white text-deepOlive font-semibold text-sm px-7 py-3.5 hover:bg-softCream transition cursor-pointer"
-          >
-            Request my Anyana discovery plan
-          </button>
-          <button
-            type="button"
-            onclick="openRequestModal({ tourType: 'Virtual Video Tour (OFW / Remote)' })"
-            class="inline-flex justify-center items-center rounded-full border border-white/50 text-white font-semibold text-sm px-7 py-3.5 hover:bg-white/10 transition cursor-pointer"
-          >
-            Arrange a video walkthrough
-          </button>
+    <!-- 5. LOCATION, STATS & COMMUTE TIMES -->
+    <section id="location" class="py-16 sm:py-24 px-4 sm:px-8 bg-warmBeige/65 paper-texture border-t border-warmStone">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6">
+            <h2 class="font-sans text-3xl sm:text-5xl font-semibold text-inkDark leading-[1.08] tracking-tight">
+              Close to essentials, within reach.
+            </h2>
+          </div>
+          <div class="lg:col-span-6 lg:pt-1">
+            <p class="text-xs sm:text-sm text-warmTaupe leading-relaxed max-w-md">
+              Set along Antero Soriano Highway in Brgy. Sanja Mayor, Tanza, Cavite, Anyana links everyday shopping, bypass routes, and expressway corridors to a calmer home setting.
+            </p>
+          </div>
+        </div>
+
+<div class="mt-8 bg-warmBeige border border-warmStone rounded-2xl overflow-hidden">
+  <img
+    src="https://drive.google.com/thumbnail?id=1HY-kdGHM-mZrnJvS595LJ7jApMY9qe27&sz=w1600"
+    onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1HY-kdGHM-mZrnJvS595LJ7jApMY9qe27&sz=w1600';"
+    alt="Anyana township road and greenery in Tanza, Cavite"
+    class="w-full h-auto block warm-photo"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
+
+        <div class="mt-8 grid lg:grid-cols-12 gap-8 items-start text-xs">
+          <div class="lg:col-span-5 grid grid-cols-3 gap-4 tabular-nums bg-softCream border border-warmStone rounded-2xl p-4">
+            <div>
+              <div class="text-lg sm:text-xl font-semibold text-deepOlive">~192–200 ha</div>
+              <div class="text-[11px] text-warmTaupe mt-0.5">Township scale</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-semibold text-anyanaTeal">4 Models</div>
+              <div class="text-[11px] text-warmTaupe mt-0.5">Sydney to Paris</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-semibold text-inkDark">~5–8 mins</div>
+              <div class="text-[11px] text-warmTaupe mt-0.5">To SM City Tanza</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="text-[11px] text-warmTaupe mb-2">Estimated travel &amp; landmarks (confirm current traffic conditions)</div>
+            <div class="grid sm:grid-cols-2 gap-x-8 divide-y divide-warmStone border-t border-b border-warmStone tabular-nums">
+              <div class="py-2 flex justify-between"><span class="text-charcoal">SM City Tanza &amp; Puregold</span><span class="text-warmTaupe">~5–8 min</span></div>
+              <div class="py-2 flex justify-between"><span class="text-charcoal">Gen. Trias–Tanza Bypass Rd</span><span class="text-warmTaupe">~10 min</span></div>
+              <div class="py-2 flex justify-between"><span class="text-charcoal">CAVITEX Kawit Exit / CALAX</span><span class="text-warmTaupe">~25 min</span></div>
+              <div class="py-2 flex justify-between"><span class="text-charcoal">NAIA / MOA via CAVITEX</span><span class="text-warmTaupe">~45 min</span></div>
+              <div class="py-2 flex justify-between"><span class="text-charcoal">The ShopGrounds (in township)</span><span class="text-anyanaTeal font-medium">On-site</span></div>
+              <div class="py-2 flex justify-between"><span class="text-charcoal">Church of St. Ignatius</span><span class="text-anyanaTeal font-medium">On-site</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="videos" class="mt-14 pt-10 border-t border-warmStone grid md:grid-cols-2 gap-8">
+          <div class="bg-softCream border border-warmStone rounded-2xl p-3">
+            <div class="aspect-video bg-warmBeige rounded-xl overflow-hidden mb-3">
+              <iframe
+                src="https://www.youtube.com/embed/ge4Uhcd9S7w"
+                title="Anyana Walkthrough (@Antel_LandPH)"
+                class="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="flex items-center justify-between text-xs px-1">
+              <span class="font-semibold text-inkDark">Anyana Walkthrough</span>
+              <a href="https://www.youtube.com/@Antel_LandPH" target="_blank" rel="noopener noreferrer" class="text-anyanaTeal hover:text-deepOlive underline">@Antel_LandPH</a>
+            </div>
+          </div>
+
+          <div class="bg-softCream border border-warmStone rounded-2xl p-3">
+            <div class="aspect-video bg-warmBeige rounded-xl overflow-hidden mb-3">
+              <iframe
+                src="https://www.youtube.com/embed/_h6xjJLmV64?si=ttz4_QXCKXJzoJWM"
+                title="Antel Grand Village AVP (@Antel_LandPH)"
+                class="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="flex items-center justify-between text-xs px-1">
+              <span class="font-semibold text-inkDark">A haven within reach, Antel Grand Village Island Community is strategically located between the towns of Kawit and General Trias Cavite</span>
+              <a href="https://www.youtube.com/@Antel_LandPH" target="_blank" rel="noopener noreferrer" class="text-anyanaTeal hover:text-deepOlive underline">@Antel_LandPH</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TRUST, DISCOVERY OFFER & CLEAN ALIGNED "PLAN YOUR VISIT" SECTION -->
+    <section id="promise" class="py-16 sm:py-24 px-4 sm:px-8 bg-softCream paper-texture border-t border-warmStone">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6">
+            <h2 class="font-sans text-3xl sm:text-4xl font-semibold text-inkDark leading-tight">
+              Clear details before you decide.
+            </h2>
+          </div>
+          <div class="lg:col-span-6 lg:pt-1">
+            <p class="text-xs sm:text-sm text-warmTaupe leading-relaxed max-w-md">
+              Anyana is an Antel Land township in Tanza, Cavite, represented here by Inner SPARC Realty Corp. Every request includes clear sample computations, financing guidance, and zero-pressure walkthrough options.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="bg-warmBeige border border-warmStone rounded-xl p-4">
+            <div class="font-semibold text-deepOlive">Pag-IBIG · Bank · In-House</div>
+            <div class="text-warmTaupe mt-1">Side-by-side sample numbers</div>
+          </div>
+          <div class="bg-warmBeige border border-warmStone rounded-xl p-4">
+            <div class="font-semibold text-anyanaTeal">22-Month DP Guide</div>
+            <div class="text-warmTaupe mt-1">Written assumptions explained</div>
+          </div>
+          <div class="bg-warmBeige border border-warmStone rounded-xl p-4">
+            <div class="font-semibold text-inkDark">Site or Live Video Tour</div>
+            <div class="text-warmTaupe mt-1">For Cavite &amp; OFW buyers</div>
+          </div>
+          <div class="bg-warmBeige border border-warmStone rounded-xl p-4">
+            <div class="font-semibold text-inkDark">No-Pressure Review</div>
+            <div class="text-warmTaupe mt-1">Confirm lot &amp; terms first</div>
+          </div>
+        </div>
+
+        <!-- Contained & Proportionate Split Card for "Plan your visit" -->
+        <div id="get-started" class="mt-14 bg-warmBeige border border-warmStone rounded-3xl overflow-hidden shadow-sm grid lg:grid-cols-12">
+          <div class="lg:col-span-6 relative h-72 sm:h-96 lg:h-auto lg:min-h-[480px] overflow-hidden bg-warmStone">
+            <img
+              src="https://drive.google.com/thumbnail?id=1uEFrKAENE3C0BQWkVFI6j70HIPkYeg7G&sz=w1600"
+              onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=13RKecEvKZWK10R2WudJJi3b9X3YdLZMT&sz=w1600';"
+              alt="Anyana Tanza residence exterior and streetscape"
+              class="w-full h-full object-cover object-center warm-photo"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-inkDark/80 via-inkDark/35 to-transparent p-5 sm:p-6 text-softCream">
+              <p class="text-[11px] uppercase tracking-widest text-brandGreen font-semibold">Anyana Tanza · Cavite</p>
+              <p class="text-xs sm:text-sm text-softCream/95 mt-0.5">
+                Walk through the community in person or schedule a guided live video call.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-inkDark text-softCream p-7 sm:p-10 flex flex-col justify-center">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brandGreen">Inner SPARC Realty Corp.</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mt-1">Plan your visit</h2>
+            <p class="mt-1.5 text-xs text-softCream/70">We reply with sample computation details and walkthrough options.</p>
+
+            <form id="inlineVisitForm" class="mt-6 space-y-4 text-xs">
+              <div>
+                <label for="inlineFullName" class="block text-softCream/75 mb-1">Full name *</label>
+                <input
+                  id="inlineFullName"
+                  name="fullName"
+                  type="text"
+                  required
+                  placeholder="Your name"
+                  class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2 py-2 text-softCream placeholder:text-softCream/40 outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="inlinePhone" class="block text-softCream/75 mb-1">Mobile / Viber / WhatsApp *</label>
+                <input
+                  id="inlinePhone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="0917 123 4567"
+                  class="w-full bg-white/5 border-b border-warmStone/30 focus:border-brandGreen px-2 py-2 text-softCream placeholder:text-softCream/40 outline-none"
+                />
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inlineModel" class="block text-softCream/75 mb-1">Model</label>
+                  <select
+                    id="inlineModel"
+                    class="w-full bg-inkDark border-b border-warmStone/30 focus:border-brandGreen py-2 text-softCream outline-none"
+                  >
+                    <option value="Sydney - 3 Bedroom · 76 sqm">Sydney · 76 sqm (₱6.65M+)</option>
+                    <option value="Tokyo - 4 Bedroom · 107 sqm" selected>Tokyo · 107 sqm (₱7.40M+)</option>
+                    <option value="New York - 4 Bedroom · 130 sqm">New York · 130 sqm (₱9.60M+)</option>
+                    <option value="Paris - 4 Bedroom · 187 sqm">Paris · 187 sqm (₱14.50M+)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="inlineTourType" class="block text-softCream/75 mb-1">Preferred option</label>
+                  <select
+                    id="inlineTourType"
+                    class="w-full bg-inkDark border-b border-warmStone/30 focus:border-brandGreen py-2 text-softCream outline-none"
+                  >
+                    <option value="In-Person Site Tour">Private tour - in person</option>
+                    <option value="Virtual Video Tour (OFW / Remote)">Private tour - live video</option>
+                    <option value="Sample Computation Only">Sample computation only</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="mt-2 w-full bg-brandGreen hover:bg-deepOlive text-inkWhite hover:text-white font-semibold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span>Book a private visit</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <p class="text-[11px] text-softCream/55 leading-relaxed">
+                Confirm latest price list, lot availability, and official project terms directly before reserving.
+              </p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-softCream border-t border-warmStone py-10 px-4 sm:px-6 text-xs sm:text-sm text-warmTaupe">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-      <div class="space-y-1.5">
-        <div class="font-semibold text-deepOlive">Anyana · Antero Soriano Highway, Brgy. Sanja Mayor, Tanza, Cavite</div>
-        <div>Developed by Antel Land · Represented by Inner SPARC Realty Corp.</div>
-        <div>Licensed Real Estate Broker on hand for assistance</div>
-        <div class="pt-1 text-xs text-charcoal flex flex-wrap items-center gap-3">
-          <span>© 2026 Inner SPARC Realty Corp. Anyana is a project of Antel Land.</span>
-          <a href="./dashboard.html" class="text-anyanaTeal hover:underline font-medium">Advisor Dashboard</a>
+  <!-- DARK ARCHITECTURAL FOOTER -->
+  <footer class="bg-inkDark text-softCream pt-14 pb-8 px-4 sm:px-8 border-t border-warmStone/15 text-xs">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-warmStone/15">
+        <div class="lg:col-span-5 space-y-2">
+          <div class="font-semibold text-sm text-softCream">Anyana Tanza</div>
+          <p class="text-softCream/65 leading-relaxed max-w-xs">
+            Master-planned township in Tanza, Cavite by Antel Land. Represented by Inner SPARC Realty Corp.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 space-y-1.5">
+          <div class="text-softCream/45 mb-2">Navigate</div>
+          <div><a href="#home-collection" class="text-softCream/80 hover:text-brandGreen transition">Models</a></div>
+          <div><a href="#living-spaces" class="text-softCream/80 hover:text-brandGreen transition">Spaces</a></div>
+          <div><a href="#sketches" class="text-softCream/80 hover:text-brandGreen transition">Plans</a></div>
+          <div><a href="#location" class="text-softCream/80 hover:text-brandGreen transition">Location</a></div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-1.5">
+          <div class="text-softCream/45 mb-2">Contact</div>
+          <div class="text-softCream/80">Antero Soriano Hwy, Tanza, Cavite</div>
+          <div><a href="mailto:canilangdaisyjane@gmail.com" class="text-softCream/80 hover:text-brandGreen transition">canilangdaisyjane@gmail.com</a></div>
+          <div><button type="button" onclick="openRequestModal({ tourType: 'Sample Computation Only' })" class="text-brandGreen hover:underline cursor-pointer">Request Free Computation</button></div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-1.5">
+          <div class="text-softCream/45 mb-2">Watch &amp; Map</div>
+          <div><a href="https://www.youtube.com/@Antel_LandPH" target="_blank" rel="noopener noreferrer" class="text-softCream/80 hover:text-brandGreen transition">YouTube (@Antel_LandPH)</a></div>
+          <div><a href="https://www.google.com/maps/search/?api=1&query=Anyana+Tanza+Cavite" target="_blank" rel="noopener noreferrer" class="text-softCream/80 hover:text-brandGreen transition">Google Maps</a></div>
         </div>
       </div>
 
-      <div class="shrink-0">
-        <svg class="h-10 w-auto" viewBox="0 0 218 68" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anyana Logo">
-          <path d="M21 15V55" stroke="#9EB038" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M21 43L10 38" stroke="#4D6F39" stroke-width="2.3" stroke-linecap="round" />
-          <path d="M21 43L32 38" stroke="#4D6F39" stroke-width="2.3" stroke-linecap="round" />
-          <path d="M21 3C16.8 9.2 16.8 16.5 21 21.5C25.2 16.5 25.2 9.2 21 3Z" fill="#A5B83B" />
-          <path d="M4.5 18C5.5 25 11.2 29.8 18.8 30.2C18 23.2 12.2 18.4 4.5 18Z" fill="#8C9E32" />
-          <path d="M37.5 18C36.5 25 30.8 29.8 23.2 30.2C24 23.2 29.8 18.4 37.5 18Z" fill="#8C9E32" />
-          <path d="M3 33.5C4.2 40.5 10.2 45 18.2 45.2C17 38.2 11 33.8 3 33.5Z" fill="#466837" />
-          <path d="M39 33.5C37.8 40.5 31.8 45 23.8 45.2C25 38.2 31 33.8 39 33.5Z" fill="#466837" />
-          <text x="48" y="47" fill="#007A87" font-family="'Instrument Serif', 'Playfair Display', Georgia, serif" font-size="48" letter-spacing="-0.6">Anyana</text>
-        </svg>
+      <div class="py-6 border-b border-warmStone/15 overflow-hidden">
+        <div class="font-serif text-6xl sm:text-8xl md:text-9xl text-softCream/90 tracking-tight leading-none select-none">
+          ANYANA
+        </div>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-softCream/50">
+        <span>© 2026 Inner SPARC Realty Corp. Anyana is a project of Antel Land.</span>
+        <span>Indicative figures &amp; visuals are for initial guidance.</span>
       </div>
     </div>
   </footer>
 
   <!-- POPUP MODAL: REQUEST FREE COMPUTATION & TOUR -->
-  <div id="requestComputationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/75 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
-    <div class="bg-white border border-warmStone rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-6 sm:p-8">
+  <div id="requestComputationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-inkDark/70 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+    <div class="bg-softCream border border-warmStone rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-6 sm:p-8">
       <div class="flex items-start justify-between gap-4 border-b border-warmStone pb-4">
         <div>
           <span class="text-xs font-bold text-anyanaTeal">Inner SPARC Realty Corp. · Anyana Tanza</span>
@@ -1039,7 +1157,7 @@
         <button
           type="button"
           onclick="closeRequestModal()"
-          class="w-9 h-9 rounded-full bg-softCream hover:bg-warmStone border border-warmStone flex items-center justify-center text-charcoal font-bold shrink-0 cursor-pointer"
+          class="w-9 h-9 rounded-full bg-warmBeige hover:bg-warmStone border border-warmStone flex items-center justify-center text-charcoal font-bold shrink-0 cursor-pointer"
           aria-label="Close request modal"
         >
           &#10005;
@@ -1060,7 +1178,7 @@
               required
               placeholder="Juan Dela Cruz"
               autocomplete="name"
-              class="w-full rounded-xl border border-warmStone bg-softCream px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
             />
           </div>
           <div>
@@ -1072,7 +1190,7 @@
               required
               placeholder="0917 123 4567"
               autocomplete="tel"
-              class="w-full rounded-xl border border-warmStone bg-softCream px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
             />
           </div>
         </div>
@@ -1086,7 +1204,7 @@
               name="email"
               placeholder="juan@email.com"
               autocomplete="email"
-              class="w-full rounded-xl border border-warmStone bg-softCream px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
             />
           </div>
           <div>
@@ -1095,7 +1213,7 @@
               id="popupModelSelect"
               name="model"
               onchange="syncModalTcpFromModel()"
-              class="w-full rounded-xl border border-warmStone bg-softCream px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
             >
               <option value="Sydney - 3 Bedroom · 76 sqm">Sydney - 3 Bedroom · 76 sqm (Est. ₱6.65M+)</option>
               <option value="Tokyo - 4 Bedroom · 107 sqm" selected>Tokyo - 4 Bedroom · 107 sqm (Est. ₱7.40M+)</option>
@@ -1111,7 +1229,7 @@
             <select
               id="popupTourType"
               name="tourType"
-              class="w-full rounded-xl border border-warmStone bg-softCream px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
             >
               <option value="In-Person Site Tour">Private tour - in person</option>
               <option value="Virtual Video Tour (OFW / Remote)">Private tour - live video</option>
@@ -1123,7 +1241,7 @@
             <select
               id="popupFinancing"
               name="financing"
-              class="w-full rounded-xl border border-warmStone bg-softCream px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+              class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
             >
               <option value="Pag-IBIG, Bank & In-House">Pag-IBIG, Bank and In-House</option>
               <option value="Pag-IBIG Financing">Pag-IBIG Financing</option>
@@ -1140,7 +1258,7 @@
             type="text"
             name="notes"
             placeholder="Preferred tripping date, target monthly budget, or questions..."
-            class="w-full rounded-xl border border-warmStone bg-softCream px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
+            class="w-full rounded-xl border border-warmStone bg-warmBeige px-3.5 py-2.5 text-sm text-charcoal focus:bg-white"
           />
         </div>
 
@@ -1161,12 +1279,265 @@
     </div>
   </div>
 
+  <div id="anyanaInstantBookingWidget" class="bg-[#191713] text-[#faf9f5] p-6 sm:p-8 rounded-2xl border border-[#deded9]/20">
+  <!-- STEP 1: INQUIRY FORM -->
+  <div id="step1InquiryBox">
+    <span class="text-[11px] font-semibold uppercase tracking-widest text-[#97A848]">Step 1 of 2 · Free Inquiry</span>
+    <h3 class="text-2xl font-semibold mt-1">Request Info &amp; Pick a Viewing Slot</h3>
+    <p class="text-xs text-[#faf9f5]/70 mt-1">Fill out your details first, then choose an open Site Tripping or Zoom slot.</p>
+
+    <form id="instantInquiryForm" class="mt-5 space-y-3.5 text-xs">
+      <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+      <div>
+        <label for="ibFullName" class="block text-[#faf9f5]/80 mb-1">Full Name *</label>
+        <input id="ibFullName" name="fullName" type="text" required placeholder="Juan Dela Cruz"
+          class="w-full bg-white/5 border-b border-[#deded9]/30 focus:border-[#97A848] px-2.5 py-2 text-[#faf9f5] placeholder:text-[#faf9f5]/40 outline-none" />
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3.5">
+        <div>
+          <label for="ibEmail" class="block text-[#faf9f5]/80 mb-1">Email Address *</label>
+          <input id="ibEmail" name="email" type="email" required placeholder="juan@email.com"
+            class="w-full bg-white/5 border-b border-[#deded9]/30 focus:border-[#97A848] px-2.5 py-2 text-[#faf9f5] placeholder:text-[#faf9f5]/40 outline-none" />
+        </div>
+        <div>
+          <label for="ibPhone" class="block text-[#faf9f5]/80 mb-1">Mobile / Viber / WhatsApp *</label>
+          <input id="ibPhone" name="phone" type="tel" required placeholder="0917 123 4567"
+            class="w-full bg-white/5 border-b border-[#deded9]/30 focus:border-[#97A848] px-2.5 py-2 text-[#faf9f5] placeholder:text-[#faf9f5]/40 outline-none" />
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3.5">
+        <div>
+          <label for="ibModel" class="block text-[#faf9f5]/80 mb-1">Preferred Model / Lot</label>
+          <select id="ibModel" name="model" class="w-full bg-[#191713] border-b border-[#deded9]/30 focus:border-[#97A848] py-2 text-[#faf9f5] outline-none">
+            <option value="Sydney - 3 Bedroom · 76 sqm">Sydney · 76 sqm (Est. ₱6.65M+)</option>
+            <option value="Tokyo - 4 Bedroom · 107 sqm" selected>Tokyo · 107 sqm (Est. ₱7.40M+)</option>
+            <option value="New York - 4 Bedroom · 130 sqm">New York · 130 sqm (Est. ₱9.60M+)</option>
+            <option value="Paris - 4 Bedroom · 187 sqm">Paris · 187 sqm (Est. ₱14.50M+)</option>
+          </select>
+        </div>
+        <div>
+          <label for="ibTourType" class="block text-[#faf9f5]/80 mb-1">Viewing Format</label>
+          <select id="ibTourType" name="tourType" class="w-full bg-[#191713] border-b border-[#deded9]/30 focus:border-[#97A848] py-2 text-[#faf9f5] outline-none">
+            <option value="In-Person Site Tour">Site Tripping (Tanza, Cavite)</option>
+            <option value="Online Zoom Presentation">Online Zoom Presentation</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="ibMessage" class="block text-[#faf9f5]/80 mb-1">Message / Budget Notes</label>
+        <input id="ibMessage" name="message" type="text" placeholder="Target move-in timeline, financing preference, or questions..."
+          class="w-full bg-white/5 border-b border-[#deded9]/30 focus:border-[#97A848] px-2.5 py-2 text-[#faf9f5] placeholder:text-[#faf9f5]/40 outline-none" />
+      </div>
+
+      <button id="ibSubmitInquiryBtn" type="submit"
+        class="mt-2 w-full bg-[#97A848] hover:bg-[#596c55] text-[#191713] hover:text-white font-semibold py-3 px-5 rounded-xl transition cursor-pointer">
+        Continue to Instant Viewing Slots →
+      </button>
+      <div id="ibInquiryError" class="hidden text-amber-300 text-xs font-medium"></div>
+    </form>
+  </div>
+
+  <!-- STEP 2: INSTANT BOOKING SCHEDULER -->
+  <div id="step2BookingBox" class="hidden space-y-4">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#97A848]">Step 2 of 2 · Instant Booking</span>
+        <h3 class="text-2xl font-semibold mt-0.5">Select Date &amp; Time</h3>
+        <p id="ibRefBanner" class="text-xs text-[#faf9f5]/70 mt-0.5"></p>
+      </div>
+      <button type="button" onclick="resetInstantBooking()" class="text-xs underline text-[#faf9f5]/70 hover:text-white cursor-pointer">Start over</button>
+    </div>
+
+    <div id="ibSlotsLoading" class="text-xs text-[#faf9f5]/75 py-4">Loading real-time available slots...</div>
+    <div id="ibSlotsContainer" class="space-y-3 max-h-64 overflow-y-auto pr-1 text-xs"></div>
+
+    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+      <button id="ibConfirmSlotBtn" type="button" onclick="confirmSelectedSlot()" disabled
+        class="px-5 py-2.5 rounded-xl bg-[#97A848] disabled:opacity-40 hover:bg-[#596c55] text-[#191713] hover:text-white font-semibold text-xs transition cursor-pointer">
+        Lock In Viewing &amp; Send Calendar Invite
+      </button>
+      <button type="button" onclick="skipBookingForNow()" class="text-xs text-[#faf9f5]/65 hover:text-[#faf9f5] underline cursor-pointer">
+        Skip for now (send info only)
+      </button>
+    </div>
+    <div id="ibBookingFeedback" class="hidden rounded-xl p-3 text-xs font-semibold bg-[#596c55]/30 border border-[#97A848] text-[#faf9f5]"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbxT5nr_DrYjRh6nBq4smR8R_ZuUTLjSGSecPmKdHNutf5Ia4gLDvuETznEMaRw4t7zTSg/exec';
+    let currentLead = { inquiryId: '', fullName: '', email: '', phone: '', model: '', tourType: '' };
+    let selectedSlotValue = '';
+
+    async function postToBookingApi(payload) {
+      const resp = await fetch(BOOKING_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+      const txt = await resp.text();
+      return JSON.parse(txt);
+    }
+
+    async function fetchAvailableSlots(tourType) {
+      const loadingEl = document.getElementById('ibSlotsLoading');
+      const container = document.getElementById('ibSlotsContainer');
+      loadingEl.classList.remove('hidden');
+      container.innerHTML = '';
+      selectedSlotValue = '';
+      document.getElementById('ibConfirmSlotBtn').disabled = true;
+
+      try {
+        const url = BOOKING_API_URL + '?mode=slots&tourType=' + encodeURIComponent(tourType || 'In-Person Site Tour');
+        const resp = await fetch(url, { redirect: 'follow' });
+        const data = await resp.json();
+        loadingEl.classList.add('hidden');
+
+        if (!data.success || !data.days || !data.days.length) {
+          container.innerHTML = '<p class="text-[#faf9f5]/70">No open slots in the next 14 days. We will reach out via Viber/email to coordinate.</p>';
+          return;
+        }
+
+        container.innerHTML = data.days.map(function (day) {
+          const btns = day.slots.map(function (sl) {
+            return (
+              '<button type="button" data-slot="' + sl.value + '" onclick="window.__pickAnyanaSlot(this)" ' +
+              'class="ib-slot-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-[#deded9]/25 text-[#faf9f5] font-medium transition cursor-pointer">' +
+              sl.displayTime + '</button>'
+            );
+          }).join('');
+          return (
+            '<div class="border-b border-[#deded9]/15 pb-2.5">' +
+              '<div class="font-semibold text-[#97A848] mb-1.5">' + day.label + ' (' + day.date + ')</div>' +
+              '<div class="flex flex-wrap gap-2">' + btns + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        container.innerHTML = '<p class="text-amber-300">Unable to load slots right now. Your inquiry is already saved.</p>';
+      }
+    }
+
+    window.__pickAnyanaSlot = function (btn) {
+      selectedSlotValue = btn.getAttribute('data-slot') || '';
+      document.querySelectorAll('.ib-slot-btn').forEach(function (b) {
+        const active = b === btn;
+        b.className = 'ib-slot-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer ' +
+          (active ? 'bg-[#97A848] text-[#191713] font-semibold border border-[#97A848]' : 'bg-white/10 hover:bg-white/20 border border-[#deded9]/25 text-[#faf9f5]');
+      });
+      document.getElementById('ibConfirmSlotBtn').disabled = !selectedSlotValue;
+    };
+
+    document.getElementById('instantInquiryForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const f = e.target;
+      if (f.website_url && f.website_url.value.trim() !== '') return;
+
+      const btn = document.getElementById('ibSubmitInquiryBtn');
+      const errEl = document.getElementById('ibInquiryError');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Saving inquiry...';
+
+      const payload = {
+        action: 'new_inquiry',
+        website_url: '',
+        fullName: f.fullName.value.trim(),
+        email: f.email.value.trim(),
+        phone: f.phone.value.trim(),
+        model: f.model.value,
+        tourType: f.tourType.value,
+        message: f.message.value.trim()
+      };
+
+      try {
+        const res = await postToBookingApi(payload);
+        if (!res.success) throw new Error(res.message || 'Could not save inquiry.');
+
+        currentLead = {
+          inquiryId: res.inquiryId || '',
+          fullName: payload.fullName,
+          email: payload.email,
+          phone: payload.phone,
+          model: payload.model,
+          tourType: payload.tourType
+        };
+
+        document.getElementById('step1InquiryBox').classList.add('hidden');
+        document.getElementById('step2BookingBox').classList.remove('hidden');
+        document.getElementById('ibRefBanner').textContent =
+          'Ref ' + currentLead.inquiryId + ' · ' + currentLead.model + ' (' + currentLead.tourType + ')';
+
+        await fetchAvailableSlots(currentLead.tourType);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Continue to Instant Viewing Slots →';
+      }
+    });
+
+    window.confirmSelectedSlot = async function () {
+      if (!selectedSlotValue) return;
+      const btn = document.getElementById('ibConfirmSlotBtn');
+      const fb = document.getElementById('ibBookingFeedback');
+      btn.disabled = true;
+      btn.textContent = 'Booking slot...';
+
+      try {
+        const res = await postToBookingApi({
+          action: 'book_slot',
+          inquiryId: currentLead.inquiryId,
+          fullName: currentLead.fullName,
+          email: currentLead.email,
+          phone: currentLead.phone,
+          model: currentLead.model,
+          tourType: currentLead.tourType,
+          bookingDateTime: selectedSlotValue
+        });
+        if (!res.success) throw new Error(res.message || 'Booking failed.');
+
+        fb.textContent = 'Booked for ' + selectedSlotValue + ' PHT! Check your email for the confirmation & Google Calendar invite.';
+        fb.classList.remove('hidden');
+        btn.textContent = 'Viewing Locked In';
+      } catch (err) {
+        fb.textContent = 'Could not complete booking: ' + err.message;
+        fb.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Lock In Viewing & Send Calendar Invite';
+      }
+    };
+
+    window.skipBookingForNow = function () {
+      const fb = document.getElementById('ibBookingFeedback');
+      fb.textContent = 'No problem! Your inquiry (' + currentLead.inquiryId + ') is saved and we have sent details to your email.';
+      fb.classList.remove('hidden');
+    };
+
+    window.resetInstantBooking = function () {
+      selectedSlotValue = '';
+      document.getElementById('instantInquiryForm').reset();
+      document.getElementById('ibBookingFeedback').classList.add('hidden');
+      document.getElementById('step2BookingBox').classList.add('hidden');
+      document.getElementById('step1InquiryBox').classList.remove('hidden');
+    };
+  })();
+</script>
+
   <!-- ONLINE VIRTUAL TOUR & FLOOR PLAN VIEWER MODAL -->
-  <div id="virtualTourModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/75 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
-    <div class="bg-white border border-warmStone rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-5 sm:p-8">
+  <div id="virtualTourModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-inkDark/70 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
+    <div class="bg-softCream border border-warmStone rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-5 sm:p-8">
       <div class="flex items-start justify-between gap-4 border-b border-warmStone pb-4">
         <div>
-          <span class="text-xs font-semibold text-brandGreen">Interactive Online Walkthrough · Pan &amp; Zoom</span>
+          <span class="text-xs font-semibold text-anyanaTeal">Interactive Online Walkthrough · Pan &amp; Zoom</span>
           <h2 id="tourModalTitle" class="font-serif text-2xl sm:text-4xl text-deepOlive mt-0.5">Sydney - 3 Bedroom · 76 sqm</h2>
           <p id="tourModalSpecs" class="text-xs sm:text-sm text-warmTaupe mt-1 tabular-nums">
             Est. TCP: ₱6,650,000+ · Monthly DP: ₱~44,300/mo · Reservation: ₱80,000
@@ -1175,7 +1546,7 @@
         <button
           type="button"
           onclick="closeVirtualTour()"
-          class="w-9 h-9 rounded-full bg-softCream hover:bg-warmStone border border-warmStone flex items-center justify-center text-charcoal font-bold cursor-pointer"
+          class="w-9 h-9 rounded-full bg-warmBeige hover:bg-warmStone border border-warmStone flex items-center justify-center text-charcoal font-bold cursor-pointer"
           aria-label="Close online tour"
         >
           &#10005;
@@ -1193,43 +1564,43 @@
           type="button"
           id="floorPlanJumpBtn"
           onclick="jumpToFloorPlan()"
-          class="hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-softCream hover:bg-warmStone text-deepOlive border border-warmStone transition cursor-pointer"
+          class="hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-warmBeige hover:bg-warmStone text-deepOlive border border-warmStone transition cursor-pointer"
         >
           Floor Plan View
         </button>
       </div>
 
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-softCream border border-warmStone rounded-2xl px-3.5 py-2">
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-warmBeige border border-warmStone rounded-2xl px-3.5 py-2">
         <div class="inline-flex items-center gap-2 text-xs font-semibold text-deepOlive">
           <span class="inline-block w-2 h-2 rounded-full bg-brandGreen"></span>
           <span>Pan &amp; Zoom Mode</span>
-          <span id="zoomLevelLabel" class="px-2 py-0.5 rounded-full bg-white border border-warmStone text-charcoal tabular-nums">100%</span>
+          <span id="zoomLevelLabel" class="px-2 py-0.5 rounded-full bg-softCream border border-warmStone text-charcoal tabular-nums">100%</span>
         </div>
 
         <button
           type="button"
           onclick="resetExplorerView()"
-          class="px-3.5 py-1.5 rounded-full bg-white hover:bg-warmStone border border-warmStone text-xs font-semibold text-deepOlive transition cursor-pointer"
+          class="px-3.5 py-1.5 rounded-full bg-softCream hover:bg-warmStone border border-warmStone text-xs font-semibold text-deepOlive transition cursor-pointer"
         >
           Reset View
         </button>
       </div>
 
-      <div id="explorerStage" class="relative mt-3 rounded-2xl overflow-hidden bg-softCream border border-warmStone aspect-[16/10] select-none touch-none cursor-grab active:cursor-grabbing">
+      <div id="explorerStage" class="relative mt-3 rounded-2xl overflow-hidden bg-warmBeige border border-warmStone aspect-[16/10] select-none touch-none cursor-grab active:cursor-grabbing">
         <div id="explorerCanvas" class="w-full h-full flex items-center justify-center will-change-transform origin-center">
           <img
             id="tourStageImg"
             src=""
             alt="Anyana model walkthrough photo"
             draggable="false"
-            class="w-full h-full object-contain bg-softCream warm-photo pointer-events-none select-none"
+            class="w-full h-full object-contain bg-warmBeige warm-photo pointer-events-none select-none"
           />
         </div>
 
         <button
           type="button"
           onclick="stepTourSlide(-1)"
-          class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-charcoal border border-warmStone w-10 h-10 rounded-full shadow-sm font-bold z-10 cursor-pointer"
+          class="absolute left-3 top-1/2 -translate-y-1/2 bg-softCream/95 hover:bg-white text-charcoal border border-warmStone w-10 h-10 rounded-full shadow-sm font-bold z-10 cursor-pointer"
           aria-label="Previous photo"
         >
           &#8592;
@@ -1237,12 +1608,12 @@
         <button
           type="button"
           onclick="stepTourSlide(1)"
-          class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-charcoal border border-warmStone w-10 h-10 rounded-full shadow-sm font-bold z-10 cursor-pointer"
+          class="absolute right-3 top-1/2 -translate-y-1/2 bg-softCream/95 hover:bg-white text-charcoal border border-warmStone w-10 h-10 rounded-full shadow-sm font-bold z-10 cursor-pointer"
           aria-label="Next photo"
         >
           &#8594;
         </button>
-        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-white/95 border border-warmStone rounded-xl px-3.5 py-2 text-xs z-10">
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-softCream/95 border border-warmStone rounded-xl px-3.5 py-2 text-xs z-10">
           <span id="tourCaption" class="font-semibold text-charcoal truncate">Exterior Perspective</span>
           <span id="tourCounter" class="text-warmTaupe tabular-nums shrink-0">1 / 4</span>
         </div>
@@ -1260,7 +1631,7 @@
           <button
             type="button"
             onclick="bookFromTour('Virtual Video Tour (OFW / Remote)')"
-            class="bg-softCream hover:bg-warmStone text-deepOlive border border-warmStone text-xs font-semibold px-4 py-2.5 rounded-full transition cursor-pointer"
+            class="bg-warmBeige hover:bg-warmStone text-deepOlive border border-warmStone text-xs font-semibold px-4 py-2.5 rounded-full transition cursor-pointer"
           >
             Book live video walkthrough
           </button>
@@ -1304,7 +1675,7 @@
     })();
 
     var BTN_TEXT = 'Request Free Computation & Tour';
-    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxT5nr_DrYjRh6nBq4smR8R_ZuUTLjSGSecPmKdHNutf5Ia4gLDvuETznEMaRw4t7zTSg/exec';
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9eJumo9JfK_SYlf6r4ykGr3DyT_gg862L8zDZChctmQ83igZH0Ew7SGQ1ZoMAblk2/exec';
 
     var MODEL_TCP_ESTIMATES = {
       'Sydney - 3 Bedroom · 76 sqm': 6650000,
@@ -1317,6 +1688,114 @@
       return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + (size || 1400);
     }
 
+    var SPACE_SLIDES = [
+      {
+        title: 'Life around the open space',
+        desc1: 'Each model in Anyana is planned around natural light, airflow, and everyday connection. Living, dining, and bedrooms flow naturally so weekends feel unhurried.',
+        desc2: 'Paired with wide township roads, green parks, and nearby Cavite essentials, home becomes a place to rest, host, and grow.',
+        primaryId: '1w2uxevdOW7sHUb4I2KmOKIqJqnDHNa-j',
+        secondaryId: '13RKecEvKZWK10R2WudJJi3b9X3YdLZMT'
+      },
+      {
+        title: 'Room for family milestones',
+        desc1: 'Generous dining and lounge areas give growing households space for everyday meals, quiet work-from-home days, and weekend visits.',
+        desc2: 'Explore how each layout balances open common rooms with private upstairs sleeping quarters.',
+        primaryId: '1oTvxe0Ave1DD6ALBWpoPcD9vYHEXv5a-',
+        secondaryId: '1IRXrRutkgupCi4HFBEcUeTqakRE4S8U-'
+      },
+      {
+        title: 'Connected to Tanza & Cavite',
+        desc1: 'Enjoy a calmer residential pace in Tanza while staying connected to daily shopping, bypass roads, and expressway routes.',
+        desc2: 'Schedule an in-person visit or live video walkthrough to see the surroundings firsthand.',
+        primaryId: '1V9yyLaRf0nVkFyoA-GUPc6HWyUf2dj0V',
+        secondaryId: '1a7w7jYviJQscpQrEFWxf8TUkecIozpPH'
+      }
+    ];
+
+    var currentSpaceIdx = 0;
+    function stepSpaceSlide(delta) {
+      currentSpaceIdx = (currentSpaceIdx + delta + SPACE_SLIDES.length) % SPACE_SLIDES.length;
+      var s = SPACE_SLIDES[currentSpaceIdx];
+      document.getElementById('spaceShowcaseTitle').textContent = s.title;
+      document.getElementById('spaceShowcaseDesc1').textContent = s.desc1;
+      document.getElementById('spaceShowcaseDesc2').textContent = s.desc2;
+      document.getElementById('spaceSlideCounter').textContent = '0' + (currentSpaceIdx + 1) + ' / 0' + SPACE_SLIDES.length;
+      var pImg = document.getElementById('spacePrimaryImg');
+      var sImg = document.getElementById('spaceSecondaryImg');
+      if (pImg) pImg.src = driveThumb(s.primaryId, 1400);
+      if (sImg) sImg.src = driveThumb(s.secondaryId, 1200);
+    }
+
+    function setModelFilter(filterKey) {
+      document.querySelectorAll('.model-filter-btn').forEach(function (btn) {
+        var active = btn.getAttribute('data-model-filter') === filterKey;
+        btn.className = active
+          ? 'model-filter-btn font-semibold text-deepOlive border-b-2 border-deepOlive pb-2 -mb-[14px] cursor-pointer'
+          : 'model-filter-btn text-warmTaupe hover:text-inkDark pb-2 -mb-[14px] transition cursor-pointer';
+      });
+      document.querySelectorAll('[data-model-card]').forEach(function (card) {
+        var cardModel = card.getAttribute('data-model-card');
+        card.classList.toggle('hidden', filterKey !== 'ALL' && cardModel !== filterKey);
+      });
+    }
+
+    var SKETCH_ITEMS = [
+      {
+        key: 'Sydney',
+        sheet: 'Sheet A-01',
+        title: 'Sydney - 3 Bedroom · 76 sqm',
+        type: 'Architectural sketch',
+        imageId: '19D-8i68qcnb2UH2O39goN0gpgq2YvsdF'
+      },
+      {
+        key: 'Tokyo',
+        sheet: 'Sheet A-02',
+        title: 'Tokyo - 4 Bedroom · 107 sqm',
+        type: 'Architectural sketch',
+        imageId: '17UmPvApXzXCVfLZCXifuyH2c2UimcaBr'
+      },
+      {
+        key: 'New York',
+        sheet: 'Sheet A-03',
+        title: 'New York - 4 Bedroom · 130 sqm',
+        type: 'Architectural sketch',
+        imageId: '17zgqCvtE823uG_4ju0LHhv3c2dVptXex'
+      },
+      {
+        key: 'Paris',
+        sheet: 'Sheet A-04',
+        title: 'Paris - 4 Bedroom · 187 sqm',
+        type: 'Architectural sketch',
+        imageId: '19yZpcpmwduNpAvpnLVNC5ckg6GN2YsMW'
+      }
+    ];
+    var currentSketchIdx = 0;
+
+    function selectSketch(idx) {
+      currentSketchIdx = (idx + SKETCH_ITEMS.length) % SKETCH_ITEMS.length;
+      var item = SKETCH_ITEMS[currentSketchIdx];
+      document.getElementById('sketchSheetLabel').textContent = item.sheet;
+      document.getElementById('sketchSpecTitle').textContent = item.title;
+      document.getElementById('sketchSpecType').textContent = item.type;
+      document.getElementById('sketchCounter').textContent = '0' + (currentSketchIdx + 1) + ' of 0' + SKETCH_ITEMS.length;
+
+      var sketchImg = document.getElementById('sketchPreviewImg');
+      if (sketchImg && item.imageId) {
+        sketchImg.src = driveThumb(item.imageId, 1400);
+        sketchImg.alt = item.key + ' architectural sketch';
+      }
+
+      document.querySelectorAll('.sketch-row').forEach(function (row, i) {
+        var active = i === currentSketchIdx;
+        row.className = 'sketch-row w-full py-3.5 text-left flex items-baseline gap-2.5 cursor-pointer ' +
+          (active ? 'font-semibold text-deepOlive' : 'text-warmTaupe hover:text-inkDark');
+      });
+    }
+
+    function stepSketch(delta) {
+      selectSketch(currentSketchIdx + delta);
+    }
+
     var TOUR_MODELS = {
       'Sydney': {
         label: 'Sydney - 3 Bedroom · 76 sqm',
@@ -1326,6 +1805,7 @@
           { id: '1IRXrRutkgupCi4HFBEcUeTqakRE4S8U-', caption: 'Sydney Model - Living & Dining Area' },
           { id: '1J_IXqOOhwvv2K4MsjHguzQ7Y2wWR89tE', caption: 'Sydney Model - Kitchen & Ground Level' },
           { id: '1EPOEh3PyEpKpxVRTfs2TNn5yuB79mAp_', caption: 'Sydney Model - Bedroom & Upper Level' },
+          { id: '19D-8i68qcnb2UH2O39goN0gpgq2YvsdF', caption: 'Sydney Architectural Sketch' },
           { id: '1w_I5rMirAo3UqTVOfx3_Tx4wigJhCSXw', caption: 'Sydney Floor Plan 2025 (76.09 sqm · 80 sqm lot)', isFloorPlan: true },
           { id: '1scU5b9ObCcSE4lul_DEI2wGHYLNeS-ut', caption: 'Sydney No Firewall Floor Plan 2025 (76.09 sqm · 100 sqm lot)', isFloorPlan: true }
         ]
@@ -1338,6 +1818,7 @@
           { id: '13RKecEvKZWK10R2WudJJi3b9X3YdLZMT', caption: 'Tokyo Model - Dressed-Up Living Area' },
           { id: '1oTvxe0Ave1DD6ALBWpoPcD9vYHEXv5a-', caption: 'Tokyo Model - Dining & Kitchen Space' },
           { id: '1kF-e2SCcD8xSWFj7AttmXQGQwLESZBVc', caption: 'Tokyo Model - Bedroom Showcase' },
+          { id: '17UmPvApXzXCVfLZCXifuyH2c2UimcaBr', caption: 'Tokyo Architectural Sketch' },
           { id: '1Ju85LyYRwYTKwFi9zfULLwCfIzAs98kz', caption: 'Tokyo Floor Plan 2025 (107.35 sqm · 100 sqm lot)', isFloorPlan: true },
           { id: '1d1PKNBgUfCJFIGcXfqYOt6ikhHr3BD3R', caption: 'Tokyo No Firewall Floor Plan 2025 (107.35 sqm · 125 sqm lot)', isFloorPlan: true },
           { id: '1XJ9rK_Ouxi2CebMh3GjXjf3P3MAtB1K8', caption: 'Tokyo With Trellis Floor Plan 2025 (107.35 sqm · 100 sqm lot)', isFloorPlan: true },
@@ -1354,6 +1835,7 @@
           { id: '12Aga4YkGiZ1wF1Uy52YaP--t6khziLnw', caption: 'New York Model - Dining & Kitchen' },
           { id: '10D5KcRjZphq78cRQmchty8AdJaqDSMKC', caption: 'New York Model - Family Room' },
           { id: '1HqBIIAotvm_4IY5vHp8ktynjlxwEJvSa', caption: 'New York Model - Primary Suite' },
+          { id: '17zgqCvtE823uG_4ju0LHhv3c2dVptXex', caption: 'New York Architectural Sketch' },
           { id: '1v5TEM5Nu7CRonY-mBLBC_1mQwEeU6fFf', caption: 'New York Floor Plan 2025 (130.35 sqm · 125 sqm lot)', isFloorPlan: true },
           { id: '1ep-Opkm-_KNFN-UqyfEh4EKfM1iGnr59', caption: 'New York No Firewall Floor Plan 2025 (130.35 sqm · 150 sqm lot)', isFloorPlan: true },
           { id: '1jT77eAED6qt0_yxCQgXZPBqkrIErSh5h', caption: 'New York With Trellis Floor Plan 2025 (130.35 sqm · 125 sqm lot)', isFloorPlan: true },
@@ -1370,6 +1852,7 @@
           { id: '1paEo0q4qNE2lU2Ga3UWpXKNMzrGDXvfc', caption: 'Paris Model - Dining & Entertaining Space' },
           { id: '1_jqSONqAMT3yogMBGPTsjkMo2bWvlvj0', caption: 'Paris Model - Upper Family Lounge' },
           { id: '1NGWPcfUHdpzzYpOBJzor-n9N8-MzomRx', caption: 'Paris Model - Master Bedroom' },
+          { id: '19yZpcpmwduNpAvpnLVNC5ckg6GN2YsMW', caption: 'Paris Architectural Sketch' },
           { id: '1Hi42LGwkj1fWe03NebNk5GRK3hSLC7gB', caption: 'Paris Floor Plan 2025 (187.32 sqm · 150 sqm lot)', isFloorPlan: true },
           { id: '1PNYKHsELcLNYaBgiyT3LD4Lzwf8bGaf6', caption: 'Paris No Firewall Floor Plan 2025 (187.32 sqm · 175 sqm lot)', isFloorPlan: true }
         ]
@@ -1550,7 +2033,7 @@
       document.querySelectorAll('.tour-tab').forEach(function (btn) {
         var active = btn.getAttribute('data-tour-tab') === currentTourKey;
         btn.className = 'tour-tab px-4 py-2 rounded-full text-xs font-semibold border transition cursor-pointer ' +
-          (active ? 'bg-brandGreen text-white border-brandGreen' : 'bg-softCream text-charcoal border-warmStone hover:bg-warmStone');
+          (active ? 'bg-deepOlive text-white border-deepOlive' : 'bg-warmBeige text-charcoal border-warmStone hover:bg-warmStone');
       });
 
       renderTourThumbs();
@@ -1564,8 +2047,8 @@
       data.slides.forEach(function (slide, idx) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'rounded-xl overflow-hidden border-2 aspect-[4/3] bg-softCream transition cursor-pointer ' +
-          (idx === currentSlideIdx ? 'border-brandGreen' : 'border-warmStone opacity-75 hover:opacity-100');
+        btn.className = 'rounded-xl overflow-hidden border-2 aspect-[4/3] bg-warmBeige transition cursor-pointer ' +
+          (idx === currentSlideIdx ? 'border-deepOlive' : 'border-warmStone opacity-75 hover:opacity-100');
         btn.onclick = function () {
           currentSlideIdx = idx;
           renderTourThumbs();
@@ -1676,6 +2159,7 @@
 
     async function sendLead(payload) {
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('/exec') === -1) {
+        console.warn('[Anyana Lead Debug] Invalid or missing APPS_SCRIPT_URL:', APPS_SCRIPT_URL);
         throw new Error('Backend endpoint URL is not configured.');
       }
 
@@ -1690,6 +2174,7 @@
           redirect: 'follow'
         });
       } catch (networkErr) {
+        console.warn('[Anyana Lead Debug] Network/fetch failure:', networkErr);
         throw new Error('Network error while connecting to the inquiry service.');
       }
 
@@ -1698,10 +2183,19 @@
       try {
         result = JSON.parse(text);
       } catch (parseErr) {
+        console.warn('[Anyana Lead Debug] Non-JSON response received:', {
+          status: response.status,
+          finalUrl: response.url,
+          preview: text.slice(0, 400)
+        });
         throw new Error('Invalid server response (HTTP ' + response.status + '). Check Web App deployment permissions.');
       }
 
       if (!response.ok || !result || result.success !== true) {
+        console.warn('[Anyana Lead Debug] Backend rejected request:', {
+          httpStatus: response.status,
+          result: result
+        });
         throw new Error((result && result.message) || 'Unable to submit your inquiry.');
       }
 
@@ -1749,7 +2243,7 @@
           lead_id: res.leadId || ''
         });
         done(
-          'bg-softCream text-deepOlive border border-brandGreen',
+          'bg-warmBeige text-deepOlive border border-brandGreen',
           'Confirmed: ' + res.message + (res.leadId ? ' (Ref: ' + res.leadId + ')' : '')
         );
         f.reset();
@@ -1757,8 +2251,50 @@
         syncModalTcpFromModel();
       } catch (err) {
         var msg = (err && err.message) ? err.message : 'Please try again.';
-        done('bg-white text-charcoal border border-warmStone', 'We could not confirm your inquiry: ' + msg);
+        done('bg-warmBeige text-charcoal border border-warmStone', 'We could not confirm your inquiry: ' + msg);
         track('lead_submission_error', { message: msg });
+      }
+    });
+
+    document.getElementById('inlineVisitForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var form = e.currentTarget;
+      var button = form.querySelector('button[type="submit"]');
+      var nameVal = document.getElementById('inlineFullName').value.trim();
+      var phoneVal = document.getElementById('inlinePhone').value.trim();
+      var modelVal = document.getElementById('inlineModel').value;
+      var tourVal = document.getElementById('inlineTourType').value;
+      var originalText = button.innerText;
+
+      button.disabled = true;
+      button.innerText = 'Sending request...';
+      try {
+        var result = await sendLead({
+          fullName: nameVal,
+          phone: phoneVal,
+          email: '',
+          model: modelVal,
+          tcp: MODEL_TCP_ESTIMATES[modelVal] || '',
+          tourType: tourVal,
+          financing: 'Pag-IBIG, Bank & In-House',
+          notes: ['Submitted from inline visit card', srcString()].filter(Boolean).join(' | ')
+        });
+        track('generate_lead', {
+          model: modelVal,
+          tour_type: tourVal,
+          lead_id: result.leadId || '',
+          form_location: 'inline_visit'
+        });
+        button.innerText = 'Request received';
+        form.reset();
+        window.setTimeout(function () { button.innerText = originalText; }, 5000);
+      } catch (err) {
+        var message = (err && err.message) ? err.message : 'Please try again.';
+        button.innerText = 'Could not send — try again';
+        track('lead_submission_error', { message: message, form_location: 'inline_visit' });
+        window.setTimeout(function () { button.innerText = originalText; }, 5000);
+      } finally {
+        button.disabled = false;
       }
     });
   </script>
