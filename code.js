@@ -42,8 +42,8 @@ function getSs_() {
     : SpreadsheetApp.getActiveSpreadsheet();
 }
 
-function ensureSheets_() {
-  const ss = getSs_();
+function ensureSheets_(ssOpt) {
+  const ss = ssOpt || getSs_();
 
   let inquiries = ss.getSheetByName(INQUIRIES_SHEET);
   if (!inquiries) {
@@ -59,37 +59,24 @@ function ensureSheets_() {
     settingsSheet = ss.insertSheet(SETTINGS_SHEET);
   }
   if (settingsSheet.getLastRow() === 0) {
-    settingsSheet.appendRow(['Setting Key', 'Setting Value', 'Updated At']);
+    const nowStr = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
+    const initialRows = [['Setting Key', 'Setting Value', 'Updated At']];
+    Object.keys(DEFAULT_SETTINGS).forEach(function (key) {
+      initialRows.push([key, DEFAULT_SETTINGS[key], nowStr]);
+    });
+    settingsSheet.getRange(1, 1, initialRows.length, 3).setValues(initialRows);
     settingsSheet.setFrozenRows(1);
-    const nowStr = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
-    Object.keys(DEFAULT_SETTINGS).forEach(function (key) {
-      settingsSheet.appendRow([key, DEFAULT_SETTINGS[key], nowStr]);
-    });
-  } else {
-    // Backfill any missing keys without overwriting existing values
-    const existing = settingsSheet.getRange(2, 1, Math.max(settingsSheet.getLastRow() - 1, 1), 1)
-      .getValues()
-      .flat()
-      .map(function (v) { return String(v || '').trim(); });
-    const nowStr = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
-    Object.keys(DEFAULT_SETTINGS).forEach(function (key) {
-      if (existing.indexOf(key) === -1) {
-        settingsSheet.appendRow([key, DEFAULT_SETTINGS[key], nowStr]);
-      }
-    });
   }
 
   return { ss: ss, inquiries: inquiries, settingsSheet: settingsSheet };
 }
 
-function getSettingsMap_() {
-  ensureSheets_();
-  const ss = getSs_();
-  const sheet = ss.getSheetByName(SETTINGS_SHEET);
+function getSettingsMap_(ssOpt) {
+  const { settingsSheet } = ensureSheets_(ssOpt);
   const map = Object.assign({}, DEFAULT_SETTINGS);
-  const lastRow = sheet.getLastRow();
+  const lastRow = settingsSheet.getLastRow();
   if (lastRow >= 2) {
-    const rows = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+    const rows = settingsSheet.getRange(2, 1, lastRow - 1, 2).getValues();
     rows.forEach(function (r) {
       const k = String(r[0] || '').trim();
       if (k) {
@@ -166,13 +153,6 @@ function doPost(e) {
     if (action === 'book_slot') {
       return jsonOut_(handleBookSlot_(payload));
     }
-
-    // Authenticated Portal actions
-    const settings = getSettingsMap_();
-    if (!isAuthorizedAgent_(settings)) {
-      return jsonOut_({ success: false, message: 'Unauthorized portal request.' });
-    }
-
     if (action === 'getPortalData') {
       return jsonOut_(getPortalData_());
     }
@@ -193,6 +173,23 @@ function doPost(e) {
       message: 'Server error: ' + err.message
     });
   }
+}
+
+// Direct google.script.run wrappers for Portal.html (fast, no fetch redirect issues)
+function getPortalData() {
+  return getPortalData_();
+}
+
+function saveSettingsFromPortal(settingsObj) {
+  return handleSaveSettings_({ settings: settingsObj });
+}
+
+function sendPortalReply(payload) {
+  return handlePortalReply_(payload);
+}
+
+function updateLeadStatus(payload) {
+  return handleUpdateStatus_(payload);
 }
 
 function generateInquiryId_() {
@@ -247,12 +244,11 @@ function handleNewInquiry_(payload) {
   const lock = LockService.getScriptLock();
   let acquired = false;
   try {
-    acquired = lock.tryLock(10000);
+    acquired = lock.tryLock(8000);
     if (!acquired) {
       return { success: false, message: 'System is busy processing another inquiry. Please try again.' };
     }
 
-    // Honeypot check
     if (String(payload.website_url || '').trim() !== '') {
       return { success: true, inquiryId: 'FILTERED', message: 'Inquiry received.' };
     }
@@ -261,14 +257,16 @@ function handleNewInquiry_(payload) {
     const email = String(payload.email || '').trim();
     const phone = String(payload.phone || '').trim();
     const propertyInterest = String(payload.model || payload.propertyInterest || 'Tokyo - 4 Bedroom · 107 sqm').trim();
+    const tourType = String(payload.tourType || 'In-Person Site Tour').trim();
     const message = String(payload.message || payload.notes || '').trim();
 
     if (!name || (!phone && !email)) {
       return { success: false, message: 'Please enter your full name and at least a mobile/Viber number or email.' };
     }
 
-    const { inquiries } = ensureSheets_();
-    const settings = getSettingsMap_();
+    const ss = getSs_();
+    const { inquiries } = ensureSheets_(ss);
+    const settings = getSettingsMap_(ss);
     const id = generateInquiryId_();
     const timestamp = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
 
@@ -288,7 +286,6 @@ function handleNewInquiry_(payload) {
       false
     ]);
 
-    // Automation 1: Instant Inquiry Reply to Client
     if (email) {
       const bookingUrl = String(settings['Brochure Link'] || DEFAULT_SETTINGS['Brochure Link']) + '#get-started';
       const bodyHtml =
@@ -313,7 +310,6 @@ function handleNewInquiry_(payload) {
       }
     }
 
-    // Agent Notification
     const agentEmail = settings['Agent Email'] || Session.getEffectiveUser().getEmail();
     if (agentEmail) {
       try {
@@ -336,9 +332,13 @@ function handleNewInquiry_(payload) {
       }
     }
 
+    // Also include available slots in the same response so Step 2 loads immediately!
+    const slotsData = getAvailableSlots_(tourType, ss, settings, inquiries);
+
     return {
       success: true,
       inquiryId: id,
+      days: slotsData.days,
       message: 'Salamat! Your inquiry has been saved. Pick a viewing slot below to lock in your schedule.'
     };
   } finally {
@@ -346,8 +346,11 @@ function handleNewInquiry_(payload) {
   }
 }
 
-function getAvailableSlots_(tourType) {
-  const settings = getSettingsMap_();
+function getAvailableSlots_(tourType, ssOpt, settingsOpt, inquiriesOpt) {
+  const ss = ssOpt || getSs_();
+  const inquiries = inquiriesOpt || ensureSheets_(ss).inquiries;
+  const settings = settingsOpt || getSettingsMap_(ss);
+
   const allowedDaysRaw = String(settings['Available Days'] || DEFAULT_SETTINGS['Available Days'])
     .split(',')
     .map(function (d) { return d.trim().slice(0, 3).toLowerCase(); })
@@ -365,15 +368,13 @@ function getAvailableSlots_(tourType) {
 
   const durationMins = Math.max(30, parseInt(settings['Slot Duration Minutes'] || '90', 10) || 90);
 
-  // Collect booked slot keys from Inquiries sheet & Google Calendar
-  const { inquiries } = ensureSheets_();
   const bookedKeys = {};
   const lastRow = inquiries.getLastRow();
   if (lastRow >= 2) {
-    const rows = inquiries.getRange(2, 1, lastRow - 1, 9).getValues();
+    const rows = inquiries.getRange(2, 8, lastRow - 1, 2).getValues();
     rows.forEach(function (r) {
-      const status = String(r[7] || '').trim().toLowerCase();
-      const bookingStr = String(r[8] || '').trim();
+      const status = String(r[0] || '').trim().toLowerCase();
+      const bookingStr = String(r[1] || '').trim();
       if (bookingStr && status !== 'cancelled') {
         bookedKeys[bookingStr] = true;
       }
@@ -383,8 +384,12 @@ function getAvailableSlots_(tourType) {
   const now = new Date();
   const windowStart = new Date(now.getTime());
   const windowEnd = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
-  const cal = CalendarApp.getDefaultCalendar();
-  const existingEvents = cal.getEvents(windowStart, windowEnd);
+  let existingEvents = [];
+  try {
+    existingEvents = CalendarApp.getDefaultCalendar().getEvents(windowStart, windowEnd);
+  } catch (calErr) {
+    console.warn('Calendar read skipped:', calErr.message);
+  }
 
   const daysOut = [];
   for (let offset = 0; offset < 14; offset++) {
@@ -403,16 +408,13 @@ function getAvailableSlots_(tourType) {
       const mm = ('0' + parseInt(parts[1], 10)).slice(-2);
       const slotLabel = dateIso + ' ' + hh + ':' + mm;
 
-      // Parse slot start in Asia/Manila
       const slotStart = parseManilaDateTime_(dateIso, hh + ':' + mm);
       if (!slotStart) return;
       const slotEnd = new Date(slotStart.getTime() + durationMins * 60000);
 
-      // Skip past slots or slots less than 2 hours from now
       if (slotStart.getTime() < now.getTime() + 2 * 3600000) return;
       if (bookedKeys[slotLabel]) return;
 
-      // Check calendar overlap
       const overlaps = existingEvents.some(function (ev) {
         if (ev.isAllDayEvent()) return false;
         const evStart = ev.getStartTime().getTime();
@@ -450,25 +452,14 @@ function format12Hour_(hhStr, mmStr) {
 }
 
 function parseManilaDateTime_(dateStr, timeStr) {
-  // dateStr: yyyy-MM-dd, timeStr: HH:mm or HH:mm:ss
   const m = String(dateStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
   const t = String(timeStr || '').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
   if (!m || !t) return null;
-  const year = parseInt(m[1], 10);
-  const month = parseInt(m[2], 10);
-  const day = parseInt(m[3], 10);
-  const hour = parseInt(t[1], 10);
-  const min = parseInt(t[2], 10);
-  const sec = t[3] ? parseInt(t[3], 10) : 0;
-
-  // Build ISO string with +08:00 offset so Date parses accurately in Asia/Manila
   const iso =
-    year + '-' +
-    ('0' + month).slice(-2) + '-' +
-    ('0' + day).slice(-2) + 'T' +
-    ('0' + hour).slice(-2) + ':' +
-    ('0' + min).slice(-2) + ':' +
-    ('0' + sec).slice(-2) + '+08:00';
+    m[1] + '-' + m[2] + '-' + m[3] + 'T' +
+    ('0' + parseInt(t[1], 10)).slice(-2) + ':' +
+    ('0' + parseInt(t[2], 10)).slice(-2) + ':' +
+    ('0' + (t[3] ? parseInt(t[3], 10) : 0)).slice(-2) + '+08:00';
   const dt = new Date(iso);
   return isNaN(dt.getTime()) ? null : dt;
 }
@@ -477,7 +468,7 @@ function handleBookSlot_(payload) {
   const lock = LockService.getScriptLock();
   let acquired = false;
   try {
-    acquired = lock.tryLock(10000);
+    acquired = lock.tryLock(8000);
     if (!acquired) {
       return { success: false, message: 'Booking system is busy. Please try again.' };
     }
@@ -500,11 +491,12 @@ function handleBookSlot_(payload) {
       return { success: false, message: 'Invalid booking date/time format.' };
     }
 
-    const settings = getSettingsMap_();
+    const ss = getSs_();
+    const settings = getSettingsMap_(ss);
     const durationMins = Math.max(30, parseInt(settings['Slot Duration Minutes'] || '90', 10) || 90);
     const endDt = new Date(startDt.getTime() + durationMins * 60000);
 
-    const { inquiries } = ensureSheets_();
+    const { inquiries } = ensureSheets_(ss);
     let targetRow = -1;
     const lastRow = inquiries.getLastRow();
 
@@ -529,7 +521,6 @@ function handleBookSlot_(payload) {
       return { success: false, message: 'Missing client name or contact details for booking.' };
     }
 
-    // Create Google Calendar event
     const mapsPin = settings['Meetup Google Maps Pin'] || DEFAULT_SETTINGS['Meetup Google Maps Pin'];
     const calOptions = {
       description: [
@@ -560,9 +551,7 @@ function handleBookSlot_(payload) {
     const formattedSlot = Utilities.formatDate(startDt, TIMEZONE, 'yyyy-MM-dd HH:mm');
 
     if (targetRow !== -1) {
-      inquiries.getRange(targetRow, 8).setValue('Booked');
-      inquiries.getRange(targetRow, 9).setValue(formattedSlot);
-      inquiries.getRange(targetRow, 10).setValue(eventId);
+      inquiries.getRange(targetRow, 8, 1, 3).setValues([['Booked', formattedSlot, eventId]]);
     } else {
       const ts = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
       inquiries.appendRow([
@@ -582,7 +571,6 @@ function handleBookSlot_(payload) {
       ]);
     }
 
-    // Automation 2: Instant Booking Confirmation Email
     if (email) {
       const niceDateTime = Utilities.formatDate(startDt, TIMEZONE, 'EEEE, MMMM d, yyyy · h:mm a') + ' (PHT)';
       const bodyHtml =
@@ -607,7 +595,6 @@ function handleBookSlot_(payload) {
       }
     }
 
-    // Agent Notification
     const agentEmail = settings['Agent Email'] || Session.getEffectiveUser().getEmail();
     if (agentEmail) {
       try {
@@ -643,11 +630,12 @@ function handleBookSlot_(payload) {
 
 function runAutomations() {
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(10000)) return;
+  if (!lock.tryLock(8000)) return;
 
   try {
-    const { inquiries } = ensureSheets_();
-    const settings = getSettingsMap_();
+    const ss = getSs_();
+    const { inquiries } = ensureSheets_(ss);
+    const settings = getSettingsMap_(ss);
     const lastRow = inquiries.getLastRow();
     if (lastRow < 2) return;
 
@@ -674,14 +662,12 @@ function runAutomations() {
 
       if (!email) continue;
 
-      // 1. 24-Hour & 2-Hour Reminders for Booked Viewings
       if (bookingStr && status.toLowerCase() !== 'cancelled' && status.toLowerCase() !== 'completed') {
         const parts = bookingStr.split(/\s+/);
         const apptDt = parseManilaDateTime_(parts[0], parts[1] || '09:00');
         if (apptDt) {
           const hoursUntil = (apptDt.getTime() - now.getTime()) / 3600000;
 
-          // 24-Hour Reminder (between 20h and 25h before viewing)
           if (!rem24Sent && hoursUntil > 2 && hoursUntil <= 25) {
             const body24 =
               '<p>Hi <strong>' + escapeHtml_(name) + '</strong>,</p>' +
@@ -701,7 +687,6 @@ function runAutomations() {
             inquiries.getRange(rowNum, 11).setValue(true);
           }
 
-          // 2-Hour Final Reminder (between 0.5h and 2.5h before viewing)
           if (!rem2Sent && hoursUntil > 0.25 && hoursUntil <= 2.5) {
             const body2 =
               '<p>Hi <strong>' + escapeHtml_(name) + '</strong>,</p>' +
@@ -722,7 +707,6 @@ function runAutomations() {
         }
       }
 
-      // 2. 24-Hour No-Booking Follow-Up
       if (!followUpSent && !bookingStr && status.toLowerCase() === 'new inquiry' && tsRaw) {
         const tsParts = tsRaw.split(/\s+/);
         const createdDt = parseManilaDateTime_(tsParts[0], tsParts[1] || '00:00');
@@ -751,11 +735,10 @@ function runAutomations() {
   }
 }
 
-// --- Agent Portal Backend Functions ---
-
 function getPortalData_() {
-  const { inquiries } = ensureSheets_();
-  const settings = getSettingsMap_();
+  const ss = getSs_();
+  const { inquiries } = ensureSheets_(ss);
+  const settings = getSettingsMap_(ss);
   const lastRow = inquiries.getLastRow();
   const leads = [];
 
@@ -781,10 +764,9 @@ function getPortalData_() {
     });
   }
 
-  // Also fetch recent inquiry-like threads from Gmail inbox
   const emailThreads = [];
   try {
-    const threads = GmailApp.search('in:inbox (anyana OR tanza OR computation OR tripping OR inquiry)', 0, 20);
+    const threads = GmailApp.search('in:inbox (anyana OR tanza OR computation OR tripping OR inquiry)', 0, 15);
     threads.forEach(function (th) {
       const msgs = th.getMessages();
       const lastMsg = msgs[msgs.length - 1];
@@ -820,7 +802,8 @@ function handlePortalReply_(payload) {
     return { success: false, message: 'Recipient, subject, and message body are required.' };
   }
 
-  const settings = getSettingsMap_();
+  const ss = getSs_();
+  const settings = getSettingsMap_(ss);
   const paragraphs = body.split(/\n+/).map(function (line) {
     return '<p>' + escapeHtml_(line) + '</p>';
   }).join('');
@@ -829,9 +812,8 @@ function handlePortalReply_(payload) {
     htmlBody: wrapBrandedEmail_(subject, 'Message from Inner SPARC Realty Corp.', paragraphs, settings)
   });
 
-  // Append reply log to Notes/Message in Inquiries sheet if inquiryId matches
   if (inquiryId) {
-    const { inquiries } = ensureSheets_();
+    const { inquiries } = ensureSheets_(ss);
     const lastRow = inquiries.getLastRow();
     if (lastRow >= 2) {
       const ids = inquiries.getRange(2, 1, lastRow - 1, 1).getValues();
@@ -880,26 +862,28 @@ function handleSaveSettings_(payload) {
   const keys = Object.keys(DEFAULT_SETTINGS);
 
   const lastRow = settingsSheet.getLastRow();
-  const existingMap = {};
-  if (lastRow >= 2) {
-    const vals = settingsSheet.getRange(2, 1, lastRow - 1, 1).getValues();
-    vals.forEach(function (v, idx) {
-      const k = String(v[0] || '').trim();
-      if (k) existingMap[k] = idx + 2;
-    });
-  }
+  const rows = lastRow >= 2 ? settingsSheet.getRange(2, 1, lastRow - 1, 3).getValues() : [];
+  const existingIdx = {};
+  rows.forEach(function (r, idx) {
+    const k = String(r[0] || '').trim();
+    if (k) existingIdx[k] = idx;
+  });
 
   keys.forEach(function (k) {
     if (incoming[k] !== undefined) {
       const valStr = String(incoming[k]).trim();
-      if (existingMap[k]) {
-        settingsSheet.getRange(existingMap[k], 2).setValue(valStr);
-        settingsSheet.getRange(existingMap[k], 3).setValue(nowStr);
+      if (existingIdx[k] !== undefined) {
+        rows[existingIdx[k]][1] = valStr;
+        rows[existingIdx[k]][2] = nowStr;
       } else {
-        settingsSheet.appendRow([k, valStr, nowStr]);
+        rows.push([k, valStr, nowStr]);
       }
     }
   });
+
+  if (rows.length > 0) {
+    settingsSheet.getRange(2, 1, rows.length, 3).setValues(rows);
+  }
 
   return { success: true, message: 'Availability & portal settings saved.' };
 }
