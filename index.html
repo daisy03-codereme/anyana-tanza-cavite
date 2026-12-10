@@ -226,30 +226,25 @@
       color: #ffffff;
     }
 
-    /* TOPBAR - MATCHING ANYANA LOGO */
-    .topbar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; color: #f4f4f1; border-bottom: 1px solid rgba(244,244,241,.14); }
-    .nav { min-height: 86px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; line-height: 1; }
-    .brand-logo-svg { height: 38px; width: auto; flex-shrink: 0; }
+    /* TRANSPARENT TOPBAR (NO NAV MENU) */
+    .topbar { position: absolute; z-index: 15; top: 0; left: 0; right: 0; background: transparent; color: #f4f4f1; }
+    .nav { min-height: 92px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 14px; line-height: 1; }
     .brand-text { display: flex; flex-direction: column; }
-    .brand-text strong {
-      font-family: var(--serif);
-      font-size: 34px;
-      font-weight: 400;
-      line-height: 0.95;
-      letter-spacing: -0.02em;
-      color: #f4f4f1;
-    }
-    .brand-text span {
-      margin-top: 4px;
-      font-size: 12.5px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: rgba(244,244,241,.78);
-    }
+    .brand-text span { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,244,241,.82); font-weight: 600; }
 
-    /* HERO AUTOMATIC SLIDESHOW (TRANSPARENT, NO BUTTONS) */
-    .hero { min-height: 760px; display: flex; align-items: center; position: relative; color: #f4f4f1; overflow: hidden; background: #191713; }
+    /* FULL-BLEED TRANSPARENT HERO */
+    .hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: center; overflow: hidden; background: #191713; color: #f4f4f1; }
+    .hero:after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(98deg, rgba(25,23,19,.86) 0%, rgba(25,23,19,.60) 52%, rgba(25,23,19,.32) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 148px 0 100px; max-width: 780px; }
+    .hero .eyebrow { color: #c5d18c; }
+    .hero h1 { color: #ffffff; font-size: clamp(44px, 5.5vw, 72px); margin: 18px 0 22px; line-height: 1.08; }
+    .hero .lead { color: rgba(244,244,241,.92); margin-bottom: 26px; max-width: 620px; font-size: clamp(17px, 1.6vw, 19.5px); }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .hero-pill { padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); font-size: 13px; font-weight: 600; color: #f4f4f1; backdrop-filter: blur(6px); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .hero-btn-outline { background: rgba(25,23,19,.28); border-color: rgba(244,244,241,.42); color: #f4f4f1; backdrop-filter: blur(4px); }
+    .hero-btn-outline:hover { background: #f4f4f1; color: var(--ink); border-color: #f4f4f1; }
     .hero-slides { position: absolute; inset: 0; z-index: 0; }
     .hero-slide {
       position: absolute;
@@ -260,31 +255,7 @@
       transform: scale(1.01);
       transition: opacity .95s ease-in-out, transform 4.5s ease-out;
     }
-    .hero-slide.is-active {
-      opacity: 1;
-      transform: scale(1.05);
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(90deg, rgba(25,23,19,.80) 0%, rgba(25,23,19,.52) 45%, rgba(25,23,19,.12) 100%),
-        linear-gradient(0deg, rgba(25,23,19,.42), transparent 48%);
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 2; padding: 155px 0 105px; }
-    .hero .eyebrow { color: #c5d18c; }
-    .hero .lead { margin-bottom: 28px; }
-    .hero-meta {
-      margin-bottom: 26px;
-      font-size: 14px;
-      color: rgba(244,244,241,.84);
-      letter-spacing: .02em;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-    .hero-note { margin-top: 40px; display: flex; align-items: center; gap: 14px; color: rgba(244,244,241,.84); font-size: 14px; letter-spacing: .04em; }
-    .hero-note:before { content: ''; width: 44px; height: 1px; background: #94a43a; }
+    .hero-slide.is-active { opacity: 1; transform: scale(1.05); }
 
     /* STORY & IMAGE STORY */
     .intro { padding: 92px 0 78px; background: var(--cream); }
@@ -624,6 +595,81 @@
     .interiors { background: var(--cream); }
     .landmarks { background: var(--paper); }
 
+    /* INTERACTIVE VIRTUAL TOUR SECTION */
+    .vt-sec { background: #191713; color: #f4f4f1; }
+    .vt-sec .eyebrow { color: #c5d18c; }
+    .vt-sec .section-head p { color: rgba(244,244,241,.78); }
+    .vt-controls-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .vt-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vt-tab { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(244,244,241,.22); background: rgba(244,244,241,.06); color: rgba(244,244,241,.84); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .vt-tab:hover { border-color: #c5d18c; color: #ffffff; }
+    .vt-tab.is-active { background: var(--olive); border-color: var(--olive); color: #ffffff; }
+    .vt-mode-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(244,244,241,.08); border: 1px solid rgba(244,244,241,.16); }
+    .vt-mode-btn { padding: 8px 16px; border-radius: 999px; border: 0; background: transparent; color: rgba(244,244,241,.78); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .vt-mode-btn.is-active { background: #f4f4f1; color: #191713; }
+    .vt-shell { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr); gap: 24px; align-items: stretch; }
+    .vt-stage-wrap { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .vt-stage { position: relative; aspect-ratio: 16 / 10; background: #0f0e0c; border: 1px solid rgba(244,244,241,.14); border-radius: 12px; overflow: hidden; }
+    .vt-stage img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; transform-origin: center center; cursor: grab; display: block; }
+    .vt-stage img.is-plan { object-fit: contain; background: #faf9f5; padding: 12px; }
+    .vt-stage img.is-zoomed { cursor: zoom-out; }
+    .vt-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .vt-stage-overlay { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; pointer-events: none; z-index: 2; }
+    .vt-pill-label { padding: 6px 14px; border-radius: 999px; background: rgba(25,23,19,.82); border: 1px solid rgba(244,244,241,.18); color: #f4f4f1; font-size: 12.5px; font-weight: 600; backdrop-filter: blur(6px); }
+    .vt-stage-tools { display: flex; gap: 8px; pointer-events: auto; }
+    .vt-tool-btn { padding: 7px 13px; border-radius: 999px; background: rgba(25,23,19,.82); border: 1px solid rgba(244,244,241,.24); color: #f4f4f1; font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); transition: background .2s ease; }
+    .vt-tool-btn:hover { background: var(--olive); border-color: var(--olive); }
+    .vt-thumbs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .vt-thumb { flex: 0 0 112px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: .58; cursor: pointer; transition: all .2s ease; background: #26241f; padding: 0; }
+    .vt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vt-thumb:hover { opacity: .88; }
+    .vt-thumb.is-active { opacity: 1; border-color: var(--olive); }
+    .vt-panel { background: rgba(244,244,241,.05); border: 1px solid rgba(244,244,241,.14); border-radius: 12px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .vt-panel-tag { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #c5d18c; }
+    .vt-panel h3 { color: #ffffff; font-size: 28px; margin: 8px 0 10px; }
+    .vt-panel-desc { font-size: 14.5px; color: rgba(244,244,241,.82); line-height: 1.75; margin: 0 0 16px; }
+    .vt-specs-list { border-top: 1px solid rgba(244,244,241,.14); padding-top: 14px; display: grid; gap: 10px; font-size: 13.5px; }
+    .vt-spec-row { display: flex; justify-content: space-between; gap: 12px; color: rgba(244,244,241,.74); }
+    .vt-spec-row strong { color: #ffffff; font-weight: 600; text-align: right; }
+    .vt-panel-actions { display: grid; gap: 10px; }
+
+    /* HORIZONTAL STAGGERED LIFESTYLE ROWS */
+    .outcomes-rows { display: grid; gap: 22px; }
+    .outcome-row { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 0; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; align-items: stretch; }
+    .outcome-row.is-flipped .outcome-row-media { order: 2; }
+    .outcome-row-media { min-height: 290px; overflow: hidden; }
+    .outcome-row-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
+    .outcome-row:hover .outcome-row-media img { transform: scale(1.04); }
+    .outcome-row-body { padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; justify-content: center; }
+    .outcome-row-body .num { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--olive-dark); margin-bottom: 10px; }
+    .outcome-row-body h3 { margin-bottom: 10px; }
+    .outcome-row-body p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.8; }
+
+    /* LOCATION DRIVE-TIME MILESTONE PILLS */
+    .loc-milestones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+    .loc-pill { padding: 12px 14px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+    .loc-pill strong { display: block; font-size: 14px; color: var(--ink); font-weight: 600; }
+    .loc-pill span { display: block; font-size: 12.5px; color: var(--olive-dark); font-weight: 600; margin-top: 2px; }
+
+    /* MODEL FILTER PILLS */
+    .model-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .model-filter-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: #ffffff; color: var(--ink-2); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+    .model-filter-btn.is-active { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+    .unit-card { border-radius: 16px; overflow: hidden; }
+    .unit-card.is-hidden { display: none; }
+
+    @media (max-width: 1024px) {
+      .outcome-row, .outcome-row.is-flipped { grid-template-columns: 1fr; }
+      .outcome-row.is-flipped .outcome-row-media { order: 0; }
+    }
+    @media (max-width: 600px) {
+      .loc-milestones { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 1024px) {
+      .vt-shell { grid-template-columns: 1fr; }
+    }
+
     /* VIDEOS GRID */
     .videos-sec { background: var(--cream); }
     .video-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
@@ -833,24 +879,24 @@
     </div>
   </div>
 
-  <!-- TOPBAR MATCHING ANYANA LOGO -->
+  <!-- TRANSPARENT TOPBAR (NO MENU / NAV) -->
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="Anyana Tanza home" style="gap: 16px;">
+      <a class="brand" href="#top" aria-label="Anyana Tanza home">
         <img
           src="https://drive.google.com/thumbnail?id=1lWw_hpnmtpRUm3rkqjOG8e2oSW-wE62o&sz=w600"
           alt="Anyana Logo"
-          style="height: 46px; width: auto; object-fit: contain;"
+          style="height: 44px; width: auto; object-fit: contain;"
         />
         <div class="brand-text">
-          <span style="margin-top: 0; font-size: 12.5px; letter-spacing: .2em; color: rgba(244,244,241,.86);">Antel Land · Tanza, Cavite</span>
+          <span>Antel Land · Tanza, Cavite</span>
         </div>
       </a>
     </div>
   </header>
 
   <main id="top">
-    <!-- 1. HERO AUTOMATIC CAROUSEL (TRANSPARENT OVERLAY, NO CARD) -->
+    <!-- 1. FULL-BLEED TRANSPARENT HERO -->
     <section class="hero">
       <div class="hero-slides" id="heroSlides" aria-hidden="true">
         <div class="hero-slide is-active" style="background-image: url('https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w2200');"></div>
@@ -862,17 +908,22 @@
         <div class="hero-slide" style="background-image: url('https://drive.google.com/thumbnail?id=1SMLrRbm5KSUJJhp9Y0s_qtDFuTJqIig8&sz=w2200');"></div>
         <div class="hero-slide" style="background-image: url('https://drive.google.com/thumbnail?id=1uEFrKAENE3C0BQWkVFI6j70HIPkYeg7G&sz=w2200');"></div>
       </div>
-      <div class="hero-overlay"></div>
-      <div class="wrap hero-content">
-        <span class="eyebrow">Anyana by Antel Land · 200-Hectare Township · Tanza, Cavite</span>
-        <h1>Leave cramped city streets behind.<br />Come home to space that breathes.</h1>
-        <p class="lead">Why settle for tight subdivisions and flood-prone commutes? Anyana gives your family resort-style pools, tree-lined parks, 24/7 gated security, and spacious 76–187 sqm homes—just 25 minutes from CAVITEX.</p>
-        <p class="hero-meta tabular-nums">4 Single-Detached Models · From ₱6.65M+ · ₱80K Reservation · Pag-IBIG, Bank &amp; In-House</p>
-        <div class="hero-actions">
-          <a href="#homes" class="btn btn-hero">Explore residences <span>→</span></a>
-          <button type="button" class="btn" style="background: rgba(244,244,241,.14); border-color: rgba(244,244,241,.38); backdrop-filter: blur(6px);" onclick="openRequestModal({ tourType: 'In-Person Site Tour' })">Book a visit <span>↗</span></button>
+      <div class="wrap">
+        <div class="hero-content">
+          <span class="eyebrow">Anyana by Antel Land · 200-Hectare Township</span>
+          <h1>Leave cramped city streets behind. Come home to space that breathes.</h1>
+          <p class="lead">Why settle for tight subdivisions and flood-prone commutes? Anyana gives your family resort-style pools, tree-lined parks, 24/7 gated security, and spacious 76–187 sqm homes—just 25 minutes from CAVITEX.</p>
+          <div class="hero-pills tabular-nums">
+            <span class="hero-pill">From ₱6.65M+</span>
+            <span class="hero-pill">₱80K Reservation</span>
+            <span class="hero-pill">Pag-IBIG · Bank · In-House</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#homes" class="btn btn-hero">Explore residences <span>→</span></a>
+            <a href="#virtual-tour" class="btn hero-btn-outline">Virtual Tour</a>
+            <button type="button" class="btn hero-btn-outline" onclick="openRequestModal({ tourType: 'In-Person Site Tour' })">Book a visit</button>
+          </div>
         </div>
-        <div class="hero-note">Anyana Township · Brgy. Sanja Mayor, Tanza, Cavite</div>
       </div>
     </section>
 
@@ -917,35 +968,35 @@
           <h2>Designed for the life you’re building—not just today.</h2>
           <p>Every square meter inside Anyana is planned to give your family more air, more safety, and more weekend joy.</p>
         </div>
-        <div class="outcomes reveal">
-          <article class="outcome">
-            <div class="outcome-media">
+        <div class="outcomes-rows reveal">
+          <article class="outcome-row">
+            <div class="outcome-row-media">
               <img src="https://drive.google.com/thumbnail?id=1uEFrKAENE3C0BQWkVFI6j70HIPkYeg7G&sz=w1200" alt="Why Green Spaces Matter in Your Neighborhood" loading="lazy" />
             </div>
-            <div class="outcome-body">
+            <div class="outcome-row-body">
               <span class="num">01 / Space to Breathe</span>
               <h3>Green spaces that actually get used.</h3>
-              <p>76 to 187 sqm single-detached homes with real setbacks, natural cross-ventilation, and lush open lawns.</p>
+              <p>76 to 187 sqm single-detached homes with real setbacks, natural cross-ventilation, and lush open lawns—never cramped wall-to-wall living.</p>
             </div>
           </article>
-          <article class="outcome">
-            <div class="outcome-media">
+          <article class="outcome-row is-flipped">
+            <div class="outcome-row-media">
               <img src="https://drive.google.com/thumbnail?id=1t02ZHi2Uslnbja9Ra1mzKWdkGd1eujiE&sz=w1200" alt="Green spaces bring people together" loading="lazy" />
             </div>
-            <div class="outcome-body">
+            <div class="outcome-row-body">
               <span class="num">02 / Built-In Convenience</span>
               <h3>Weekend plans 3 minutes from your door.</h3>
-              <p>Swim at the Clubhouse, grab coffee at The ShopGrounds, or attend Sunday mass at the Church of St. Ignatius.</p>
+              <p>Swim at the Clubhouse pools, grab coffee at The ShopGrounds, or attend Sunday mass at the Church of St. Ignatius—all inside the gates.</p>
             </div>
           </article>
-          <article class="outcome">
-            <div class="outcome-media">
+          <article class="outcome-row">
+            <div class="outcome-row-media">
               <img src="https://drive.google.com/thumbnail?id=17M1YpTaqhQLPV5HbJxDZYuj0bFzmN_NZ&sz=w1200" alt="Parks and gardens for active living" loading="lazy" />
             </div>
-            <div class="outcome-body">
+            <div class="outcome-row-body">
               <span class="num">03 / Peace of Mind</span>
               <h3>Safe, elevated &amp; 24/7 gated.</h3>
-              <p>Wide roads, roving security, and an elevated masterplan—so kids can play outside and you can sleep easy.</p>
+              <p>Wide tree-lined avenues, roving security, and an elevated masterplan—so kids can bike safely outside and you can sleep easy.</p>
             </div>
           </article>
         </div>
@@ -1008,11 +1059,16 @@
             </div>
           </div>
         </div>
-        <div class="location-copy reveal">
+        <div class="location-copy reveal" style="order: -1; padding: 0;">
           <span class="eyebrow">Prime Tanza Corridor</span>
           <h2>Peaceful at home. Minutes from everywhere.</h2>
           <p>Positioned right along Antero Soriano Highway in Brgy. Sanja Mayor, Anyana puts you in Cavite’s fastest-growing growth corridor—ideal for both end-users and long-term property appreciation.</p>
-          <p><strong>SM City Tanza &amp; Puregold:</strong> ~5–8 mins · <strong>Gen. Trias–Tanza Bypass:</strong> ~10 mins · <strong>CAVITEX / CALAX:</strong> ~25 mins · <strong>Tanza Specialists Medical Center</strong>, <strong>Vista Mall Tanza</strong> &amp; <strong>Megaworld Maple Grove</strong>.</p>
+          <div class="loc-milestones tabular-nums">
+            <div class="loc-pill"><strong>SM City Tanza &amp; Puregold</strong><span>~5–8 mins away</span></div>
+            <div class="loc-pill"><strong>Gen. Trias–Tanza Bypass</strong><span>~10 mins away</span></div>
+            <div class="loc-pill"><strong>CAVITEX / CALAX</strong><span>~25 mins away</span></div>
+            <div class="loc-pill"><strong>TSMC · Vista Mall · Maple Grove</strong><span>Nearby Medical &amp; Lifestyle</span></div>
+          </div>
           <div class="location-pin"><span>⌖</span> Antero Soriano Highway, Brgy. Sanja Mayor, Tanza, Cavite</div>
         </div>
       </div>
@@ -1161,9 +1217,14 @@
           <h2>4 signature models. Zero guesswork.</h2>
           <p>Compare floor areas, 22-month downpayment guides, and Bank/Pag-IBIG estimates side by side. Click any model to inspect dressed-up interiors and floor plans.</p>
         </div>
+        <div class="model-filters reveal" id="modelFilters">
+          <button type="button" class="model-filter-btn is-active" onclick="filterModels('all', this)">All 4 Models</button>
+          <button type="button" class="model-filter-btn" onclick="filterModels('3br', this)">3 Bedroom (76 sqm)</button>
+          <button type="button" class="model-filter-btn" onclick="filterModels('4br', this)">4 Bedroom (107–187 sqm)</button>
+        </div>
         <div class="model-grid reveal">
           <!-- SYDNEY -->
-          <article class="unit-card">
+          <article class="unit-card" data-br="3br">
             <div class="unit-media" onclick="openVirtualTour('Sydney')">
               <div class="unit-slides">
                 <div class="unit-slide is-active" data-label="Exterior" style="background-image: url('https://drive.google.com/thumbnail?id=1Fi42ptgPOP2W5hZQn0pN1SkGwcT55pBX&sz=w1600');"></div>
@@ -1206,7 +1267,7 @@
           </article>
 
           <!-- TOKYO -->
-          <article class="unit-card">
+          <article class="unit-card" data-br="4br">
             <div class="unit-media" onclick="openVirtualTour('Tokyo')">
               <div class="unit-slides">
                 <div class="unit-slide is-active" data-label="Exterior" style="background-image: url('https://drive.google.com/thumbnail?id=1H0JU6rX8HVlALLE6S1aTglTCOP5Jfipv&sz=w1600');"></div>
@@ -1249,7 +1310,7 @@
           </article>
 
           <!-- NEW YORK -->
-          <article class="unit-card">
+          <article class="unit-card" data-br="4br">
             <div class="unit-media" onclick="openVirtualTour('New York')">
               <div class="unit-slides">
                 <div class="unit-slide is-active" data-label="Exterior" style="background-image: url('https://drive.google.com/thumbnail?id=1L1XauS0TyOd5NKMdICeJT2_Rjo5F0J2p&sz=w1600');"></div>
@@ -1292,7 +1353,7 @@
           </article>
 
           <!-- PARIS -->
-          <article class="unit-card">
+          <article class="unit-card" data-br="4br">
             <div class="unit-media" onclick="openVirtualTour('Paris')">
               <div class="unit-slides">
                 <div class="unit-slide is-active" data-label="Exterior" style="background-image: url('https://drive.google.com/thumbnail?id=18EwmZUBM2H4cSJp8WxsBcK12GGQtRhbS&sz=w1600');"></div>
@@ -1579,6 +1640,61 @@
             <span class="showcase-dot"></span>
             <span class="showcase-dot"></span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10B. INTERACTIVE VIRTUAL TOUR -->
+    <section class="section vt-sec" id="virtual-tour">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Interactive Virtual Tour</span>
+          <h2>Walk through Anyana from anywhere.</h2>
+          <p>Explore the 200-hectare township, dressed-up model interiors, 2025 floor plans, and full video walkthroughs at your own pace.</p>
+        </div>
+
+        <div class="vt-controls-bar reveal">
+          <div class="vt-tabs" id="vtModelTabs" role="tablist" aria-label="Virtual tour spaces">
+            <button type="button" class="vt-tab is-active" data-vt-key="Township">Anyana Township</button>
+            <button type="button" class="vt-tab" data-vt-key="Sydney">Sydney · 76 sqm</button>
+            <button type="button" class="vt-tab" data-vt-key="Tokyo">Tokyo · 107 sqm</button>
+            <button type="button" class="vt-tab" data-vt-key="New York">New York · 130 sqm</button>
+            <button type="button" class="vt-tab" data-vt-key="Paris">Paris · 187 sqm</button>
+          </div>
+          <div class="vt-mode-switch" role="group" aria-label="Tour view mode">
+            <button type="button" class="vt-mode-btn is-active" id="vtModePhotoBtn" onclick="setVtMode('photo')">Photos &amp; Floor Plans</button>
+            <button type="button" class="vt-mode-btn" id="vtModeVideoBtn" onclick="setVtMode('video')">Video Walkthrough</button>
+          </div>
+        </div>
+
+        <div class="vt-shell reveal">
+          <div class="vt-stage-wrap">
+            <div class="vt-stage" id="vtStage">
+              <img id="vtStageImg" src="https://drive.google.com/thumbnail?id=1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78&sz=w1800" alt="Anyana Township Aerial View" onclick="toggleVtZoom()" />
+              <div class="vt-stage-overlay" id="vtStageOverlay">
+                <span class="vt-pill-label" id="vtCaptionPill">Anyana Township · Aerial View (1 / 6)</span>
+                <div class="vt-stage-tools">
+                  <button type="button" class="vt-tool-btn" onclick="stepVtSlide(-1)" aria-label="Previous view">Prev</button>
+                  <button type="button" class="vt-tool-btn" onclick="stepVtSlide(1)" aria-label="Next view">Next</button>
+                  <button type="button" class="vt-tool-btn" id="vtZoomBtn" onclick="toggleVtZoom()">Zoom</button>
+                </div>
+              </div>
+            </div>
+            <div class="vt-thumbs" id="vtThumbs" aria-label="Tour stops"></div>
+          </div>
+
+          <aside class="vt-panel">
+            <div>
+              <span class="vt-panel-tag" id="vtPanelTag">Township Overview</span>
+              <h3 id="vtPanelTitle">Anyana by Antel Land</h3>
+              <p class="vt-panel-desc" id="vtPanelDesc">200-hectare master-planned township along Antero Soriano Highway in Tanza, Cavite—featuring resort pools, green parks, The ShopGrounds, and 24/7 gated enclaves.</p>
+              <div class="vt-specs-list tabular-nums" id="vtSpecsList"></div>
+            </div>
+            <div class="vt-panel-actions">
+              <button type="button" class="btn btn-hero" style="width:100%;" onclick="bookFromVt('Online Zoom Presentation (OFW / Remote)')">Book Live Zoom Tour</button>
+              <button type="button" class="btn" style="width:100%; background: rgba(244,244,241,.10); border-color: rgba(244,244,241,.28);" onclick="bookFromVt('In-Person Site Tour')">Book In-Person Site Tripping</button>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -2220,6 +2336,175 @@
         ]
       }
     };
+
+    // On-page Interactive Virtual Tour (#virtual-tour)
+    var VT_DATA = {
+      'Township': {
+        tag: '200-Hectare Masterplan',
+        title: 'Anyana by Antel Land',
+        desc: 'Explore the full township: aerial views, Clubhouse & resort pools, Village Parks, Westholme Residences, The ShopGrounds, and Church of St. Ignatius.',
+        videoUrl: 'https://drive.google.com/file/d/1qKAMECfg6GgMRjkx1jPvsCBHtGp_Kkdn/preview',
+        bookingModel: 'Tokyo - 4 Bedroom · 107 sqm',
+        specs: [
+          ['Location', 'Tanza, Cavite'],
+          ['Township Size', '~200 Hectares'],
+          ['Model Sizes', '76 – 187 sqm'],
+          ['CAVITEX / CALAX', '~25 mins']
+        ],
+        slides: [
+          { id: '1zuB-HVs0qrRGDOCcMftHPf_8ZmnZaw78', caption: 'Anyana Township · Aerial Overview' },
+          { id: '1SMLrRbm5KSUJJhp9Y0s_qtDFuTJqIig8', caption: 'Clubhouse & Resort Pools' },
+          { id: '1dbm__yS4f6gE85r2vlfXaj-nxA8YRswo', caption: 'Landscaped Village Parks' },
+          { id: '1RaOx7ETDx3U2waUY3meMl402kDM6UCn2', caption: 'Westholme Residences Enclave' },
+          { id: '1NAPKctKF5nMBZkJcjgM0SIPnSYqfaO3S', caption: 'The ShopGrounds Retail Strip' },
+          { id: '1FR6b4l-JkjKnnep0S-eV6VSTSaweIOYc', caption: 'Church of St. Ignatius of Loyola' },
+          { id: '1HY-kdGHM-mZrnJvS595LJ7jApMY9qe27', caption: 'Anyana Masterplan Map', isFloorPlan: true }
+        ]
+      },
+      'Sydney': {
+        tag: '3 Bedroom · 76.09 sqm',
+        title: 'Sydney Model House',
+        desc: 'Smart, airy 3-bedroom layout ideal for growing families—with open living-dining flow, spacious carport, and firewall or no-firewall lot options.',
+        videoUrl: 'https://drive.google.com/file/d/1-GkLHXi14WZ287rWZ3FMSYsO7MxaRthB/preview',
+        bookingModel: 'Sydney - 3 Bedroom · 76 sqm',
+        specs: [
+          ['Floor Area', '76.09 sqm'],
+          ['Lot Area', '80 – 100 sqm'],
+          ['Indicative TCP', 'From ₱6.65M+'],
+          ['Est. Monthly DP', '₱~44,300/mo (22 mos)']
+        ],
+        slides: TOUR_MODELS['Sydney'].slides
+      },
+      'Tokyo': {
+        tag: '4 Bedroom · 107.35 sqm',
+        title: 'Tokyo Model House',
+        desc: 'Anyana’s most popular 4-bedroom home—generous ground-floor entertaining, bright upper bedrooms, and optional trellis or corner/no-firewall cuts.',
+        videoUrl: 'https://drive.google.com/file/d/1LGg4i-TSGz_SBkmxgUdbwVtTx9ygOUqA/preview',
+        bookingModel: 'Tokyo - 4 Bedroom · 107 sqm',
+        specs: [
+          ['Floor Area', '107.35 sqm'],
+          ['Lot Area', '100 – 125 sqm'],
+          ['Indicative TCP', 'From ₱7.40M+'],
+          ['Est. Monthly DP', '₱53,593/mo (22 mos)']
+        ],
+        slides: TOUR_MODELS['Tokyo'].slides
+      },
+      'New York': {
+        tag: '4 Bedroom · 130.35 sqm',
+        title: 'New York Model House',
+        desc: 'Expansive 4-bedroom family residence featuring a wide living hall, dedicated family room, and generous setbacks for natural light and airflow.',
+        videoUrl: 'https://drive.google.com/file/d/18tIMJkB58zNmOK8d3fXpvB0J7NKmUOGS/preview',
+        bookingModel: 'New York - 4 Bedroom · 130 sqm',
+        specs: [
+          ['Floor Area', '130.35 sqm'],
+          ['Lot Area', '125 – 150 sqm'],
+          ['Indicative TCP', 'From ₱9.60M+'],
+          ['Est. Monthly DP', '₱~69,400/mo (22 mos)']
+        ],
+        slides: TOUR_MODELS['New York'].slides
+      },
+      'Paris': {
+        tag: '4 Bedroom · 187.32 sqm',
+        title: 'Paris Model House',
+        desc: 'Flagship executive residence with grand entertaining hall, upper family lounge, and expansive lot proportions for multi-generational living.',
+        videoUrl: 'https://drive.google.com/file/d/1nRFsHgYjKJJG15gNrDtji3EYKQc-HHLI/preview',
+        bookingModel: 'Paris - 4 Bedroom · 187 sqm',
+        specs: [
+          ['Floor Area', '187.32 sqm'],
+          ['Lot Area', '150 – 175 sqm'],
+          ['Indicative TCP', 'From ₱14.50M+'],
+          ['Est. Monthly DP', '₱~104,800/mo (22 mos)']
+        ],
+        slides: TOUR_MODELS['Paris'].slides
+      }
+    };
+
+    var vtActiveKey = 'Township';
+    var vtActiveIdx = 0;
+    var vtMode = 'photo';
+    var vtZoomed = false;
+
+    function renderVtSection() {
+      var data = VT_DATA[vtActiveKey] || VT_DATA['Township'];
+      document.getElementById('vtPanelTag').textContent = data.tag;
+      document.getElementById('vtPanelTitle').textContent = data.title;
+      document.getElementById('vtPanelDesc').textContent = data.desc;
+      document.getElementById('vtSpecsList').innerHTML = data.specs.map(function (row) {
+        return '<div class="vt-spec-row"><span>' + row[0] + '</span><strong>' + row[1] + '</strong></div>';
+      }).join('');
+
+      document.querySelectorAll('#vtModelTabs .vt-tab').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-vt-key') === vtActiveKey);
+      });
+      document.getElementById('vtModePhotoBtn').classList.toggle('is-active', vtMode === 'photo');
+      document.getElementById('vtModeVideoBtn').classList.toggle('is-active', vtMode === 'video');
+
+      var stage = document.getElementById('vtStage');
+      var thumbs = document.getElementById('vtThumbs');
+      vtZoomed = false;
+
+      if (vtMode === 'video') {
+        thumbs.style.display = 'none';
+        stage.innerHTML = '<iframe src="' + data.videoUrl + '" title="' + data.title + ' Walkthrough" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+        return;
+      }
+
+      thumbs.style.display = 'flex';
+      var slides = data.slides || [];
+      if (vtActiveIdx >= slides.length) vtActiveIdx = 0;
+      if (vtActiveIdx < 0) vtActiveIdx = slides.length - 1;
+      var cur = slides[vtActiveIdx];
+
+      stage.innerHTML =
+        '<img id="vtStageImg" class="' + (cur.isFloorPlan ? 'is-plan' : '') + '" src="https://drive.google.com/thumbnail?id=' + cur.id + '&sz=w1800" alt="' + cur.caption + '" onclick="toggleVtZoom()" />' +
+        '<div class="vt-stage-overlay" id="vtStageOverlay">' +
+          '<span class="vt-pill-label">' + cur.caption + ' (' + (vtActiveIdx + 1) + ' / ' + slides.length + ')</span>' +
+          '<div class="vt-stage-tools">' +
+            '<button type="button" class="vt-tool-btn" onclick="stepVtSlide(-1)">Prev</button>' +
+            '<button type="button" class="vt-tool-btn" onclick="stepVtSlide(1)">Next</button>' +
+            '<button type="button" class="vt-tool-btn" id="vtZoomBtn" onclick="toggleVtZoom()">Zoom</button>' +
+          '</div>' +
+        '</div>';
+
+      thumbs.innerHTML = slides.map(function (s, idx) {
+        return '<button type="button" class="vt-thumb ' + (idx === vtActiveIdx ? 'is-active' : '') + '" onclick="selectVtSlide(' + idx + ')" aria-label="' + s.caption + '"><img src="https://drive.google.com/thumbnail?id=' + s.id + '&sz=w400" alt="" loading="lazy" /></button>';
+      }).join('');
+    }
+
+    function selectVtSlide(idx) { vtActiveIdx = idx; renderVtSection(); }
+    function stepVtSlide(delta) { vtActiveIdx += delta; renderVtSection(); }
+    function setVtMode(mode) { vtMode = mode; renderVtSection(); }
+    function toggleVtZoom() {
+      var img = document.getElementById('vtStageImg');
+      var btn = document.getElementById('vtZoomBtn');
+      if (!img) return;
+      vtZoomed = !vtZoomed;
+      img.classList.toggle('is-zoomed', vtZoomed);
+      img.style.transform = vtZoomed ? 'scale(1.65)' : 'scale(1)';
+      if (btn) btn.textContent = vtZoomed ? 'Reset' : 'Zoom';
+    }
+    function bookFromVt(tourType) {
+      var data = VT_DATA[vtActiveKey] || VT_DATA['Township'];
+      openRequestModal({ model: data.bookingModel, tourType: tourType });
+    }
+
+    document.querySelectorAll('#vtModelTabs .vt-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        vtActiveKey = btn.getAttribute('data-vt-key') || 'Township';
+        vtActiveIdx = 0;
+        renderVtSection();
+      });
+    });
+    renderVtSection();
+
+    function filterModels(br, btn) {
+      document.querySelectorAll('#modelFilters .model-filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+      document.querySelectorAll('.model-grid .unit-card').forEach(function (card) {
+        var cBr = card.getAttribute('data-br');
+        card.classList.toggle('is-hidden', br !== 'all' && cBr !== br);
+      });
+    }
 
     function openRequestModal(opts) {
       var cfg = opts || {};
