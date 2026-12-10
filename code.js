@@ -2,11 +2,12 @@ const SPREADSHEET_ID = '1_C-KCgTgS-oH-EIHotJB18ZGyL78mof9OEnkHlL_2sw';
 const INQUIRIES_SHEET = 'Inquiries';
 const SETTINGS_SHEET = 'Settings';
 const TIMEZONE = 'Asia/Manila';
+const SENDER_NAME = 'Daisy Jane Canilang · Inner SPARC Realty';
 
 const DEFAULT_SETTINGS = {
   'Available Days': 'Mon,Tue,Wed,Thu,Fri,Sat,Sun',
   'Time Slots': '09:30,11:30,14:00,16:00',
-  'Agent Email': 'canilangdaisyjane@gmail.com',
+  'Agent Email': 'canilang.innersparc@gmail.com',
   'Meetup Google Maps Pin': 'https://www.google.com/maps/search/?api=1&query=Anyana+Tanza+Cavite',
   'Brochure Link': 'https://anyana-tanza.vercel.app/#home-collection',
   'Viber/WhatsApp Link': 'https://wa.me/639456085504',
@@ -175,7 +176,7 @@ function doPost(e) {
   }
 }
 
-// Direct google.script.run wrappers for Portal.html (fast, no fetch redirect issues)
+// Public google.script.run wrappers for Portal.html
 function getPortalData() {
   return getPortalData_();
 }
@@ -212,34 +213,53 @@ function escapeHtml_(str) {
     .replace(/"/g, '&quot;');
 }
 
-function wrapBrandedEmail_(title, preheader, bodyHtml, settings) {
+/**
+ * Sends multipart plain-text + HTML email via GmailApp (with MailApp fallback)
+ * so emails land in Primary Inbox instead of Spam.
+ */
+function sendCleanEmail_(to, subject, plainTextBody, htmlBody, settings) {
+  const replyTo = String((settings && settings['Agent Email']) || DEFAULT_SETTINGS['Agent Email']).trim();
+  const options = {
+    htmlBody: htmlBody,
+    name: SENDER_NAME,
+    replyTo: replyTo
+  };
+  try {
+    GmailApp.sendEmail(to, subject, plainTextBody, options);
+  } catch (gmailErr) {
+    console.warn('GmailApp fallback to MailApp:', gmailErr.message);
+    MailApp.sendEmail({
+      to: to,
+      subject: subject,
+      body: plainTextBody,
+      htmlBody: htmlBody,
+      name: SENDER_NAME,
+      replyTo: replyTo
+    });
+  }
+}
+
+function wrapBrandedEmail_(title, bodyHtml, settings) {
   const mapsPin = escapeHtml_(settings['Meetup Google Maps Pin'] || DEFAULT_SETTINGS['Meetup Google Maps Pin']);
   const brochure = escapeHtml_(settings['Brochure Link'] || DEFAULT_SETTINGS['Brochure Link']);
   const viberLink = escapeHtml_(settings['Viber/WhatsApp Link'] || DEFAULT_SETTINGS['Viber/WhatsApp Link']);
 
   return (
-    '<div style="background:#f4f4f1;padding:30px 14px;font-family:\'Plus Jakarta Sans\',\'DM Sans\',Arial,sans-serif;color:#191713;">' +
-      '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">' + escapeHtml_(preheader || title) + '</div>' +
-      '<div style="max-width:600px;margin:0 auto;background:#faf9f5;border:1px solid #deded9;border-radius:16px;overflow:hidden;">' +
-        '<div style="background:#191713;color:#faf9f5;padding:24px 26px;">' +
+    '<div style="background:#f4f4f1;padding:28px 14px;font-family:\'Plus Jakarta Sans\',\'DM Sans\',Arial,sans-serif;color:#191713;">' +
+      '<div style="max-width:600px;margin:0 auto;background:#faf9f5;border:1px solid #deded9;border-radius:14px;overflow:hidden;">' +
+        '<div style="background:#191713;color:#faf9f5;padding:22px 26px;">' +
           '<div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#94A43A;font-weight:700;">Anyana Tanza · Inner SPARC Realty Corp.</div>' +
-          '<h1 style="margin:8px 0 0;font-family:\'Playfair Display\',Georgia,serif;font-size:25px;font-weight:500;line-height:1.25;color:#faf9f5;">' + escapeHtml_(title) + '</h1>' +
+          '<h1 style="margin:6px 0 0;font-family:\'Playfair Display\',Georgia,serif;font-size:24px;font-weight:500;line-height:1.25;color:#faf9f5;">' + escapeHtml_(title) + '</h1>' +
         '</div>' +
         '<div style="padding:26px;font-size:15px;line-height:1.7;color:#3a3a38;">' +
           bodyHtml +
-          '<div style="margin-top:24px;padding:16px;background:#eeeee9;border-radius:12px;font-size:13px;line-height:1.65;color:#3a3a38;">' +
-            '<strong style="color:#191713;">Why families choose Anyana by Antel Land:</strong><br/>' +
-            '✓ 200-hectare master-planned township with resort pools &amp; green parks<br/>' +
-            '✓ Elevated, flood-free community with 24/7 gated security<br/>' +
-            '✓ ~5–8 mins to SM City Tanza · ~25 mins to CAVITEX &amp; CALAX' +
-          '</div>' +
-          '<div style="margin-top:22px;padding-top:16px;border-top:1px solid #deded9;font-size:12px;color:#74736f;">' +
-            '<p style="margin:0 0 8px;">Quick links: ' +
+          '<div style="margin-top:22px;padding-top:16px;border-top:1px solid #deded9;font-size:12.5px;color:#74736f;line-height:1.6;">' +
+            '<p style="margin:0 0 6px;">' +
               '<a href="' + brochure + '" style="color:#596C55;font-weight:600;text-decoration:underline;">Models &amp; Floor Plans</a> · ' +
               '<a href="' + mapsPin + '" style="color:#596C55;font-weight:600;text-decoration:underline;">Google Maps Pin</a> · ' +
-              '<a href="' + viberLink + '" style="color:#596C55;font-weight:600;text-decoration:underline;">Message on Viber / WhatsApp</a>' +
+              '<a href="' + viberLink + '" style="color:#596C55;font-weight:600;text-decoration:underline;">Viber / WhatsApp</a>' +
             '</p>' +
-            '<p style="margin:0;">Anyana by Antel Land · Antero Soriano Hwy, Brgy. Sanja Mayor, Tanza, Cavite</p>' +
+            '<p style="margin:0;">Daisy Jane Canilang · Inner SPARC Realty Corp.<br/>Anyana by Antel Land, Antero Soriano Hwy, Brgy. Sanja Mayor, Tanza, Cavite</p>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -295,25 +315,46 @@ function handleNewInquiry_(payload) {
 
     if (email) {
       const bookingUrl = String(settings['Brochure Link'] || DEFAULT_SETTINGS['Brochure Link']).replace(/#.*$/, '') + '#get-started';
+      const plainText = [
+        'Hi ' + name + ',',
+        '',
+        'Salamat sa pag-inquire sa Anyana by Antel Land sa Tanza, Cavite.',
+        'Natanggap na namin ang request mo para sa ' + propertyInterest + ' (Ref: ' + id + ').',
+        '',
+        'What sets Anyana apart:',
+        '- 200-hectare master-planned township with resort pools and green parks',
+        '- Elevated, flood-free community with 24/7 gated security',
+        '- ~5-8 mins to SM City Tanza, ~25 mins to CAVITEX & CALAX',
+        '',
+        'Kung gusto mong makita ang actual layout at sample Pag-IBIG / Bank computation, pwede kang pumili ng Site Tripping o Zoom schedule dito:',
+        bookingUrl,
+        '',
+        'Reply lang sa email na ito kung may tanong ka.',
+        '',
+        'Daisy Jane Canilang',
+        'Inner SPARC Realty Corp.'
+      ].join('\n');
+
       const bodyHtml =
         '<p>Hi <strong>' + escapeHtml_(name) + '</strong>,</p>' +
-        '<p>Great move checking out <strong>Anyana Tanza</strong>—where your family gets real breathing room, tree-lined parks, and resort-style pools without paying Metro Manila prices.</p>' +
-        '<p>Natanggap na namin ang request mo for <strong>' + escapeHtml_(propertyInterest) + '</strong>. Here is your summary:</p>' +
-        '<div style="background:#eeeee9;border:1px solid #deded9;border-radius:12px;padding:15px 17px;margin:16px 0;font-size:13.5px;">' +
+        '<p>Salamat sa pag-inquire sa <strong>Anyana by Antel Land</strong>—kung saan may totoong breathing room, tree-lined parks, at resort-style pools ang pamilya mo.</p>' +
+        '<div style="background:#eeeee9;border:1px solid #deded9;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:13.5px;">' +
           '<div><strong>Reference ID:</strong> ' + escapeHtml_(id) + '</div>' +
           '<div><strong>Model of Interest:</strong> ' + escapeHtml_(propertyInterest) + '</div>' +
           '<div><strong>Contact:</strong> ' + escapeHtml_(phone || 'N/A') + '</div>' +
           (message ? '<div style="margin-top:6px;"><strong>Notes:</strong> ' + escapeHtml_(message) + '</div>' : '') +
         '</div>' +
-        '<p><strong>Next step (zero pressure):</strong> Gusto mo bang makita ang actual space at sample Pag-IBIG / Bank computation? Pick an open Site Tripping or live Zoom slot below:</p>' +
-        '<p style="margin:18px 0;"><a href="' + escapeHtml_(bookingUrl) + '" style="display:inline-block;background:#94A43A;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:12px 22px;border-radius:999px;">Lock In My Viewing Slot →</a></p>';
+        '<p><strong>Next step (zero pressure):</strong> Gusto mo bang i-review ang actual layout at sample Pag-IBIG / Bank computation? Pumili ng open Site Tripping o Zoom slot dito:</p>' +
+        '<p style="margin:16px 0;"><a href="' + escapeHtml_(bookingUrl) + '" style="display:inline-block;background:#596C55;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;padding:11px 20px;border-radius:999px;">Choose Viewing Schedule</a></p>';
 
       try {
-        MailApp.sendEmail({
-          to: email,
-          subject: 'Your Anyana Tanza details + sample computation (' + id + ')',
-          htmlBody: wrapBrandedEmail_('Your Anyana Tanza Inquiry Is In', 'Space, greenery & transparent numbers for ' + propertyInterest, bodyHtml, settings)
-        });
+        sendCleanEmail_(
+          email,
+          'Your Anyana Tanza details for ' + propertyInterest + ' (' + id + ')',
+          plainText,
+          wrapBrandedEmail_('Your Anyana Tanza Inquiry', bodyHtml, settings),
+          settings
+        );
       } catch (e1) {
         console.warn('Client inquiry email failed:', e1.message);
       }
@@ -324,7 +365,7 @@ function handleNewInquiry_(payload) {
       try {
         MailApp.sendEmail({
           to: agentEmail,
-          subject: '[New Lead] ' + name + ' — ' + propertyInterest + ' (' + id + ')',
+          subject: 'New Anyana Lead: ' + name + ' (' + propertyInterest + ')',
           body: [
             'New Inquiry Captured',
             'ID: ' + id,
@@ -582,24 +623,43 @@ function handleBookSlot_(payload) {
 
     if (email) {
       const niceDateTime = Utilities.formatDate(startDt, TIMEZONE, 'EEEE, MMMM d, yyyy · h:mm a') + ' (PHT)';
+      const plainText = [
+        'Hi ' + name + ',',
+        '',
+        'Confirmed na ang iyong Anyana Tanza viewing schedule. Nag-send na rin kami ng Google Calendar invite.',
+        '',
+        'Schedule: ' + niceDateTime,
+        'Format: ' + tourType,
+        'Model of Interest: ' + propertyInterest,
+        'Map Pin: ' + mapsPin,
+        '',
+        'Ipapakita namin ang actual floor layout, parks, Clubhouse amenities, at side-by-side Pag-IBIG / Bank monthly computation.',
+        'Reply lang sa email na ito kung kailangan i-adjust ang oras.',
+        '',
+        'Daisy Jane Canilang',
+        'Inner SPARC Realty Corp.'
+      ].join('\n');
+
       const bodyHtml =
         '<p>Hi <strong>' + escapeHtml_(name) + '</strong>,</p>' +
-        '<p>You’re officially booked! Naka-lock in na ang <strong>Anyana Tanza</strong> tour mo at naka-send na ang Google Calendar invite.</p>' +
-        '<div style="background:#eeeee9;border:1px solid #deded9;border-radius:12px;padding:15px 17px;margin:16px 0;font-size:13.5px;">' +
+        '<p>Confirmed na ang <strong>Anyana Tanza</strong> tour mo at naka-send na rin ang Google Calendar invite.</p>' +
+        '<div style="background:#eeeee9;border:1px solid #deded9;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:13.5px;">' +
           '<div><strong>Schedule:</strong> ' + escapeHtml_(niceDateTime) + '</div>' +
           '<div><strong>Format:</strong> ' + escapeHtml_(tourType) + '</div>' +
           '<div><strong>Model of Interest:</strong> ' + escapeHtml_(propertyInterest) + '</div>' +
           '<div><strong>Meetup / Map Pin:</strong> <a href="' + escapeHtml_(mapsPin) + '" style="color:#596C55;font-weight:600;">Open Anyana Tanza on Google Maps</a></div>' +
         '</div>' +
-        '<p><strong>What we’ll cover:</strong> Actual floor layout, elevated streetscapes &amp; parks, Clubhouse amenities, and side-by-side Pag-IBIG / Bank monthly computation—zero hard selling.</p>' +
-        '<p>Need to move your time? Just reply to this email or message us directly on Viber/WhatsApp.</p>';
+        '<p>Ipapakita namin ang actual floor layout, elevated streetscapes &amp; parks, Clubhouse amenities, at side-by-side Pag-IBIG / Bank computation—walang hard selling.</p>' +
+        '<p>Reply lang sa email na ito kung kailangan i-adjust ang oras.</p>';
 
       try {
-        MailApp.sendEmail({
-          to: email,
-          subject: 'Confirmed: Your Anyana Tanza Tour on ' + Utilities.formatDate(startDt, TIMEZONE, 'MMM d, h:mm a'),
-          htmlBody: wrapBrandedEmail_('Your Anyana Tour Is Confirmed', 'See your meetup details & schedule', bodyHtml, settings)
-        });
+        sendCleanEmail_(
+          email,
+          'Confirmed: Anyana Tanza Tour on ' + Utilities.formatDate(startDt, TIMEZONE, 'MMM d, h:mm a'),
+          plainText,
+          wrapBrandedEmail_('Your Anyana Tour Is Confirmed', bodyHtml, settings),
+          settings
+        );
       } catch (e1) {
         console.warn('Booking confirmation email failed:', e1.message);
       }
@@ -610,7 +670,7 @@ function handleBookSlot_(payload) {
       try {
         MailApp.sendEmail({
           to: agentEmail,
-          subject: '[Booked Viewing] ' + name + ' — ' + formattedSlot + ' (' + finalId + ')',
+          subject: 'Booked Anyana Viewing: ' + name + ' (' + formattedSlot + ')',
           body: [
             'New Viewing Slot Booked',
             'ID: ' + finalId,
@@ -679,39 +739,66 @@ function runAutomations() {
           const hoursUntil = (apptDt.getTime() - now.getTime()) / 3600000;
 
           if (!rem24Sent && hoursUntil > 2 && hoursUntil <= 25) {
+            const plain24 = [
+              'Hi ' + name + ',',
+              '',
+              'Friendly reminder na naka-schedule ang Anyana Tanza viewing mo bukas (' + bookingStr + ' PHT) para sa ' + property + '.',
+              'Google Maps Pin: ' + mapsPin,
+              '',
+              'Reply lang kung may kailangan i-adjust na oras.',
+              '',
+              'Daisy Jane Canilang · Inner SPARC Realty Corp.'
+            ].join('\n');
+
             const body24 =
               '<p>Hi <strong>' + escapeHtml_(name) + '</strong>,</p>' +
-              '<p>Quick heads-up—naka-schedule na ang iyong <strong>Anyana Tanza</strong> tour within 24 hours!</p>' +
-              '<div style="background:#eeeee9;border:1px solid #deded9;border-radius:12px;padding:15px 17px;margin:14px 0;font-size:13.5px;">' +
+              '<p>Quick reminder—naka-schedule ang iyong <strong>Anyana Tanza</strong> tour within 24 hours:</p>' +
+              '<div style="background:#eeeee9;border:1px solid #deded9;border-radius:10px;padding:14px 16px;margin:14px 0;font-size:13.5px;">' +
                 '<div><strong>Schedule:</strong> ' + escapeHtml_(bookingStr) + ' PHT</div>' +
                 '<div><strong>Model Focus:</strong> ' + escapeHtml_(property) + '</div>' +
                 '<div><strong>Google Maps Pin:</strong> <a href="' + escapeHtml_(mapsPin) + '" style="color:#596C55;font-weight:600;">Get Directions</a></div>' +
               '</div>' +
-              '<p>Ready na ang printed floor plans at Pag-IBIG / Bank sample computations para ma-compare mo agad bukas. Message lang sa Viber/WhatsApp kung kailangan i-adjust ang oras.</p>';
+              '<p>Ready na ang printed floor plans at Pag-IBIG / Bank sample computations para ma-compare mo agad bukas. Reply lang kung kailangan i-adjust ang oras.</p>';
 
-            MailApp.sendEmail({
-              to: email,
-              subject: 'Tomorrow: Your Anyana Tanza Viewing (' + bookingStr + ')',
-              htmlBody: wrapBrandedEmail_('24-Hour Viewing Reminder', 'Your Anyana Tanza tour is coming up', body24, settings)
-            });
+            sendCleanEmail_(
+              email,
+              'Reminder: Your Anyana Tanza Viewing (' + bookingStr + ')',
+              plain24,
+              wrapBrandedEmail_('24-Hour Viewing Reminder', body24, settings),
+              settings
+            );
             inquiries.getRange(rowNum, 11).setValue(true);
           }
 
           if (!rem2Sent && hoursUntil > 0.25 && hoursUntil <= 2.5) {
+            const plain2 = [
+              'Hi ' + name + ',',
+              '',
+              'See you in ~2 hours para sa iyong Anyana Tanza schedule (' + bookingStr + ' PHT).',
+              'Meetup Pin: ' + mapsPin,
+              'Viber / WhatsApp: ' + viberLink,
+              '',
+              'Message lang pag papunta ka na para ma-assist ka namin sa gate.',
+              '',
+              'Daisy Jane Canilang · Inner SPARC Realty Corp.'
+            ].join('\n');
+
             const body2 =
               '<p>Hi <strong>' + escapeHtml_(name) + '</strong>,</p>' +
-              '<p>See you in ~2 hours! Naka-ready na kami para sa iyong <strong>Anyana Tanza</strong> schedule (<strong>' + escapeHtml_(bookingStr) + ' PHT</strong>).</p>' +
-              '<div style="background:#eeeee9;border:1px solid #deded9;border-radius:12px;padding:15px 17px;margin:14px 0;font-size:13.5px;">' +
+              '<p>See you in ~2 hours para sa iyong <strong>Anyana Tanza</strong> schedule (<strong>' + escapeHtml_(bookingStr) + ' PHT</strong>).</p>' +
+              '<div style="background:#eeeee9;border:1px solid #deded9;border-radius:10px;padding:14px 16px;margin:14px 0;font-size:13.5px;">' +
                 '<div><strong>Meetup Pin:</strong> <a href="' + escapeHtml_(mapsPin) + '" style="color:#596C55;font-weight:600;">Antero Soriano Hwy, Brgy. Sanja Mayor, Tanza, Cavite</a></div>' +
-                '<div><strong>Direct Viber / WhatsApp:</strong> <a href="' + escapeHtml_(viberLink) + '" style="color:#596C55;font-weight:600;">Message Advisor Now</a>' + (phone ? ' (' + escapeHtml_(phone) + ')' : '') + '</div>' +
+                '<div><strong>Direct Viber / WhatsApp:</strong> <a href="' + escapeHtml_(viberLink) + '" style="color:#596C55;font-weight:600;">Message Advisor</a>' + (phone ? ' (' + escapeHtml_(phone) + ')' : '') + '</div>' +
               '</div>' +
               '<p>I-message lang kami pag papunta ka na para ma-assist ka agad sa gate.</p>';
 
-            MailApp.sendEmail({
-              to: email,
-              subject: 'In 2 Hours: Anyana Tanza Tour at ' + bookingStr,
-              htmlBody: wrapBrandedEmail_('2-Hour Final Reminder', 'Direct pin & advisor contact for your tour', body2, settings)
-            });
+            sendCleanEmail_(
+              email,
+              'In 2 Hours: Anyana Tanza Viewing at ' + bookingStr,
+              plain2,
+              wrapBrandedEmail_('2-Hour Final Reminder', body2, settings),
+              settings
+            );
             inquiries.getRange(rowNum, 12).setValue(true);
           }
         }
@@ -723,18 +810,32 @@ function runAutomations() {
         if (createdDt) {
           const hoursSinceInquiry = (now.getTime() - createdDt.getTime()) / 3600000;
           if (hoursSinceInquiry >= 24) {
+            const plainFollow = [
+              'Hi ' + name + ',',
+              '',
+              'Kumusta? Quick follow-up lang sa inquiry mo kahapon tungkol sa ' + property + ' sa Anyana Tanza.',
+              'Kung gusto mong mag-review ng sample Pag-IBIG / Bank computation o mag-schedule ng 15-min Zoom / site tripping, pwede kang pumili ng slot dito:',
+              bookingUrl,
+              '',
+              'Walang pressure—reply lang anytime kung may tanong ka.',
+              '',
+              'Daisy Jane Canilang · Inner SPARC Realty Corp.'
+            ].join('\n');
+
             const bodyFollow =
               '<p>Hi <strong>' + escapeHtml_(name) + '</strong>,</p>' +
-              '<p>Quick check-in lang—nakita ko ang inquiry mo kahapon about <strong>' + escapeHtml_(property) + '</strong> sa Anyana Tanza.</p>' +
-              '<p>Kung gusto mong makita kung bakit lumilipat ang mga pamilya sa 200-hectare township na ‘to (wide tree-lined roads, resort pools, 24/7 security, at 25 mins lang sa CAVITEX), pwede tayong mag-quick 15-min Zoom review o site tripping anytime this week.</p>' +
-              '<p style="margin:18px 0;"><a href="' + escapeHtml_(bookingUrl) + '" style="display:inline-block;background:#94A43A;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:12px 22px;border-radius:999px;">Pick a Viewing or Zoom Slot →</a></p>' +
-              '<p>Walang pressure—nandito lang kami para i-clear ang numbers at options mo.</p>';
+              '<p>Quick check-in lang—nakita ko ang inquiry mo kahapon tungkol sa <strong>' + escapeHtml_(property) + '</strong> sa Anyana Tanza.</p>' +
+              '<p>Kung gusto mong makita kung bakit lumilipat ang mga pamilya sa 200-hectare township na ito (wide tree-lined roads, resort pools, 24/7 security, at 25 mins lang sa CAVITEX), pwede tayong mag-quick 15-min Zoom review o site tripping anytime this week.</p>' +
+              '<p style="margin:16px 0;"><a href="' + escapeHtml_(bookingUrl) + '" style="display:inline-block;background:#596C55;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;padding:11px 20px;border-radius:999px;">Pick a Viewing or Zoom Slot</a></p>' +
+              '<p>Walang pressure—reply lang anytime kung may tanong ka.</p>';
 
-            MailApp.sendEmail({
-              to: email,
-              subject: 'Still comparing Cavite homes? (' + property + ')',
-              htmlBody: wrapBrandedEmail_('Quick Check-In on Your Anyana Inquiry', 'See sample numbers or book a 15-min tour', bodyFollow, settings)
-            });
+            sendCleanEmail_(
+              email,
+              'Following up on your Anyana Tanza inquiry (' + property + ')',
+              plainFollow,
+              wrapBrandedEmail_('Quick Check-In on Your Inquiry', bodyFollow, settings),
+              settings
+            );
             inquiries.getRange(rowNum, 13).setValue(true);
             inquiries.getRange(rowNum, 8).setValue('Follow-Up Needed');
           }
@@ -829,9 +930,13 @@ function handlePortalReply_(payload) {
     return '<p>' + escapeHtml_(line) + '</p>';
   }).join('');
 
-  GmailApp.sendEmail(to, subject, body, {
-    htmlBody: wrapBrandedEmail_(subject, 'Message from Inner SPARC Realty Corp.', paragraphs, settings)
-  });
+  sendCleanEmail_(
+    to,
+    subject,
+    body,
+    wrapBrandedEmail_(subject, paragraphs, settings),
+    settings
+  );
 
   if (inquiryId) {
     const { inquiries } = ensureSheets_(ss);
