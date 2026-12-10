@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anyana Tanza · Agent Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"DM Sans"', 'sans-serif'],
-            serif: ['"Instrument Serif"', 'serif']
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif']
           },
           colors: {
             paper: '#f4f4f1',
@@ -23,7 +23,7 @@
             muted: '#74736f',
             olive: '#596c55',
             teal: '#007A87',
-            sage: '#97A848'
+            sage: '#94A43A'
           }
         }
       }
@@ -35,7 +35,7 @@
     <!-- Top Header -->
     <header class="bg-cream border border-stoneRule rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <div class="text-[11px] font-semibold uppercase tracking-widest text-teal">Inner SPARC Realty Corp. · Anyana Tanza</div>
+        <div class="text-[11px] font-semibold uppercase tracking-widest text-olive">Inner SPARC Realty Corp. · Anyana Tanza</div>
         <h1 class="font-serif text-3xl sm:text-4xl text-ink leading-tight mt-0.5">Agent Inquiry &amp; Booking Portal</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -157,7 +157,7 @@
           </div>
         </div>
         <div class="pt-2 flex items-center gap-3">
-          <button onclick="saveAvailability()" class="px-5 py-2.5 rounded-lg bg-olive hover:bg-teal text-white font-semibold cursor-pointer">Save Settings</button>
+          <button onclick="saveAvailability()" id="saveSettingsBtn" class="px-5 py-2.5 rounded-lg bg-olive hover:bg-teal text-white font-semibold cursor-pointer">Save Settings</button>
           <span id="settingsStatus" class="text-xs text-teal font-semibold"></span>
         </div>
       </div>
@@ -250,9 +250,9 @@
         })
         .withFailureHandler(function (err) {
           document.getElementById('leadsTableBody').innerHTML =
-            '<tr><td colspan="6" class="py-6 text-center text-red-700">Error loading portal: ' + err.message + '</td></tr>';
+            '<tr><td colspan="6" class="py-6 text-center text-red-700">Error loading portal: ' + esc(err && err.message ? err.message : err) + '</td></tr>';
         })
-        .getPortalData_();
+        .getPortalData();
     }
 
     function updateStats() {
@@ -286,6 +286,7 @@
         const badgeClass =
           l.status === 'Booked' ? 'bg-olive/15 text-olive border-olive/30' :
           l.status === 'Completed' ? 'bg-teal/15 text-teal border-teal/30' :
+          l.status === 'Cancelled' ? 'bg-red-50 text-red-700 border-red-200' :
           l.status === 'Follow-Up Needed' ? 'bg-amber-100 text-amber-900 border-amber-300' :
           'bg-beige text-ink border-stoneRule';
 
@@ -296,7 +297,7 @@
         ].filter(Boolean).join(', ') || 'Pending';
 
         return (
-          '<tr onclick="openDrawer(\'' + l.id + '\')" class="hover:bg-beige/70 cursor-pointer transition">' +
+          '<tr onclick="openDrawer(\'' + esc(l.id) + '\')" class="hover:bg-beige/70 cursor-pointer transition">' +
             '<td class="py-3 px-4">' +
               '<div class="font-semibold text-ink">' + esc(l.name) + '</div>' +
               '<div class="text-[11px] text-muted">' + esc(l.phone || '') + (l.email ? ' · ' + esc(l.email) : '') + '</div>' +
@@ -344,7 +345,9 @@
 
     function saveAvailability() {
       const statusEl = document.getElementById('settingsStatus');
+      const btn = document.getElementById('saveSettingsBtn');
       statusEl.textContent = 'Saving...';
+      btn.disabled = true;
       const settingsObj = {
         'Available Days': document.getElementById('cfgDays').value,
         'Time Slots': document.getElementById('cfgSlots').value,
@@ -357,12 +360,14 @@
       };
       google.script.run
         .withSuccessHandler(function (res) {
-          statusEl.textContent = res.message || 'Saved.';
+          btn.disabled = false;
+          statusEl.textContent = (res && res.message) ? res.message : 'Saved.';
         })
         .withFailureHandler(function (err) {
-          statusEl.textContent = 'Error: ' + err.message;
+          btn.disabled = false;
+          statusEl.textContent = 'Error: ' + (err && err.message ? err.message : err);
         })
-        .handleSaveSettings_({ settings: settingsObj });
+        .saveSettingsFromPortal(settingsObj);
     }
 
     function openDrawer(id) {
@@ -403,7 +408,7 @@
           updateStats();
           renderLeads();
         })
-        .handleUpdateStatus_({ inquiryId: SELECTED_LEAD.id, status: newSt });
+        .updateLeadStatus({ inquiryId: SELECTED_LEAD.id, status: newSt });
     }
 
     function sendGmailReply() {
@@ -426,15 +431,15 @@
         .withSuccessHandler(function (res) {
           btn.disabled = false;
           btn.textContent = 'Send Email via Gmail';
-          document.getElementById('replyStatus').textContent = res.message || 'Sent.';
+          document.getElementById('replyStatus').textContent = (res && res.message) ? res.message : 'Sent.';
           loadPortal();
         })
         .withFailureHandler(function (err) {
           btn.disabled = false;
           btn.textContent = 'Send Email via Gmail';
-          document.getElementById('replyStatus').textContent = 'Error: ' + err.message;
+          document.getElementById('replyStatus').textContent = 'Error: ' + (err && err.message ? err.message : err);
         })
-        .handlePortalReply_({
+        .sendPortalReply({
           inquiryId: SELECTED_LEAD.id,
           to: SELECTED_LEAD.email,
           subject: subj,
@@ -447,7 +452,8 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     document.addEventListener('DOMContentLoaded', loadPortal);
