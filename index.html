@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anyana Tanza | Antel Land, Tanza, Cavite</title>
+  <title>Anyana Tanza House and Lot for Sale | Antel Land, Tanza, Cavite</title>
   <meta name="description" content="House and lot options at Anyana by Antel Land in Tanza, Cavite: Sydney, Tokyo, New York and Paris models, amenities, location and a free, no-pressure computation or private tour." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#191713" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 58'%3E%3Cpath d='M21 15V55' stroke='%2394A43A' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M21 4C17.2 9.5 17.2 16.5 21 21.5C24.8 16.5 24.8 9.5 21 4Z' fill='%2394A43A'/%3E%3Cpath d='M5.5 19.5C7 26.2 12.6 30.2 19.5 30.5C18.4 23.8 12.8 19.8 5.5 19.5Z' fill='%238C9E32'/%3E%3Cpath d='M36.5 19.5C35 26.2 29.4 30.2 22.5 30.5C23.6 23.8 29.2 19.8 36.5 19.5Z' fill='%238C9E32'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1QYT_2Fxg5tZR15vJnXaa8Bniob-LKfb1&sz=w256" />
+  <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1QYT_2Fxg5tZR15vJnXaa8Bniob-LKfb1&sz=w256" />
   <link rel="canonical" href="https://anyana-tanza.vercel.app/" />
 
   <meta property="og:url" content="https://anyana-tanza.vercel.app/" />
@@ -325,10 +326,21 @@
     .quote-band blockquote { max-width: 850px; margin: 0 auto; font-family: var(--serif); font-size: clamp(30px, 4.2vw, 50px); line-height: 1.25; }
     .quote-band p { margin: 22px 0 0; color: #94a43a; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; }
 
-    /* LOCATION */
+    /* LOCATION (STACKED WIDE SHOWCASE + 4-COLUMN MILESTONE BAR) */
     .location { background: var(--cream); }
-    .location-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(32px, 5vw, 68px); align-items: center; }
-    .location-art { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #191713; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow); }
+    .location .wrap { width: min(1240px, calc(100% - 48px)); }
+    .location-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
+    .location-header .location-copy { max-width: 720px; padding: 0; }
+    .location-header .location-pin { margin-top: 0; flex-shrink: 0; }
+    .loc-milestones-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px; }
+    .location-art { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; background: #191713; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow); }
+    @media (max-width: 960px) {
+      .loc-milestones-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .location-art { aspect-ratio: 4 / 3; max-height: none; }
+    }
+    @media (max-width: 600px) {
+      .loc-milestones-bar { grid-template-columns: 1fr; }
+    }
     .location-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; display: flex; align-items: center; justify-content: center; background: #191713; }
     .location-slide.is-active { opacity: 1; z-index: 1; }
     .location-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
@@ -670,6 +682,115 @@
       .vt-shell { grid-template-columns: 1fr; }
     }
 
+
+    /* VICINITY MAP SOLO SHOWCASE (INSIDE #location) */
+    .vicinity-solo {
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: clamp(24px, 4.5vw, 56px);
+      align-items: center;
+    }
+    .vicinity-copy .eyebrow { margin-bottom: 10px; }
+    .vicinity-copy h3 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 14px; }
+    .vicinity-copy p { color: var(--muted); font-size: 15.5px; line-height: 1.8; margin-bottom: 18px; }
+    .vicinity-routes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vicinity-route-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .vicinity-frame {
+      background: #007377;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(25,23,19,.16);
+      transform: perspective(1100px) rotateY(-3deg) rotateX(1.5deg);
+      transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease;
+    }
+    .vicinity-frame:hover {
+      transform: perspective(1100px) rotateY(0deg) rotateX(0deg) translateY(-4px);
+      box-shadow: 0 34px 72px rgba(25,23,19,.20);
+    }
+    .vicinity-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* AWARDS SHOWCASE (3 AWARDS TOGETHER WITH ANGLE) */
+    .awards-sec { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .awards-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 3vw, 32px);
+      align-items: end;
+      max-width: 1040px;
+      margin: 0 auto;
+      perspective: 1200px;
+    }
+    .award-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 20px 22px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(25,23,19,.08);
+      transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease;
+    }
+    .award-card.is-left { transform: rotateY(6deg) translateY(6px); }
+    .award-card.is-center { transform: translateY(-10px) scale(1.03); z-index: 2; box-shadow: 0 26px 56px rgba(25,23,19,.13); border-color: rgba(148,164,58,.45); }
+    .award-card.is-right { transform: rotateY(-6deg) translateY(6px); }
+    .award-card:hover {
+      transform: rotateY(0deg) translateY(-8px) scale(1.03);
+      box-shadow: 0 28px 60px rgba(25,23,19,.15);
+      z-index: 3;
+    }
+    .award-banner-wrap {
+      aspect-ratio: 3 / 5;
+      background: #faf9f5;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 10px;
+      border: 1px solid rgba(25,23,19,.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .award-banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .award-meta { margin-top: 16px; }
+    .award-year {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--olive-dark);
+      margin-bottom: 6px;
+    }
+    .award-meta h3 { font-size: 21px; margin: 0 0 4px; color: var(--ink); line-height: 1.25; }
+    .award-meta p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .vicinity-solo { grid-template-columns: 1fr; }
+      .vicinity-frame { transform: none; max-width: 560px; margin: 0 auto; }
+      .awards-trio { grid-template-columns: 1fr; max-width: 400px; }
+      .award-card.is-left, .award-card.is-center, .award-card.is-right { transform: none; }
+    }
+
     /* VIDEOS GRID */
     .videos-sec { background: var(--cream); }
     .video-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
@@ -906,7 +1027,7 @@
         <div class="hero-slide" style="background-image: url('https://drive.google.com/thumbnail?id=15HqxzWtdxLWE7-j_NON9trVmz5HLUiV4&sz=w2200');"></div>
         <div class="hero-slide" style="background-image: url('https://drive.google.com/thumbnail?id=19NRtaXlKeXd11icAq-j7GTL82EV__NPh&sz=w2200');"></div>
         <div class="hero-slide" style="background-image: url('https://drive.google.com/thumbnail?id=1SMLrRbm5KSUJJhp9Y0s_qtDFuTJqIig8&sz=w2200');"></div>
-        <div class="hero-slide" style="background-image: url('https://drive.google.com/thumbnail?id=1uEFrKAENE3C0BQWkVFI6j70HIPkYeg7G&sz=w2200');"></div>
+        <div class="hero-slide" style="background-image: url('https://drive.google.com/thumbnail?id=1DelxZ8ObwUqMQr5InS9xa0kkGVIE15lK&sz=w2200');"></div>
       </div>
       <div class="wrap">
         <div class="hero-content">
@@ -1013,17 +1134,26 @@
 
     <!-- 6. LOCATION & MASTERPLAN -->
     <section class="section location" id="location">
-      <div class="wrap location-grid">
-        <div class="location-art reveal" id="locationShowcase" aria-label="Anyana Tanza Masterplan and Nearby Landmarks">
-          <div class="location-slide is-active is-map">
-            <img src="https://drive.google.com/thumbnail?id=1HY-kdGHM-mZrnJvS595LJ7jApMY9qe27&sz=w1600" alt="Anyana Tanza Masterplan Map" />
-            <div class="location-slide-caption">
-              <div><strong>Anyana Masterplan</strong><span>200-Hectare Township · Antero Soriano Hwy</span></div>
-              <div class="location-dots" id="locationDots"><span class="location-dot is-active"></span><span class="location-dot"></span><span class="location-dot"></span><span class="location-dot"></span><span class="location-dot"></span><span class="location-dot"></span><span class="location-dot"></span></div>
-            </div>
+      <div class="wrap">
+        <div class="location-header reveal">
+          <div class="location-copy">
+            <span class="eyebrow">Prime Tanza Corridor</span>
+            <h2>Peaceful at home. Minutes from everywhere.</h2>
+            <p>Positioned right along Antero Soriano Highway in Brgy. Sanja Mayor, Anyana puts you in Cavite’s fastest-growing growth corridor—ideal for both end-users and long-term property appreciation.</p>
           </div>
-          <div class="location-slide">
-            <img src="https://drive.google.com/thumbnail?id=1BUccmI210XiKcDOFvtqhLoKXHKei5H1m&sz=w1600" alt="SM City Tanza" loading="lazy" />
+          <div class="location-pin"><span>⌖</span> Antero Soriano Highway, Brgy. Sanja Mayor, Tanza, Cavite</div>
+        </div>
+
+        <div class="loc-milestones-bar tabular-nums reveal">
+          <div class="loc-pill"><strong>SM City Tanza &amp; Puregold</strong><span>~5–8 mins away</span></div>
+          <div class="loc-pill"><strong>Gen. Trias–Tanza Bypass</strong><span>~10 mins away</span></div>
+          <div class="loc-pill"><strong>CAVITEX / CALAX</strong><span>~25 mins away</span></div>
+          <div class="loc-pill"><strong>TSMC · Vista Mall · Maple Grove</strong><span>Nearby Medical &amp; Lifestyle</span></div>
+        </div>
+
+        <div class="location-art reveal" id="locationShowcase" aria-label="Anyana Tanza Nearby Landmarks">
+          <div class="location-slide is-active">
+            <img src="https://drive.google.com/thumbnail?id=1BUccmI210XiKcDOFvtqhLoKXHKei5H1m&sz=w1600" alt="SM City Tanza" />
             <div class="location-slide-caption">
               <div><strong>SM City Tanza</strong><span>~5–8 mins away</span></div>
             </div>
@@ -1058,19 +1188,25 @@
               <div><strong>Megaworld Maple Grove</strong><span>Nearby Business &amp; Lifestyle District</span></div>
             </div>
           </div>
+          <div class="location-dots" id="locationDots" style="position:absolute; right:22px; bottom:20px; z-index:3;"><span class="location-dot is-active"></span><span class="location-dot"></span><span class="location-dot"></span><span class="location-dot"></span><span class="location-dot"></span><span class="location-dot"></span></div>
         </div>
-        <div class="location-copy reveal" style="order: -1; padding: 0;">
-          <span class="eyebrow">Prime Tanza Corridor</span>
-          <h2>Peaceful at home. Minutes from everywhere.</h2>
-          <p>Positioned right along Antero Soriano Highway in Brgy. Sanja Mayor, Anyana puts you in Cavite’s fastest-growing growth corridor—ideal for both end-users and long-term property appreciation.</p>
-          <div class="loc-milestones tabular-nums">
-            <div class="loc-pill"><strong>SM City Tanza &amp; Puregold</strong><span>~5–8 mins away</span></div>
-            <div class="loc-pill"><strong>Gen. Trias–Tanza Bypass</strong><span>~10 mins away</span></div>
-            <div class="loc-pill"><strong>CAVITEX / CALAX</strong><span>~25 mins away</span></div>
-            <div class="loc-pill"><strong>TSMC · Vista Mall · Maple Grove</strong><span>Nearby Medical &amp; Lifestyle</span></div>
+        <div class="vicinity-solo reveal" id="vicinity-map">
+          <div class="vicinity-copy">
+            <span class="eyebrow">Vicinity Map</span>
+            <h3>Connected to Metro Manila &amp; Southern Luzon.</h3>
+            <p>See how Anyana links directly to CAVITEX, CALAX, NAIAX, Skyway, and the Gen. Trias–Tanza Bypass Bridge—putting Makati, BGC, Alabang, and NAIA within easy reach.</p>
+            <div class="vicinity-routes">
+              <span class="vicinity-route-chip">CAVITEX · Centennial Rd</span>
+              <span class="vicinity-route-chip">Gen. Trias–Tanza Bypass</span>
+              <span class="vicinity-route-chip">CALAX &amp; Daang Hari</span>
+              <span class="vicinity-route-chip">NAIAX · Skyway · SLEX</span>
+            </div>
           </div>
-          <div class="location-pin"><span>⌖</span> Antero Soriano Highway, Brgy. Sanja Mayor, Tanza, Cavite</div>
+          <div class="vicinity-frame">
+            <img src="https://drive.google.com/thumbnail?id=1_n7GhA5IHVLoiA6Bn0NcFSPD9Z6lP-ud&sz=w1600" alt="Anyana Tanza Vicinity Map showing CAVITEX, CALAX, NAIAX, and Gen. Trias-Tanza Bypass" loading="lazy" />
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -1209,6 +1345,49 @@
       </div>
     </section>
 
+    <!-- 7B. PROPERTYGURU AWARDS (3 AWARDS TOGETHER) -->
+    <section class="section awards-sec" id="awards">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Award-Winning Township &amp; Design</span>
+          <h2>Recognized by PropertyGuru Philippines.</h2>
+          <p>Three consecutive years of distinction for master-planned housing development and architectural excellence across Anyana and its signature home models.</p>
+        </div>
+        <div class="awards-trio reveal">
+          <article class="award-card is-left">
+            <div class="award-banner-wrap">
+              <img src="https://drive.google.com/thumbnail?id=1pQUzAfMm0hJa6_zgsfKSnJXqVm_BXPhE&sz=w1200" alt="PropertyGuru Philippines Property Awards 2021 Highly Commended Best Housing Development Southern Luzon Anyana Bel Air West" loading="lazy" />
+            </div>
+            <div class="award-meta">
+              <span class="award-year">2021 · Highly Commended</span>
+              <h3>Best Housing Development</h3>
+              <p>Southern Luzon · Anyana - Bel Air West</p>
+            </div>
+          </article>
+          <article class="award-card is-center">
+            <div class="award-banner-wrap">
+              <img src="https://drive.google.com/thumbnail?id=1EwjRAlEa5j2lqyKNT__1VYjiLgPDSNTk&sz=w1200" alt="PropertyGuru Philippines Property Awards 2022 Winner Best Housing Architectural Design New York by Antel Land" loading="lazy" />
+            </div>
+            <div class="award-meta">
+              <span class="award-year">2022 · Winner</span>
+              <h3>Best Housing Architectural Design</h3>
+              <p>New York by Antel Land</p>
+            </div>
+          </article>
+          <article class="award-card is-right">
+            <div class="award-banner-wrap">
+              <img src="https://drive.google.com/thumbnail?id=1PhMe--eoBdcN_mO99uRUufQv5Qihzxhp&sz=w1200" alt="PropertyGuru Philippines Property Awards 2023 Winner Best Housing Architectural Design Tokyo by Antel Land" loading="lazy" />
+            </div>
+            <div class="award-meta">
+              <span class="award-year">2023 · Winner</span>
+              <h3>Best Housing Architectural Design</h3>
+              <p>Tokyo by Antel Land</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 8. HOME MODELS WITH AUTOMATIC CAROUSELS (NO MANUAL ARROWS) -->
     <section class="section models" id="homes">
       <div class="wrap">
@@ -1228,7 +1407,7 @@
             <div class="unit-media" onclick="openVirtualTour('Sydney')">
               <div class="unit-slides">
                 <div class="unit-slide is-active" data-label="Exterior" style="background-image: url('https://drive.google.com/thumbnail?id=1Fi42ptgPOP2W5hZQn0pN1SkGwcT55pBX&sz=w1600');"></div>
-                <div class="unit-slide" data-label="Living & Dining" style="background-image: url('https://drive.google.com/thumbnail?id=1IRXrRutkgupCi4HFBEcUeTqakRE4S8U-&sz=w1600');"></div>
+                <div class="unit-slide" data-label="Living & Dining" style="background-image: url('https://drive.google.com/thumbnail?id=1cShMsmJVkq4JFPRQL7crFPFyyVKsn0yA&sz=w1600');"></div>
                 <div class="unit-slide" data-label="Architectural Sketch" style="background-image: url('https://drive.google.com/thumbnail?id=19D-8i68qcnb2UH2O39goN0gpgq2YvsdF&sz=w1600');"></div>
                 <div class="unit-slide is-plan" data-label="Floor Plan" style="background-image: url('https://drive.google.com/thumbnail?id=1w_I5rMirAo3UqTVOfx3_Tx4wigJhCSXw&sz=w1600');"></div>
               </div>
@@ -1271,7 +1450,7 @@
             <div class="unit-media" onclick="openVirtualTour('Tokyo')">
               <div class="unit-slides">
                 <div class="unit-slide is-active" data-label="Exterior" style="background-image: url('https://drive.google.com/thumbnail?id=1H0JU6rX8HVlALLE6S1aTglTCOP5Jfipv&sz=w1600');"></div>
-                <div class="unit-slide" data-label="Living Area" style="background-image: url('https://drive.google.com/thumbnail?id=13RKecEvKZWK10R2WudJJi3b9X3YdLZMT&sz=w1600');"></div>
+                <div class="unit-slide" data-label="Living Area" style="background-image: url('https://drive.google.com/thumbnail?id=1scIzZ6odksTHwoKGfrrPIGi0eV0vS0RN&sz=w1600');"></div>
                 <div class="unit-slide" data-label="Architectural Sketch" style="background-image: url('https://drive.google.com/thumbnail?id=17UmPvApXzXCVfLZCXifuyH2c2UimcaBr&sz=w1600');"></div>
                 <div class="unit-slide is-plan" data-label="Floor Plan" style="background-image: url('https://drive.google.com/thumbnail?id=1Ju85LyYRwYTKwFi9zfULLwCfIzAs98kz&sz=w1600');"></div>
               </div>
@@ -1314,7 +1493,7 @@
             <div class="unit-media" onclick="openVirtualTour('New York')">
               <div class="unit-slides">
                 <div class="unit-slide is-active" data-label="Exterior" style="background-image: url('https://drive.google.com/thumbnail?id=1L1XauS0TyOd5NKMdICeJT2_Rjo5F0J2p&sz=w1600');"></div>
-                <div class="unit-slide" data-label="Living Hall" style="background-image: url('https://drive.google.com/thumbnail?id=19HF7u2V9P8S9J-WvBIPM4mdwvmGujrC-&sz=w1600');"></div>
+                <div class="unit-slide" data-label="Living Hall" style="background-image: url('https://drive.google.com/thumbnail?id=14IC0ln-iD5M_me0n5gVLCzzCujGkBcwB&sz=w1600');"></div>
                 <div class="unit-slide" data-label="Architectural Sketch" style="background-image: url('https://drive.google.com/thumbnail?id=17zgqCvtE823uG_4ju0LHhv3c2dVptXex&sz=w1600');"></div>
                 <div class="unit-slide is-plan" data-label="Floor Plan" style="background-image: url('https://drive.google.com/thumbnail?id=1v5TEM5Nu7CRonY-mBLBC_1mQwEeU6fFf&sz=w1600');"></div>
               </div>
@@ -1357,7 +1536,7 @@
             <div class="unit-media" onclick="openVirtualTour('Paris')">
               <div class="unit-slides">
                 <div class="unit-slide is-active" data-label="Exterior" style="background-image: url('https://drive.google.com/thumbnail?id=18EwmZUBM2H4cSJp8WxsBcK12GGQtRhbS&sz=w1600');"></div>
-                <div class="unit-slide" data-label="Grand Living" style="background-image: url('https://drive.google.com/thumbnail?id=1FXi1av7ToLxftJqMoTUXsLAsSVrGB4rj&sz=w1600');"></div>
+                <div class="unit-slide" data-label="Grand Living" style="background-image: url('https://drive.google.com/thumbnail?id=1dVcjB2YOGXyko6GAUUUh2gIr-xOGHXj_&sz=w1600');"></div>
                 <div class="unit-slide" data-label="Architectural Sketch" style="background-image: url('https://drive.google.com/thumbnail?id=19yZpcpmwduNpAvpnLVNC5ckg6GN2YsMW&sz=w1600');"></div>
                 <div class="unit-slide is-plan" data-label="Floor Plan" style="background-image: url('https://drive.google.com/thumbnail?id=1Hi42LGwkj1fWe03NebNk5GRK3hSLC7gB&sz=w1600');"></div>
               </div>
@@ -1410,7 +1589,7 @@
 
         <div class="showcase-frame reveal" id="interiorShowcase">
           <div class="showcase-slide is-active">
-            <img src="https://drive.google.com/thumbnail?id=13RKecEvKZWK10R2WudJJi3b9X3YdLZMT&sz=w1800" alt="Tokyo Dressed-Up Living Area" />
+            <img src="https://drive.google.com/thumbnail?id=1YuWJuWh0Ea5bTl4SdS8bTfVNiADmIlMX&sz=w1800" alt="Tokyo Dressed-Up Living Area" />
             <div class="showcase-caption">
               <div>
                 <span class="showcase-tag">01 · Living Area</span>
@@ -1420,7 +1599,7 @@
             </div>
           </div>
           <div class="showcase-slide">
-            <img src="https://drive.google.com/thumbnail?id=1oTvxe0Ave1DD6ALBWpoPcD9vYHEXv5a-&sz=w1800" alt="Dining and Kitchen Space" />
+            <img src="https://drive.google.com/thumbnail?id=15cDDANxPAD6d7YLgTAYfgqPGRdKFJJIa&sz=w1800" alt="Dining and Kitchen Space" />
             <div class="showcase-caption">
               <div>
                 <span class="showcase-tag">02 · Dining &amp; Kitchen</span>
@@ -1430,7 +1609,7 @@
             </div>
           </div>
           <div class="showcase-slide">
-            <img src="https://drive.google.com/thumbnail?id=1HqBIIAotvm_4IY5vHp8ktynjlxwEJvSa&sz=w1800" alt="Primary Suite" />
+            <img src="https://drive.google.com/thumbnail?id=1lynWfusUA0JpvOPOYc0ySXhAFiKMZM2W&sz=w1800" alt="Primary Suite" />
             <div class="showcase-caption">
               <div>
                 <span class="showcase-tag">03 · Primary Suite</span>
@@ -1450,7 +1629,7 @@
             </div>
           </div>
           <div class="showcase-slide">
-            <img src="https://drive.google.com/thumbnail?id=1kF-e2SCcD8xSWFj7AttmXQGQwLESZBVc&sz=w1800" alt="Bedroom Showcase" />
+            <img src="https://drive.google.com/thumbnail?id=10D5KcRjZphq78cRQmchty8AdJaqDSMKC&sz=w1800" alt="Bedroom Showcase" />
             <div class="showcase-caption">
               <div>
                 <span class="showcase-tag">05 · Secondary Bedrooms</span>
@@ -1460,7 +1639,7 @@
             </div>
           </div>
           <div class="showcase-slide">
-            <img src="https://drive.google.com/thumbnail?id=1_jqSONqAMT3yogMBGPTsjkMo2bWvlvj0&sz=w1800" alt="Upper Family Lounge" />
+            <img src="https://drive.google.com/thumbnail?id=1paEo0q4qNE2lU2Ga3UWpXKNMzrGDXvfc&sz=w1800" alt="Upper Family Lounge" />
             <div class="showcase-caption">
               <div>
                 <span class="showcase-tag">06 · Family Lounge</span>
@@ -2281,9 +2460,9 @@
         specs: 'Est. TCP: ₱6,650,000+ · Monthly DP: ₱~44,300/mo (22 mos) · Amortization: ₱~49,400/mo · Reservation: ₱80,000',
         slides: [
           { id: '1Fi42ptgPOP2W5hZQn0pN1SkGwcT55pBX', caption: 'Sydney Model - Exterior & Facade' },
-          { id: '1IRXrRutkgupCi4HFBEcUeTqakRE4S8U-', caption: 'Sydney Model - Living & Dining Area' },
-          { id: '1J_IXqOOhwvv2K4MsjHguzQ7Y2wWR89tE', caption: 'Sydney Model - Kitchen & Ground Level' },
-          { id: '1EPOEh3PyEpKpxVRTfs2TNn5yuB79mAp_', caption: 'Sydney Model - Bedroom & Upper Level' },
+          { id: '1cShMsmJVkq4JFPRQL7crFPFyyVKsn0yA', caption: 'Sydney Model - Living & Dining Area' },
+          { id: '1PqcDaEVYedeB_3F5GAuMVU2NiCSqqwRo', caption: 'Sydney Model - Kitchen & Ground Level' },
+          { id: '1CpBxI8JwX1KthgZm-ly_ZH4-_dVyn4Un', caption: 'Sydney Model - Bedroom & Upper Level' },
           { id: '19D-8i68qcnb2UH2O39goN0gpgq2YvsdF', caption: 'Sydney Architectural Sketch' },
           { id: '1w_I5rMirAo3UqTVOfx3_Tx4wigJhCSXw', caption: 'Sydney Floor Plan 2025 (76.09 sqm · 80 sqm lot)', isFloorPlan: true },
           { id: '1scU5b9ObCcSE4lul_DEI2wGHYLNeS-ut', caption: 'Sydney No Firewall Floor Plan 2025 (76.09 sqm · 100 sqm lot)', isFloorPlan: true }
@@ -2294,9 +2473,9 @@
         specs: 'Est. TCP: ₱7,400,000+ · Monthly DP: ₱53,593/mo (22 mos) · Amortization: ₱59,677/mo (20 yrs) · Reservation: ₱80,000',
         slides: [
           { id: '1H0JU6rX8HVlALLE6S1aTglTCOP5Jfipv', caption: 'Tokyo Model - Official Architectural Perspective' },
-          { id: '13RKecEvKZWK10R2WudJJi3b9X3YdLZMT', caption: 'Tokyo Model - Dressed-Up Living Area' },
-          { id: '1oTvxe0Ave1DD6ALBWpoPcD9vYHEXv5a-', caption: 'Tokyo Model - Dining & Kitchen Space' },
-          { id: '1kF-e2SCcD8xSWFj7AttmXQGQwLESZBVc', caption: 'Tokyo Model - Bedroom Showcase' },
+          { id: '1xq817LSMXZHAGnRVYnfKXsobqV6nF48O', caption: 'Tokyo Model - Dressed-Up Living Area' },
+          { id: '10tJ4aDAJkpVTSJ0nmWjkLdyGUQH6tMQE', caption: 'Tokyo Model - Dining & Kitchen Space' },
+          { id: '1a44KNABmhlW4JRkAHs-X2FGIrnkIMOqG', caption: 'Tokyo Model - Bedroom Showcase' },
           { id: '17UmPvApXzXCVfLZCXifuyH2c2UimcaBr', caption: 'Tokyo Architectural Sketch' },
           { id: '1Ju85LyYRwYTKwFi9zfULLwCfIzAs98kz', caption: 'Tokyo Floor Plan 2025 (107.35 sqm · 100 sqm lot)', isFloorPlan: true },
           { id: '1d1PKNBgUfCJFIGcXfqYOt6ikhHr3BD3R', caption: 'Tokyo No Firewall Floor Plan 2025 (107.35 sqm · 125 sqm lot)', isFloorPlan: true },
@@ -2310,10 +2489,10 @@
         slides: [
           { id: '1L1XauS0TyOd5NKMdICeJT2_Rjo5F0J2p', caption: 'New York Model - Official Architectural Perspective' },
           { id: '16RihUXWjzmDuSAMiRTHuyXfnyjRF39QP', caption: 'New York Model - Exterior View' },
-          { id: '19HF7u2V9P8S9J-WvBIPM4mdwvmGujrC-', caption: 'New York Model - Spacious Living Hall' },
-          { id: '12Aga4YkGiZ1wF1Uy52YaP--t6khziLnw', caption: 'New York Model - Dining & Kitchen' },
+          { id: '1vaKe6sX1YqPXnHPcoE2o8B-c8VnJEeRL', caption: 'New York Model - Spacious Living Hall' },
+          { id: '13f-4DF590e4EJI259fY1NKSi9i581dwd', caption: 'New York Model - Dining & Kitchen' },
           { id: '10D5KcRjZphq78cRQmchty8AdJaqDSMKC', caption: 'New York Model - Family Room' },
-          { id: '1HqBIIAotvm_4IY5vHp8ktynjlxwEJvSa', caption: 'New York Model - Primary Suite' },
+          { id: '1BcIp2tFZXWEpCZHiY5W-pRilcwW_a6zy', caption: 'New York Model - Primary Suite' },
           { id: '17zgqCvtE823uG_4ju0LHhv3c2dVptXex', caption: 'New York Architectural Sketch' },
           { id: '1v5TEM5Nu7CRonY-mBLBC_1mQwEeU6fFf', caption: 'New York Floor Plan 2025 (130.35 sqm · 125 sqm lot)', isFloorPlan: true },
           { id: '1ep-Opkm-_KNFN-UqyfEh4EKfM1iGnr59', caption: 'New York No Firewall Floor Plan 2025 (130.35 sqm · 150 sqm lot)', isFloorPlan: true },
@@ -2326,10 +2505,10 @@
         slides: [
           { id: '18EwmZUBM2H4cSJp8WxsBcK12GGQtRhbS', caption: 'Paris Model - Official Architectural Perspective' },
           { id: '17k5qaUI4_78CL5eaH6B8fadsNqBljWeN', caption: 'Paris Model - Exterior & Driveway' },
-          { id: '1FXi1av7ToLxftJqMoTUXsLAsSVrGB4rj', caption: 'Paris Model - Grand Living Area' },
-          { id: '1paEo0q4qNE2lU2Ga3UWpXKNMzrGDXvfc', caption: 'Paris Model - Dining & Entertaining Space' },
-          { id: '1_jqSONqAMT3yogMBGPTsjkMo2bWvlvj0', caption: 'Paris Model - Upper Family Lounge' },
-          { id: '1NGWPcfUHdpzzYpOBJzor-n9N8-MzomRx', caption: 'Paris Model - Master Bedroom' },
+          { id: '1gFWnt10RHFEmMPEcjyRx8mlSGrVtTEyZ', caption: 'Paris Model - Grand Living Area' },
+          { id: '1Y2Gsq9qfUgqmUe-7yq588Tjb3FeWF3Lf', caption: 'Paris Model - Dining & Entertaining Space' },
+          { id: '1B2g4fXEGCyE1kBU_OVCZAVkZs5_uN1Ht', caption: 'Paris Model - Upper Family Lounge' },
+          { id: '1NlIWReDY9zeJ4uiNhZmsq9RpcKnYGTf0', caption: 'Paris Model - Master Bedroom' },
           { id: '19yZpcpmwduNpAvpnLVNC5ckg6GN2YsMW', caption: 'Paris Architectural Sketch' },
           { id: '1Hi42LGwkj1fWe03NebNk5GRK3hSLC7gB', caption: 'Paris Floor Plan 2025 (187.32 sqm · 150 sqm lot)', isFloorPlan: true },
           { id: '1PNYKHsELcLNYaBgiyT3LD4Lzwf8bGaf6', caption: 'Paris No Firewall Floor Plan 2025 (187.32 sqm · 175 sqm lot)', isFloorPlan: true }
